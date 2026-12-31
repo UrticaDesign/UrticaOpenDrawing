@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-const GUIDES = {};
+import { GUIDES } from './build-guide.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const include = ['index.html', 'style.css', 'sketch.js', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE'];

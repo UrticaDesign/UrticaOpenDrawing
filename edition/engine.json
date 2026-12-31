@@ -1,7 +1,7 @@
 {
  "from": "https://github.com/UrticaDesign/UrticaOpenPlot",
- "commit": "a3019f94b060f7f99689aaeb013801f6395e8cb8",
- "date": "2026-12-31T11:12:22+01:00",
+ "commit": "9e113366f3c718c981bf4d9c48b6b4a61dfaa571",
+ "date": "2026-12-31T11:35:28+01:00",
  "tools": [
   "birds",
   "mammals",
@@ -702,10 +702,13 @@
   "manifest.webmanifest",
   "sketch.js",
   "style.css",
+  "tests/guide.test.js",
   "tests/i18n.test.js",
   "tests/offline.test.js",
   "tests/offlineFile.js",
   "tests/tracedAll.js",
+  "tools/build-guide-images.mjs",
+  "tools/build-guide.mjs",
   "tools/build-offline.mjs",
   "tools/build-sw.mjs",
   "tools/csp.mjs",

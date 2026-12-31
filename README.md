@@ -29,3 +29,8 @@ Offline-filen bygges av GitHub når `main` endres, og skal ikke lagres i kodelag
 ## Lisens
 
 GPL-3.0, © 2026 Urtica design.
+
+## Brukerveiledningen
+
+Kildene står i `edition/guide/<språk>.md`, med samme oppbygning på alle fem språk. Knappenavn skrives som `[[norsk navn]]` og hentes fra språkfilene.
+Etter en endring: `node tools/build-guide.mjs` (PDF-ene i `assets/guide`), så `node tools/build-sw.mjs`. Skjermbildene lages med `node tools/build-guide-images.mjs shots`.
