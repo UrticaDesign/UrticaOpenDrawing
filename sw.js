@@ -1,11 +1,11 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = '0e66cde17623';
+const VERSION = '3394f8a0ed1f';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
-const GUIDE = 'urtica-opendrawing-guide-79a82f25e6a7';
+const GUIDE = 'urtica-opendrawing-guide-69f773588b3e';
 const GUIDES = ["assets/guide/veiledning-nb.pdf",
   "assets/guide/vejledning-da.pdf",
   "assets/guide/guide-en.pdf",
@@ -423,21 +423,45 @@ const TRACED = {"core/birds/blackbird.bin":"ee87c0beb693",
   "core/jellyfishPlates/periphylla.bin":"4273a27eda7f",
   "core/jellyfishPlates/pleurobrachia.bin":"4113743d3a83",
   "core/jellyfishPlates/rhizostoma.bin":"6c5bbeac9797",
-  "core/insects/anatis.bin":"1faff3011054",
-  "core/insects/araneus.bin":"9e8ac5364280",
-  "core/insects/bombusLapidarius.bin":"b38a51ee1a7a",
+  "core/insects/aglais.bin":"48707605457f",
+  "core/insects/anatis.bin":"0184f209df9e",
+  "core/insects/apisDrone.bin":"f45eeb02d3a9",
+  "core/insects/apisQueen.bin":"b749aec3e941",
+  "core/insects/apisWorker.bin":"af6c39053f04",
+  "core/insects/aporia.bin":"6021b9cb3484",
+  "core/insects/araneus.bin":"d81e7912b707",
+  "core/insects/bombusCampestris.bin":"49b4829fb735",
+  "core/insects/bombusDistinguendus.bin":"84302768dfa5",
+  "core/insects/bombusLapidarius.bin":"312c4458a576",
+  "core/insects/bombusMonticola.bin":"f94d09fc89e3",
+  "core/insects/bombusRupestris.bin":"a65972605b7f",
+  "core/insects/bombusSoroeensis.bin":"159c4aa148b2",
   "core/insects/bombusSylvarum.bin":"fa46b471c97d",
-  "core/insects/bombusTerrestris.bin":"6529a7fce33c",
-  "core/insects/cetonia.bin":"68b30825b4f0",
-  "core/insects/eratigena.bin":"daae81cce5c5",
-  "core/insects/geotrupes.bin":"2c101b89de9e",
-  "core/insects/libellula.bin":"a6e8ad3aa358",
-  "core/insects/lucanus.bin":"16cf62fbf5f7",
-  "core/insects/melolontha.bin":"b0baf9bc8a96",
-  "core/insects/pyrrhocoris.bin":"f3335df761f1",
-  "core/insects/salticus.bin":"5755c27001ec",
-  "core/insects/tegenaria.bin":"e7413afde5a5",
-  "core/insects/trichius.bin":"81cd737bbbbc",
+  "core/insects/bombusTerrestris.bin":"7cfec9db35ed",
+  "core/insects/bombusVestalis.bin":"eee74970bcf7",
+  "core/insects/bupalus.bin":"cdd57710fdfd",
+  "core/insects/catocala.bin":"c85281eb714b",
+  "core/insects/cetonia.bin":"a68faea95843",
+  "core/insects/chalcophora.bin":"7e7d41f40ebc",
+  "core/insects/cimex.bin":"9d02d767b2c4",
+  "core/insects/dorcus.bin":"f5bded4e04bc",
+  "core/insects/eratigena.bin":"92e3288328ce",
+  "core/insects/geotrupes.bin":"e2de1e221d4f",
+  "core/insects/iphiclides.bin":"b783d6dd648f",
+  "core/insects/lamia.bin":"7baec586a327",
+  "core/insects/leptura.bin":"445e240a707a",
+  "core/insects/libellula.bin":"9d4b382f06a4",
+  "core/insects/lucanus.bin":"6a318fc2d8b0",
+  "core/insects/melolontha.bin":"31b4193ea938",
+  "core/insects/pardosa.bin":"d3f402090c6d",
+  "core/insects/pyrrhocoris.bin":"f3effaa11ac8",
+  "core/insects/rheumaptera.bin":"6c5b144c853a",
+  "core/insects/rutpela.bin":"e225e843a467",
+  "core/insects/salticus.bin":"c6dfe90399c0",
+  "core/insects/segestria.bin":"09a7fc5c56ec",
+  "core/insects/tegenaria.bin":"87cf80e77c80",
+  "core/insects/trichius.bin":"424c90e7ea0b",
+  "core/insects/typhaeus.bin":"15a8decd5499",
   "core/mammals/badger.bin":"bb02ab334c2a",
   "core/mammals/elk.bin":"226c663ca906",
   "core/mammals/fox.bin":"595989f69043",
@@ -726,7 +750,7 @@ self.addEventListener('install', (e) => {
         GUIDES.map(async (f) => {
           try {
             if (await g.match(f)) return;
-            const res = await fetch(new Request(f + '?v=79a82f25e6a7', { cache: 'reload' }));
+            const res = await fetch(new Request(f + '?v=69f773588b3e', { cache: 'reload' }));
             if (res.ok) await g.put(f, res);
           } catch {
             /* hentes neste gang */

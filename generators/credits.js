@@ -970,6 +970,31 @@ export function creditsFor(id) {
 }
 
 // Lagt til fra edition/own/
+(ALGO_CREDITS.insects ??= []).push(
+  ["Fra den samme boken av Spry og Shuckard (1840) er også vever, to blomsterbukker, bøkehjort og Typhaeus typhoeus sporet strek for strek.","https://archive.org/details/britishcoleopte00shuc"],
+  ["Bildet av bøkehjort i Internet Archive.","https://archive.org/details/britishcoleopte00shuc/page/n178/mode/1up"],
+  ["Bildet av Typhaeus typhoeus i Internet Archive. Boken kaller den Typhaeus vulgaris.","https://archive.org/details/britishcoleopte00shuc/page/n180/mode/1up"],
+  ["Bildet av vever i Internet Archive.","https://archive.org/details/britishcoleopte00shuc/page/n250/mode/1up"],
+  ["Bildet av fireflekket blomsterbukk og Rutpela maculata i Internet Archive. Navn i boken: Strangalia elongata.","https://archive.org/details/britishcoleopte00shuc/page/n252/mode/1up"],
+  ["Fra den samme boken av Shuckard (1866) er også tre gjøkhumler, lundhumle, kløverhumle, berghumle og honningbien sporet strek for strek. Fargen er lagt på for hånd og er ikke med.","https://archive.org/details/britishbeesintro00shucrich"],
+  ["Bildet av steingjøkhumle, åkergjøkhumle, praktgjøkhumle, lundhumle og kløverhumle i Internet Archive. Navn i boken: Apathus rupestris, Apathus campestris, Apathus vestalis, Bombus Burrellanus, Bombus fragrans.","https://archive.org/details/britishbeesintro00shucrich/page/n450/mode/1up"],
+  ["Bildet av berghumle og honningbie i Internet Archive. Navn i boken: Bombus lapponicus.","https://archive.org/details/britishbeesintro00shucrich/page/n454/mode/1up"],
+  ["Fra det samme bindet av Brehm (1892) er også seks sommerfugler, furupraktbille, veggedyr og to edderkopper sporet strek for strek. Skyggene på bakken og plantene rundt er ikke med.","https://archive.org/details/brehmstierlebena91892breh"],
+  ["Bildet av furupraktbille i Internet Archive.","https://archive.org/details/brehmstierlebena91892breh/page/n169/mode/1up"],
+  ["Bildet av hagtornsommerfugl i Internet Archive. Boken kaller den Pieris crataegi.","https://archive.org/details/brehmstierlebena91892breh/page/n448/mode/1up"],
+  ["Bildet av dagpåfugløye i Internet Archive. Boken kaller den Vanessa Jo.","https://archive.org/details/brehmstierlebena91892breh/page/n454/mode/1up"],
+  ["Bildet av slåpetornsvalestjert i Internet Archive. Boken kaller den Papilio Podalirius.","https://archive.org/details/brehmstierlebena91892breh/page/n456/mode/1up"],
+  ["Bildet av pileordensbånd i Internet Archive.","https://archive.org/details/brehmstierlebena91892breh/page/n523/mode/1up"],
+  ["Bildet av furumåler og praktkorsmåler i Internet Archive. Navn i boken: Larentia hastata.","https://archive.org/details/brehmstierlebena91892breh/page/n528/mode/1up"],
+  ["Bildet av veggedyr i Internet Archive.","https://archive.org/details/brehmstierlebena91892breh/page/n760/mode/1up"],
+  ["Bildet av hoggormedderkopp i Internet Archive.","https://archive.org/details/brehmstierlebena91892breh/page/n828/mode/1up"],
+  ["Bildet av engulveedderkopp i Internet Archive. Boken kaller den Pardosa saccata.","https://archive.org/details/brehmstierlebena91892breh/page/n834/mode/1up"],
+  ["World Spider Catalog. Fakta: navnet Lycosa saccata i eldre bøker er i dag Pardosa amentata.","https://wsc.nmbe.ch/spec-data/26825"],
+  ["DELTA, britiske humler. Fakta: humlen som het Bombus lapponicus i eldre britiske bøker, er Bombus monticola.","https://www.delta-intkey.com/britin/bom/www/monticol.htm"],
+  ["DELTA, britiske humler. Fakta: gul humle med svart bånd mellom vingene. Den eneste britiske arten som passer til tegningen av «Bombus fragrans», er Bombus distinguendus.","https://www.delta-intkey.com/britin/bom/www/distingu.htm"],
+  ["Store norske leksikon: blomsterbukker. Fakta: norsk navn på fireflekket blomsterbukk. Rutpela maculata og Typhaeus typhoeus har ikke noe norsk navn i kildene.","https://snl.no/blomsterbukker"],
+  ["Lex, Danmarks Nationalleksikon: blomsterbukke. Fakta: danske navn på blomsterbukkene.","https://lex.dk/blomsterbukke"],
+);
 (ALGO_CREDITS.reptiles ??= []).push(
   ["Thomas Bell: «A History of British Reptiles» (1839), skannet for Internet Archive. Opphavsretten er utløpt. Strekene er sporet strek for strek fra skannene av tresnittene, og et lite bilde av hver original følger med programmet.","https://archive.org/details/historyofbritish1839bell"],
   ["Bildet av vanlig frosk i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n109/mode/1up"],

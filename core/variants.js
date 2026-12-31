@@ -188,6 +188,12 @@ function addGroup(id, name, values) {
   else list.push([name, values]);
 }
 VARIANTS.reptiles = "species";
+addGroup('insects', "Humler", ["bombusRupestris","bombusCampestris","bombusVestalis","bombusSoroeensis","bombusDistinguendus","bombusMonticola"]);
+addGroup('insects', "Honningbier", ["apisWorker","apisQueen","apisDrone"]);
+addGroup('insects', "Biller", ["lamia","leptura","rutpela","typhaeus","dorcus","chalcophora"]);
+addGroup('insects', "Teger og øyenstikkere", ["cimex"]);
+addGroup('insects', "Dag- og nattsommerfugler", ["aglais","aporia","iphiclides","catocala","bupalus","rheumaptera"]);
+addGroup('insects', "Edderkopper", ["pardosa","segestria"]);
 addGroup('reptiles', "Frosker og padder", ["frog","toad","natterjack","edible","treefrog"]);
 addGroup('reptiles', "Salamandere", ["newt","smoothnewt","palmate","firesalamander"]);
 addGroup('reptiles', "Øgler", ["sand","viviparous","slowworm"]);

@@ -5,7 +5,13 @@
 import { region } from './birdPlates.js';
 import { tracedData } from './tracedData.js';
 
-export const INSECT_KINDS = ['bombusTerrestris', 'bombusLapidarius', 'bombusSylvarum', 'geotrupes', 'lucanus', 'melolontha', 'cetonia', 'trichius', 'anatis', 'pyrrhocoris', 'libellula', 'araneus', 'salticus', 'eratigena', 'tegenaria'];
+export const INSECT_KINDS = [
+  'bombusTerrestris', 'bombusLapidarius', 'bombusSylvarum', 'bombusRupestris', 'bombusCampestris', 'bombusVestalis', 'bombusSoroeensis', 'bombusDistinguendus',
+  'bombusMonticola', 'apisWorker', 'apisQueen', 'apisDrone', 'geotrupes', 'lucanus', 'melolontha', 'cetonia',
+  'trichius', 'anatis', 'lamia', 'leptura', 'rutpela', 'typhaeus', 'dorcus', 'chalcophora',
+  'pyrrhocoris', 'cimex', 'libellula', 'aglais', 'aporia', 'iphiclides', 'catocala', 'bupalus',
+  'rheumaptera', 'araneus', 'salticus', 'eratigena', 'tegenaria', 'pardosa', 'segestria',
+];
 
 const ready = new Map();
 /** Dyret slik det er sporet: { w, h, penPx, animal }. */

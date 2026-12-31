@@ -50,6 +50,7 @@ export const DROP_STROKES = {
   'plates/rayKitt': [[570, 0, 700, 24], [670, 0, 715, 34]], // tittelen på plansjen
   'plates/rayForkbeard': [[915, 266, 982, 276]], // målestrek
   'plates/rayRockling': [[830, 0, 900, 22]], // finnen på nabofisken
+  'insects/aporia': [[383, 456, 403, 465]], // himmelen bak følehornet
 };
 /** Omriss som følger flekker i papiret: ruten [x0, y0, x1, y1] der det skal bort når det ligger langt fra strekene, eller 'all'. */
 export const OUTLINE = {
