@@ -196,3 +196,6 @@ export const BASIC_FIELDS = {
   penTest: F('testType widthRange widthPens swatchPens minSpacingMm maxSpacingMm steps penCount includeLabels'),
   vectorImport: F('fit sizePct scalePct rotateDeg mirror layerMode'),
 };
+
+// Lagt til fra edition/own/
+BASIC_FIELDS.reptiles = ["species","reptileGround","tracePreset","traceJoin","traceDetail","traceDark","reptileSizePct"];

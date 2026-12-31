@@ -1,11 +1,11 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = '75599c7a5b12';
+const VERSION = 'cf2ef8aaac85';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
-const GUIDE = 'urtica-opendrawing-guide-3e63bbca2ffb';
+const GUIDE = 'urtica-opendrawing-guide-79a82f25e6a7';
 const GUIDES = ["assets/guide/veiledning-nb.pdf",
   "assets/guide/vejledning-da.pdf",
   "assets/guide/guide-en.pdf",
@@ -201,6 +201,7 @@ const FILES = ["./",
   "core/recentTools.js",
   "core/relevance.js",
   "core/relief.js",
+  "core/reptilePlates.js",
   "core/resetAll.js",
   "core/ringTrace.js",
   "core/rock.js",
@@ -318,6 +319,7 @@ const FILES = ["./",
   "generators/oldPlates.js",
   "generators/penTest.js",
   "generators/poster.js",
+  "generators/reptiles.js",
   "generators/rockArt.js",
   "generators/seaLife.js",
   "generators/seedHeads.js",
@@ -355,6 +357,7 @@ const FILES = ["./",
   "docs/guide/thumbs/oldPlates.jpg",
   "docs/guide/thumbs/penTest.jpg",
   "docs/guide/thumbs/poster.jpg",
+  "docs/guide/thumbs/reptiles.jpg",
   "docs/guide/thumbs/rockArt.jpg",
   "docs/guide/thumbs/seaLife.jpg",
   "docs/guide/thumbs/seedHeads.jpg",
@@ -374,6 +377,7 @@ const FILES = ["./",
   "assets/variants/oldPlates.webp",
   "assets/variants/penTest.webp",
   "assets/variants/poster.webp",
+  "assets/variants/reptiles.webp",
   "assets/variants/rockArt.webp",
   "assets/variants/seaLife.webp",
   "assets/variants/seedHeads.webp",
@@ -620,6 +624,25 @@ const TRACED = {"core/birds/blackbird.bin":"e361d2283b4f",
   "core/skeletonPlates/stegosaurus.bin":"4f15314e4c2c",
   "core/skeletonPlates/trex.bin":"ee8962c79d4b",
   "core/skeletonPlates/triceratops.bin":"c9e3d6558808",
+  "core/reptiles/adder.bin":"e7897115d334",
+  "core/reptiles/edible.bin":"a886465e53b8",
+  "core/reptiles/firesalamander.bin":"ef8952772e29",
+  "core/reptiles/frog.bin":"c2a1e648e70d",
+  "core/reptiles/grass.bin":"808fd991583b",
+  "core/reptiles/hawksbill.bin":"91d079f534df",
+  "core/reptiles/leather.bin":"531d00578075",
+  "core/reptiles/natterjack.bin":"0d09ac67c1b7",
+  "core/reptiles/newt.bin":"505c251d6354",
+  "core/reptiles/palmate.bin":"9a36c72b7a28",
+  "core/reptiles/pondturtle.bin":"3c5d644d4162",
+  "core/reptiles/sand.bin":"c17e690194e9",
+  "core/reptiles/slowworm.bin":"5ab35e67df58",
+  "core/reptiles/smoothnewt.bin":"b01569f0c239",
+  "core/reptiles/smoothsnake.bin":"a960465e35f1",
+  "core/reptiles/toad.bin":"79278a232971",
+  "core/reptiles/tortoise.bin":"4b497a1c0d89",
+  "core/reptiles/treefrog.bin":"c6339521854b",
+  "core/reptiles/viviparous.bin":"b7ae7eb351a7",
   "core/carvingPlates/holland87.bin":"e039217a38a9",
   "core/carvingPlates/mccook154.bin":"b56290fb719c",
   "core/carvingPlates/meyer26a.bin":"4ae0aaef8f2e",
@@ -703,7 +726,7 @@ self.addEventListener('install', (e) => {
         GUIDES.map(async (f) => {
           try {
             if (await g.match(f)) return;
-            const res = await fetch(new Request(f + '?v=3e63bbca2ffb', { cache: 'reload' }));
+            const res = await fetch(new Request(f + '?v=79a82f25e6a7', { cache: 'reload' }));
             if (res.ok) await g.put(f, res);
           } catch {
             /* hentes neste gang */

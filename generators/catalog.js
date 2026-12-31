@@ -42,6 +42,12 @@ export const GROUPS = [
     ]
   ],
   [
+    "Frosker, øgler, slanger og skilpadder",
+    [
+      "reptiles"
+    ]
+  ],
+  [
     "Insekter og edderkopper",
     [
       "insects",
@@ -99,6 +105,7 @@ export const THEMES = [
     [
       "Fugler",
       "Pattedyr",
+      "Frosker, øgler, slanger og skilpadder",
       "Insekter og edderkopper",
       "Dyr i havet",
       "Skjeletter"
@@ -121,7 +128,7 @@ export const THEMES = [
 /** Hva hvert område er, i ord en nybegynner kjenner. Vises på flisene i velgeren. */
 export const THEME_INFO = {
   "Planter": "Nesler, ville planter, blader og bregner",
-  "Dyr": "Fugler, pattedyr, havdyr, insekter og skjeletter",
+  "Dyr": "Fugler, pattedyr, frosker, slanger, havdyr, insekter og skjeletter",
   "Kultur og håndverk": "Helleristninger og treskjæring",
   "Plakat og pennetest": "Sett tegningen i en plakat, eller prøv pennen"
 };
@@ -455,3 +462,7 @@ export function groupOf(meta) {
   for (const [name, ids] of GROUPS) if (ids.includes(meta.id)) return name;
   return meta.category || 'Annet';
 }
+
+// Lagt til fra edition/own/
+NAMES.reptiles = "Frosker, øgler og slanger";
+DESCRIPTIONS.reptiles = "Hele frosker, padder, salamandere, øgler, slanger og skilpadder, sporet strek for strek fra gamle tresnitt.";

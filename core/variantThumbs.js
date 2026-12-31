@@ -83,6 +83,7 @@ export const VARIANT_THUMBS = {
   poster: {"cols":5,"items":["layout:below","layout:above","layout:side","layout:behind","layout:text"]},
   reactionDiffusion: {"cols":6,"items":["preset:coral","preset:mitosis","preset:maze","preset:spots","preset:stripes","preset:worms","preset:fingerprints"]},
   reliefMap: {"cols":4,"items":["style:hachures","style:shade","style:both","style:flowLines"]},
+  reptiles: {"cols":6,"items":["species:frog","species:toad","species:natterjack","species:edible","species:treefrog","species:newt","species:smoothnewt","species:palmate","species:firesalamander","species:sand","species:viviparous","species:slowworm","species:adder","species:grass","species:smoothsnake","species:pondturtle","species:tortoise","species:hawksbill","species:leather"]},
   rhythm: {"cols":6,"items":["rule:golden","rule:fibonacci","rule:silver","rule:root2","rule:plastic","rule:arithmetic","rule:custom"]},
   rockArt: {"cols":5,"items":["figure:tegneby","figure:wheel","figure:rings","figure:spiral","figure:cups"]},
   roseEngine: {"cols":6,"items":["cam:sine","cam:petal","cam:arch","cam:zigzag","cam:ratchet","cam:bead"]},

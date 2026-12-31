@@ -11,10 +11,11 @@ import crypto from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { packStrokes, unpackStrokes } from '../edition/strokePack.js';
+import { ownFolders } from '../edition/own.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIST = path.join(root, 'edition/strokes.json');
-export const PACKED = ['birds', 'jellyfishPlates', 'insects', 'mammals', 'leafPlates', 'plantPlates', 'shellPlates', 'plates', 'seaPlates', 'skeletonPlates', 'carvingPlates', 'rockPlates'];
+export const PACKED = ['birds', 'jellyfishPlates', 'insects', 'mammals', 'leafPlates', 'plantPlates', 'shellPlates', 'plates', 'seaPlates', 'skeletonPlates', 'carvingPlates', 'rockPlates', ...ownFolders];
 export const codeOf = (data) => crypto.createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 16);
 
 /** Leser en datafil: kommentarene øverst og verdien etter `export default`. Null når filen ikke er en slik datafil. */

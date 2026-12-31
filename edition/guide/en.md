@@ -54,6 +54,7 @@ Press [[Velg hva du vil tegne]] and go from area to group to subject. The row at
 |---|---|
 | A bird | [[gen:birds]] |
 | Fox, deer, squirrel and other mammals | [[gen:mammals]] |
+| Frogs, newts, lizards, snakes and turtles | [[gen:reptiles]] |
 | A nettle, whole or in parts | [[gen:nettles]] |
 | Wild plants and flowers | [[gen:wildPlants]] |
 | Tree leaves and ferns | [[gen:leafVeins]], [[gen:ferns]] |
@@ -76,7 +77,7 @@ On the far left the drawing follows the original. Drag the sliders to the right 
 | [[Mørke partier (som originalen ← → lysere)]] | Lines are thinned out where they are closest together. Use it when the pen is broad or the drawing is small. |
 
 - [[Ferdig valg]] sets all three at once.
-- In [[gen:birds]] and [[gen:mammals]], [[Omgivelsene i bildet]] decides whether plants, ground and water are included. Without them the plot is much faster.
+- In [[gen:birds]], [[gen:mammals]] and [[gen:reptiles]], [[Omgivelsene i bildet]] decides whether plants, ground and water are included. Without them the plot is much faster.
 - [[gen:nettles]] and [[gen:wildPlants]] have [[Detaljnivå]] and [[Hull mellom streker]] instead. There you choose whether small breaks from the printing are kept, closed or made fully continuous.
 - [[gen:shells]] also has [[Luft mellom strekene (mm, alle strekene ← → færre)]]. Drag it to the right when the shell is small.
 

@@ -54,6 +54,7 @@ Tryck på [[Velg hva du vil tegne]] och gå från område till grupp till motiv.
 |---|---|
 | En fågel | [[gen:birds]] |
 | Räv, hjort, ekorre och andra däggdjur | [[gen:mammals]] |
+| Grodor, salamandrar, ödlor, ormar och sköldpaddor | [[gen:reptiles]] |
 | En brännässla, hel eller i delar | [[gen:nettles]] |
 | Vilda växter och blommor | [[gen:wildPlants]] |
 | Trädblad och ormbunkar | [[gen:leafVeins]], [[gen:ferns]] |
@@ -76,7 +77,7 @@ Längst till vänster följer teckningen originalet. Dra reglagen åt höger fö
 | [[Mørke partier (som originalen ← → lysere)]] | Det glesas ut där strecken ligger tätast. Använd den när pennan är bred eller teckningen är liten. |
 
 - [[Ferdig valg]] ställer in alla tre på en gång.
-- I [[gen:birds]] och [[gen:mammals]] bestämmer [[Omgivelsene i bildet]] om växter, mark och vatten ska vara med. Utan dem går plotten mycket snabbare.
+- I [[gen:birds]], [[gen:mammals]] och [[gen:reptiles]] bestämmer [[Omgivelsene i bildet]] om växter, mark och vatten ska vara med. Utan dem går plotten mycket snabbare.
 - [[gen:nettles]] och [[gen:wildPlants]] har [[Detaljnivå]] och [[Hull mellom streker]] i stället. Där väljer du om små avbrott från trycket ska vara kvar, stängas eller göras helt sammanhängande.
 - [[gen:shells]] har också [[Luft mellom strekene (mm, alle strekene ← → færre)]]. Dra den åt höger när skalet är litet.
 

@@ -1273,3 +1273,6 @@ export const DICE_RECIPES = {
     { levels: 5, detail: [0.7, 0.85], maxWidthMm: [7, 9], minWidthMm: [2.5, 3], follow: [0.85, 1] },
   ] },
 };
+
+// Lagt til fra edition/own/
+DICE_RECIPES.reptiles = {"sets":[{"species":{"of":["frog","edible","treefrog","newt","smoothnewt","palmate","sand","viviparous","slowworm","adder"]},"reptileGround":false,"tracePreset":"faithful","traceDetail":0,"traceDark":0},{"species":{"of":["toad","natterjack","grass","pondturtle","hawksbill","leather"]},"reptileGround":false,"tracePreset":"faithful","traceDetail":0,"traceDark":50},{"species":{"of":["frog","edible","sand","adder","viviparous"]},"reptileGround":true,"tracePreset":"faithful","traceDetail":0,"traceDark":0},{"species":{"of":["frog","sand","adder","grass","viviparous","treefrog","newt"]},"reptileGround":false,"tracePreset":"sketch","traceJoin":60,"traceDetail":40,"traceDark":60}]};
