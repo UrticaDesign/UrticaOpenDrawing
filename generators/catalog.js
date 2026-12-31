@@ -1,0 +1,454 @@
+// generators/catalog.js
+// Hvordan algoritmene vises i listen: grupper i fast rekkefølge (matematiske kurver først) og en kort
+// beskrivelse av hver. Gruppene her overstyrer meta.category, så listen kan ryddes uten å
+// endre hver generatorfil.
+
+export const GROUPS = [
+  [
+    "Brennesler",
+    [
+      "nettles"
+    ]
+  ],
+  [
+    "Ville planter",
+    [
+      "wildPlants"
+    ]
+  ],
+  [
+    "Blader og bregner",
+    [
+      "leafVeins",
+      "ferns"
+    ]
+  ],
+  [
+    "Kornbunt",
+    [
+      "seedHeads"
+    ]
+  ],
+  [
+    "Fugler",
+    [
+      "birds"
+    ]
+  ],
+  [
+    "Pattedyr",
+    [
+      "mammals"
+    ]
+  ],
+  [
+    "Insekter og edderkopper",
+    [
+      "wings",
+      "spiderWeb"
+    ]
+  ],
+  [
+    "Dyr i havet",
+    [
+      "seaLife",
+      "oldPlates",
+      "shells",
+      "jellyfish"
+    ]
+  ],
+  [
+    "Skjeletter",
+    [
+      "skeletons"
+    ]
+  ],
+  [
+    "Kulturmønstre",
+    [
+      "rockArt",
+      "woodCarving"
+    ]
+  ],
+  [
+    "Plakat og pennetest",
+    [
+      "poster",
+      "penTest"
+    ]
+  ]
+];
+
+/**
+ * Områder over gruppene, for velgeren i core/algoPicker.js. Hver gruppe må stå i ett område.
+ * [navn, [grupper]] inne i et område er et ekstra nivå: en samlegruppe med egne grupper under seg, som «Planter».
+ */
+export const THEMES = [
+  [
+    "Planter",
+    [
+      "Brennesler",
+      "Ville planter",
+      "Blader og bregner",
+      "Kornbunt"
+    ]
+  ],
+  [
+    "Dyr",
+    [
+      "Fugler",
+      "Pattedyr",
+      "Insekter og edderkopper",
+      "Dyr i havet",
+      "Skjeletter"
+    ]
+  ],
+  [
+    "Kultur og håndverk",
+    [
+      "Kulturmønstre"
+    ]
+  ],
+  [
+    "Plakat og pennetest",
+    [
+      "Plakat og pennetest"
+    ]
+  ]
+];
+
+/** Hva hvert område er, i ord en nybegynner kjenner. Vises på flisene i velgeren. */
+export const THEME_INFO = {
+  "Planter": "Nesler, ville planter, blader og bregner",
+  "Dyr": "Fugler, pattedyr, havdyr, insekter og skjeletter",
+  "Kultur og håndverk": "Helleristninger og treskjæring",
+  "Plakat og pennetest": "Sett tegningen i en plakat, eller prøv pennen"
+};
+
+/** Presise visningsnavn (overstyrer meta.name, så navnene er like i liste, filnavn og veiledning). */
+export const NAMES = {
+  mathCurves: 'Matematiske kurver (superformel og spiraler)',
+  lissajous: 'Lissajous-kurver',
+  spirograph: 'Rosetter (hypotrokoider og epitrokoider)',
+  epicycles: 'Episykler og Maurer-roser',
+  modularCircle: 'Gangetabell i sirkel og kurvesøm',
+  spaceFilling: 'Romfyllende kurver (Hilbert, Peano, Gosper)',
+  fractals: 'Fraktaler (Julia, Mandelbrot, Pythagoras-tre)',
+  torusKnot: 'Matematiske knuter (torusknuter)',
+  harmonograph: 'Harmonograf (pendeltegning)',
+  pintograph: 'Pintograf (tegnemaskin med stenger)',
+  cycloidMachine: 'Tannhjulsmaskin (sykloider)',
+  guilloche: 'Guilloché-bånd og rosetter',
+  chaosPendulum: 'Kaotiske pendler',
+  schotter: 'Orden til uorden (Schotter, Nees)',
+  truchet: 'Truchet-fliser',
+  tenPrint: 'Diagonallabyrint (10 PRINT)',
+  tessellation: 'Penrose-fliser og islamske stjernemønstre',
+  celticKnot: 'Keltiske knuter og flettverk',
+  mondrian: 'Rekursiv oppdeling (Mondrian)',
+  voronoi: 'Voronoi-celler og Delaunay-trekanter',
+  circlePacking: 'Sirkelpakking',
+  noodles: 'Nudler (bånd som bukter seg)',
+  maze: 'Labyrint',
+  cellularAutomaton: 'Cellulære automater',
+  opArt: 'Op-art (optiske illusjoner)',
+  moire: 'Moiré og interferens',
+  flowField: 'Flytfelt (støyfelt)',
+  joyPlot: 'Rygglinjer (joy plot)',
+  noiseTopo: 'Høydekoter fra støy',
+  differentialGrowth: 'Differensiell vekst',
+  phyllotaxis: 'Fyllotaksis (solsikkemønster)',
+  wood: 'Treverk og årringer',
+  treeCrown: 'Trekroner',
+  spiderWeb: 'Edderkoppnett',
+  seismograph: 'Seismograf (ekte målinger)',
+  nettles: 'Brennesler',
+  wildPlants: 'Vanlige planter',
+  leafVeins: 'Blader',
+  ferns: 'Bregner',
+  bark: 'Bark fra ulike trær',
+  succulents: 'Sukkulenter og kaktus',
+  gills: 'Skiver under sopphatter',
+  bulbCut: 'Løk og kål i snitt',
+  cones: 'Kongler',
+  cracks: 'Sprekker i leire og is',
+  cobbles: 'Brostein',
+  stone: 'Årer og lag i stein',
+  water: 'Vann og ringer',
+  beetleTracks: 'Barkbillespor',
+  lichen: 'Lav på stein',
+  shells: 'Skjell',
+  seedHeads: 'Vinterstander',
+  suminagashi: 'Suminagashi (blekk på vann)',
+  marbling: 'Marmorering med kam',
+  graining: 'Ådring (malte årer på møbler)',
+  crazing: 'Krakelert glasur og batikk',
+  pastePaper: 'Klisterpapir',
+  shibori: 'Shibori, brettet og bundet stoff',
+  paintedMarble: 'Malt marmor',
+  inkBlot: 'Blekk-klatt',
+  feathers: 'Fjær',
+  skeletons: 'Skjeletter',
+  seaUrchins: 'Sjøpiggsvin og sjøstjerner',
+  seaLife: 'Sjøstjerner, havdyr og alger',
+  birds: 'Fugler',
+  mammals: 'Pattedyr',
+  oldPlates: 'Gamle naturplansjer',
+  wings: 'Vinger',
+  coats: 'Pels',
+  scales: 'Skinn og skjell',
+  turtleShell: 'Skilpaddeskall',
+  combs: 'Bikake og vepsebol',
+  corals: 'Koraller',
+  jellyfish: 'Maneter',
+  rockArt: 'Helleristninger',
+  coins: 'Mynter og brakteater',
+  woodCarving: 'Treskjæring',
+  statues: 'Statuer',
+  paintings: 'Malerier og veggmalerier',
+  latticework: 'Gitterverk og blyglass',
+  substrate: 'Sprekkmønster (Substrate)',
+  physarum: 'Slimsopp (Physarum)',
+  dla: 'Krystallvekst (DLA)',
+  boids: 'Fugleflokk og fiskestim (boids)',
+  sandLines: 'Sandlinjer (zen-hage og sandspline)',
+  spaceColonization: 'Forgreining: trær, røtter og nerver',
+  lSystem: 'L-systemer (planter og fraktaler)',
+  reactionDiffusion: 'Reaksjon–diffusjon (Turing-mønstre)',
+  attractors: 'Merkelige attraktorer',
+  chladni: 'Chladni-figurer (stående bølger)',
+  fieldLines: 'Feltlinjer (magnetiske og elektriske felt)',
+  wireframe3d: '3D-flater som trådmodell',
+  meshModel: '3D-modell (legemer og STL)',
+  vectorImport: 'Fra andre maskiner (SVG, DXF, G-code, HPGL, broderi)',
+  isometric: 'Isometriske blokker',
+  photoSketch: 'Foto til skisse',
+  centerline: 'Midtlinje-vektorisering (strektegning)',
+  textImage: 'Tekst fra bilde',
+  vectorize: 'Vektorisering: omriss og flater',
+  scribbleSketch: 'Skribleskisse',
+  greedyLines: 'Lange linjer (subtraktiv skissing)',
+  imageTopography: 'Koter fra bildets toner',
+  crossHatching: 'Kryssskravering',
+  flowHatching: 'Formfølgende skravering',
+  imageFlow: 'Flytlinjer fra bildet',
+  lowPoly: 'Trekantmosaikk (lavpoly)',
+  halftone: 'Vektorrastrering (halvtone)',
+  photoTiles: 'Ruter og fliser fra foto',
+  stippling: 'Punktering (stippling)',
+  shortStrokes: 'Korte overlappende streker',
+  connectedSketch: 'Sammenhengende skisse (hver farge én linje)',
+  preciseLines: 'Presis strektegning av foto',
+  colorLayer: 'Fargelag (løs fargelegging)',
+  crossStitch: 'Korssting (broderi)',
+  tspArt: 'Én sammenhengende linje (TSP-kunst)',
+  spiralPortrait: 'Spiralportrett',
+  squiggleCam: 'Bølgelinjer etter tone',
+  concentricRings: 'Konsentriske ringer etter tone',
+  rhythm: 'Rytme og gjentakelse (gyldne snitt og andre regler)',
+  stringArt: 'Trådkunst (string art)',
+  topoContours: 'Høydekoter (ekte terreng)',
+  mapFromImage: 'Kart fra bilde (gamle kart og flyfoto)',
+  paintFromImage: 'Mal fra bilde (pensel og maling)',
+  paintByNumber: 'Maling etter tall',
+  charcoalGuide: 'Støttet kulltegning (blyantstreker til kull)',
+  terrainJoy: 'Terreng som rygglinjer (ekte høyder)',
+  coastline: 'Kystlinje med bølgelinjer',
+  streetMap: 'Gatekart (OpenStreetMap)',
+  figureGround: 'Bygningskart (figur og grunn)',
+  mapFill: 'Kart med mønsterfyll (sashiko og annet)',
+  gpxTrack: 'Turkart fra GPX',
+  worldMap: 'Verdenskart og Europakart',
+  orienteeringMap: 'Orienteringskart',
+  seaChart: 'Sjøkart med dybdekurver',
+  reliefMap: 'Skrånings- og relieffkart',
+  riverMap: 'Elver og vann',
+  circleMap: 'By i sirkel',
+  starMap: 'Stjernekart',
+  audioWave: 'Lyd: bølgeform, spektrum, rytme og tonehøyde',
+  morseCode: 'Morsekode (tekst eller lyd)',
+  penTest: 'Pennetest og kalibrering',
+  jigsaw: 'Puslespill',
+  calendar: 'Kalender',
+  poster: 'Plakat',
+};
+
+export const DESCRIPTIONS = {
+  charcoalGuide: 'Plotteren tegner tynne, nummererte blyantstreker. Du tegner over dem med kull, gruppe for gruppe, på skift med plotteren.',
+  photoSketch: 'Foto blir en håndtegnet skisse: kontur, skygge og detaljer rundt et fokuspunkt.',
+  textImage: 'Bokstavene fra en bokside, gammel skrift, et skjermbilde eller håndskrift blir omriss, streker eller mønster.',
+  centerline: 'Hver strek i en strektegning, gravyr eller håndskrift blir til én enkel linje. Ny skravering kan legges til.',
+  vectorize: 'Lyse og mørke områder i bildet får hvert sitt omriss og fylles med skravering.',
+  scribbleSketch: 'Løse, kruslete strøk som bygger opp tonen som en rask blyantskisse.',
+  greedyLines: 'Lange, rette linjer legges der bildet er mørkest, én etter én, til motivet trer fram.',
+  crossHatching: 'Klassisk skravering i flere lag og vinkler etter hvor mørkt bildet er.',
+  flowHatching: 'Skravering som følger formene og konturene i bildet.',
+  imageFlow: 'Linjer som flyter langs formene i bildet, tettere der det er mørkt.',
+  imageTopography: 'Bildet tegnes som et høydekart, med én linje for hvert trinn mellom lyst og mørkt.',
+  halftone: 'Rutenett av symboler som blir større der bildet er mørkt.',
+  photoTiles: 'Bildet blir til ruter som er minst der det er detaljer, eller til fliser med linjer som henger sammen.',
+  stippling: 'Tusenvis av punkter, tettest der bildet er mørkt.',
+  connectedSketch: 'Hver farge i bildet blir ett lag, og alle strekene i laget henger sammen i én linje. Fint når pennen ikke skal løftes.',
+  preciseLines: 'Tynne, nøyaktige linjer langs alle kantene i et foto, også i mørke partier. Legges øverst over fargelag.',
+  colorLayer: 'Én av fargene i bildet, lagt på løst som med tusj eller fargeblyant. Bruk flere lag under en presis strektegning.',
+  shortStrokes: 'Mange korte streker oppå hverandre, tettest og lengst der bildet er mørkt, som en blyantskisse.',
+  squiggleCam: 'Bølgelinjer som svinger mer i mørke partier.',
+  spiralPortrait: 'Én spiral som bølger eller blir tykkere i mørke partier.',
+  concentricRings: 'Ringer rundt et midtpunkt. De blir bølgete eller brutte etter hvor mørkt bildet er.',
+  rhythm: 'Rekker av sirkler, kvadrater eller buer som vokser i en fast rytme, for eksempel etter det gylne snitt.',
+  tspArt: 'Hele bildet som én sammenhengende linje uten pennløft.',
+  stringArt: 'Spiker og én tråd som går fram og tilbake og danner bildet.',
+  lowPoly: 'Bildet deles i trekanter. Mørke trekanter får tettere skravering.',
+  topoContours: 'Høydelinjer som på et turkart, laget fra ekte terreng.',
+  mapFromImage: 'Et gammelt kart eller flyfoto blir til linjer som kan plottes. Hver farge får sin egen penn.',
+  terrainJoy: 'Ekte terreng som tettliggende linjer, der fjellene skjuler det bak.',
+  coastline: 'Kystlinjen med bølgelinjer ut fra land.',
+  streetMap: 'Gater, vann og jernbane fra OpenStreetMap.',
+  figureGround: 'Alle bygninger som omriss med skravering.',
+  mapFill: 'Et ekte kart der hav, land, skog og hus får hvert sitt mønster. Kartet selv endres ikke.',
+  qgisMap: 'Lagene dine fra QGIS, hvert med sin penn og farge. Tegningen kan sendes tilbake til QGIS.',
+  gpxTrack: 'Turen din fra en GPX-fil oppå kart, med høydeprofil.',
+  orienteeringMap: 'Kart som i orientering, med høydelinjer, vann, stier og stup i hver sin farge, og en løype med poster.',
+  seaChart: 'Sjøkart med dybdekurver, dybdetall, grunt vann og kompassrose. Ikke til navigasjon.',
+  reliefMap: 'Fjell og daler vist med korte streker nedover bakkene, i stedet for høydelinjer.',
+  riverMap: 'Elver, bekker og innsjøer regnet ut fra høydedataene: hvor regnvannet renner.',
+  circleMap: 'Et rundt kartutsnitt med stedsnavnet og koordinatene skrevet rundt kanten.',
+  worldMap: 'Kart over hele verden, Europa, Norden eller en verdensdel. Virker uten nett.',
+  starMap: 'Stjernehimmelen over et sted på en bestemt dato og tid.',
+  paintFromImage: 'Et bilde blir til et maleri med noen få farger. Lyse flater males først og mørke detaljer til slutt.',
+  paintByNumber: 'Bildet deles i flater med tall, og hvert tall er en farge. Mal selv, eller la plotteren male.',
+  brushStrokes: 'Korte, buede penselstrøk som følger et felt, med spisse ender og tørr pensel.',
+  inkBlot: 'Søl, sprut, drypp og brettede klatter. Regnes ut, eller leses fra Krita, Procreate, papir eller foto.',
+  enso: 'Sirkler malt i ett strøk, med åpning og tørre striper, som i zen-kalligrafi.',
+  watercolorWash: 'Myke akvarellflekker i flere lag, fylt med penselstrøk frem og tilbake.',
+  brushDabs: 'Duppmaling: korte trykk med pensel i spiral, ringer eller rader.',
+  mathCurves: 'Blomster, sommerfugler, hjerter og spiraler laget av matematiske formler, gjentatt innover.',
+  modularCircle: 'Rette linjer mellom punkter på en sirkel, etter gangetabellen. Sammen ser de ut som buer.',
+  fractals: 'Mønstre som gjentar seg selv i mindre og mindre størrelse, som Mandelbrot, Julia og Pythagoras-treet.',
+  torusKnot: 'En tråd som snor seg i en matematisk knute, med en liten åpning der den går under seg selv.',
+  noodles: 'Tykke bånd som bukter seg og går over og under hverandre, som nudler, slanger, rør eller tau.',
+  maze: 'Labyrint med firkantede, runde, sekskantede eller trekantede ganger. Løsningen kan ligge på eget lag.',
+  cellularAutomaton: 'Ruter som slås av og på etter enkle regler, rad for rad. Bygger på Wolframs regler og Conways Game of Life.',
+  crossStitch: 'Bildet som korssting i farger fra bildet. Velg antall farger, og hvor tett kryssene skal stå.',
+  schotter: 'Kvadrater i ryddige rader som blir mer og mer uordnet nedover arket.',
+  truchet: 'Fliser med buer eller diagonaler som danner sammenhengende mønstre.',
+  tenPrint: 'Tilfeldige / og \\ som danner en labyrint (etter et kjent program fra 1982).',
+  mondrian: 'Arket deles i store og små felt, og noen av dem fylles med skravering.',
+  tessellation: 'Penrose-fliser og islamske stjernemønstre.',
+  celticKnot: 'Flettverk og knuter der båndene går over og under hverandre.',
+  opArt: 'Linjer som bukter seg og gir optiske bevegelser.',
+  moire: 'To eller flere linjemønstre oppå hverandre, så nye mønstre ser ut til å oppstå.',
+  spaceFilling: 'Én lang linje som fyller hele flaten uten å krysse seg selv, for eksempel Hilbert og Peano.',
+  voronoi: 'Arket deles i celler, omtrent som såpebobler eller mønsteret på en giraff.',
+  circlePacking: 'Sirkler som fyller flaten uten å overlappe, med fyll i hver sirkel.',
+  spirograph: 'Rosetter og rosekurver fra rullende hjul, slik som i tegneleken Spirograph®.',
+  lissajous: 'Myke sløyfer som oppstår når noe svinger fram og tilbake i to retninger samtidig.',
+  harmonograph: 'Én lang strek, som tegnet av en pendel som svinger saktere og saktere.',
+  pintograph: 'Tegnemaskin med to roterende skiver og stenger.',
+  cycloidMachine: 'Mønstre fra tannhjul som ruller inni hverandre, som i en gammel tegnemaskin.',
+  epicycles: 'Sirkler som går rundt på andre sirkler, og mønstre etter banene til planetene.',
+  guilloche: 'Bånd og rosetter som på pengesedler.',
+  chaosPendulum: 'Sporet etter en pendel som svinger uforutsigbart. Små endringer gir helt nye tegninger.',
+  flowField: 'Linjer som flyter over arket, som gress i vind eller vann i en elv.',
+  joyPlot: 'Tettliggende fjellrygger der de fremre skjuler de bakre.',
+  noiseTopo: 'Høydelinjer som på et kart, men landskapet er oppdiktet.',
+  differentialGrowth: 'En linje som vokser og bukter seg som korall eller hjernevev.',
+  wood: 'Årringer og mønsteret i en planke, for 17 slags tre, som eik, furu og bjørk.',
+  treeCrown: 'Et tre med greiner og krone. Velg en art, eller bruk et foto av et tre mot himmelen.',
+  seismograph: 'Ekte målinger av jordskjelv: kjente skjelv, eller en dato og et sted du velger selv.',
+  spiderWeb: 'Nett etter edderkopper som lever i Norden, med dugg og slitasje, eller lest fra et foto.',
+  bulbCut: 'Løk, purre og rødkål skåret over, med lag på lag og folder, tegnet eller lest fra et foto.',
+  cracks: 'Tørr leire, blank is og rim på vinduet, med sprekker og flak, tegnet eller lest fra et foto.',
+  cobbles: 'Brostein lagt i buer, rader, vifter eller ringer. Kan også tegnes etter et foto.',
+  stone: 'Striper, årer og korn i stein, eller mineraler i mikroskop. Kan også tegnes etter et foto.',
+  water: 'Ringer etter dråper, små bølger og lys som speiles i vannet. Kan også tegnes etter et foto.',
+  beetleTracks: 'Gangene som barkbiller og larvene deres gnager under barken, tegnet eller lest fra et foto.',
+  lichen: 'Kartlav, gulkrinslav og bladlav som vokser over en stein, tegnet eller lest fra et foto.',
+  shells: '23 skjell og snegler, sporet strek for strek fra kobberstikk fra 1777. Kan også tegnes etter et foto.',
+  suminagashi: 'Japansk marmorering: ringer av blekk på vann, formet av pust og drag. Ringene kan også tegne et foto.',
+  marbling: 'Farge på vann dras med kam og pinne til bølger, vifter og snirkler. Regnes ut, eller leses fra et foto.',
+  pastePaper: 'Kammer, fingre og stempler trukket gjennom vått, farget klister, slik gammelt bokbinderpapir ble laget.',
+  shibori: 'Stoff som brettes, surres, bindes eller sys før det farges, så fargen lager mønster. Også fra et foto.',
+  crazing: 'Sprekker i glasuren på vaser og fat, og i voksen på batikk. Regnes ut, eller leses fra et foto.',
+  graining: 'Malte årer som ligner eik, mahogni eller furu, på dører og møbler. Regnes ut, eller leses fra et foto.',
+  paintedMarble: 'Hvit marmor, porfyr og verde antico, malt på søyler, gulv og plater. Regnes ut, eller leses fra et foto.',
+  feathers: 'Fjær fra navngitte fugler og fjærkledde dinosaurer, stråle for stråle, tegnet eller lest fra et foto.',
+  skeletons: 'Skjeletter av fisk, fugler, dinosaurer og andre dyr, sporet strek for strek fra gamle plansjer, eller lest fra et foto.',
+  wings: 'Vinger fra øyenstikkere og sommerfugler, med ribber og celler. Høyre og venstre side er aldri helt like.',
+  coats: 'Mønsteret i pelsen til sebra, sjiraff, tiger, leopard og andre kattedyr, tegnet hår for hår.',
+  scales: 'Skjellene på slanger, øgler og fisk, som skinn over arket eller som en hel slange.',
+  turtleShell: 'Skallet på sju skilpadder, sett ovenfra. Hver plate vokser i ringer, slik årringer gjør i et tre.',
+  combs: 'Bikaker med honning og yngel, vepsebol av stripet papir og krukkene i et humlebol.',
+  corals: 'Seks slags koraller, fra hjernekorallens buktende daler til øyekorallen i norske fjorder.',
+  jellyfish: 'Vannmenn og andre maneter (gopler), sporet strek for strek fra gamle pennetegninger.',
+  seaLife: 'Sjøstjerner, krabber, sjøkreps, reke og alger fra nordiske farvann, sporet strek for strek fra gamle tegninger.',
+  seaUrchins: 'Sjøpiggsvin (kråkeboller), sjøstjerner og slektninger av dem, nålevende og fossile. Regnes ut, eller leses fra et foto.',
+  mammals: 'Elg, hjort, rev, ekorn, harer og andre pattedyr, sporet strek for strek fra gamle tresnitt.',
+  birds: 'Fugler sporet strek for strek fra tresnittene i Yarrells fuglebok, med eller uten omgivelsene.',
+  oldPlates: 'Motiver sporet strek for strek fra gamle naturplansjer: Blochs fisker, fiskene fra Cornwall hos Ray og Eytons fugleskjelett.',
+  rockArt: 'Skip, dyr, hjul og mennesker hugget eller malt på berg. Regnes ut, eller leses fra et foto.',
+  coins: 'Gamle mynter og gullsmykker med motiv, perler og din egen tekst. Regnes ut, eller leses fra et foto.',
+  woodCarving: 'Karveskurd, bladranker, dyr i slyng og flettede bånd. Regnes ut, eller leses fra et foto.',
+  statues: 'Ekte skulpturer i streker som et kobberstikk, tegnet fra frie foto. Eller les en statue fra ditt eget foto.',
+  paintings: 'Bilder i penselstrøk, eller konturer og felt som på en vegg. Hver farge får sitt lag. Regnes ut, eller fra foto.',
+  latticework: 'Porter i smijern, blyglass, rosevinduer og blonder, med farger i feltene. Regnes ut, eller fra et foto.',
+  cones: 'Kongler fra gran, furu og andre trær, lukket eller åpne, sett fra siden eller fra enden.',
+  wildPlants: '50 vanlige planter som løvetann, tyttebær og blåveis, sporet fra tresnitt, kobberstikk og malte plansjer.',
+  nettles: 'Stornesle og smånesle med rot, skudd, blomster, frukt og brennhår, sporet strek for strek fra gamle tresnitt og trestikk.',
+  leafVeins: 'Blader fra trær: ekte blader sporet fra avtrykk, og utregnede blader som kan formes. Kan også tegnes etter et foto.',
+  bark: 'Bark med ribber, plater, flak eller korkporer, slik den sprekker hos hvert tre. Kan også tegnes etter et foto.',
+  succulents: 'Rosetter av tykke blader, og kaktuser med ribber, vorter og torner. Kan også tegnes etter et foto.',
+  gills: 'Undersiden av sopper, med skiver, ribber, porer eller pigger. Kan også tegnes etter et foto.',
+  ferns: 'Bregner med finner og småfinner, helt utrullet eller med rull i spissen. Kan også tegnes etter et foto.',
+  seedHeads: 'Tørre planter slik de står om vinteren, med stengler og frøkapsler. Kan også tegnes etter et foto.',
+  phyllotaxis: 'Frø i spiraler, slik de ligger i en solsikke eller en kongle.',
+  substrate: 'Sprekker som vokser til de treffer hverandre: leire, is, lakk eller bykart.',
+  physarum: 'Et nett av årer som vokser fram av seg selv, slik en slimsopp leter etter mat.',
+  dla: 'Små korn driver rundt og fester seg til hverandre, så det vokser fram former som rimfrost og koraller.',
+  boids: 'En flokk fugler eller en fiskestim i bevegelse, som figurer eller som sporene etter dem.',
+  sandLines: 'Rakede linjer rundt steiner i en zen-hage, eller silkebånd av drivende kurver.',
+  spaceColonization: 'Trær, røtter og nerver som vokser mot lyset.',
+  lSystem: 'Planter og fraktaler fra enkle regler.',
+  reactionDiffusion: 'Flekker, striper og labyrinter som på sebraer, leoparder og koraller.',
+  attractors: 'Slyngede baner som aldri gjentar seg helt, for eksempel Lorenz, som ligner en sommerfugl.',
+  chladni: 'Mønstrene sand danner på en vibrerende plate.',
+  fieldLines: 'Magnetiske eller elektriske feltlinjer rundt poler.',
+  wireframe3d: 'Figurer i 3D tegnet med bare kantene. Linjer på baksiden er skjult.',
+  vectorImport: 'Tegn en fil fra en annen maskin, for eksempel en laser, vinylkutter eller broderimaskin. Eksperimentelt.',
+  meshModel: 'En ferdig 3D-figur, for eksempel en fotball eller edelsten, eller din egen modell fra 3D-printing (STL).',
+  isometric: 'Isometriske blokker, byer og trapper, med skarpe eller avrundede kanter.',
+  landscape: 'Fjell, sol og vann i perspektiv.',
+  fantasyMap: 'Oppdiktede øyer og riker med kyst, fjell og elver.',
+  skyline: 'Bysilhuett med hus, tårn og vinduer.',
+  metroMap: 'Oppdiktet T-banekart med linjer og stasjoner.',
+  cityMap: 'Oppdiktet bykart med gater, kvartaler og parker.',
+  wordPattern: 'Egne ord som ordsky, eller skrevet i linjer, bølger, spiraler, ringer og langs kanten av en form.',
+  textFrame: 'Tekst i plotterskrift og rammer, også teknisk tegningsramme.',
+  audioWave: 'Lyd blir til en tegning, for eksempel bølger, søyler eller en spiral som på en vinylplate.',
+  morseCode: 'Tekst eller lyd som morsekode i rader, ringer eller spiral. Teksten kan skrives eller snakkes inn.',
+  penTest: 'Testark for nye penner og papir.',
+  jigsaw: 'Puslespillbrikker med knotter, til å tegne på et bilde eller skjære med laser eller kniv.',
+  poster: 'Overskrift, tekst og egne design satt sammen til en plakat. Last inn ett eller flere design, eller bruk et ferdig motiv.',
+  calendar: 'Års-, måneds- og ukekalender i ni oppsett, med kanter og plass til et eget design. På fem språk.',
+  hootNanny: 'En skive og to armer som møtes i pennen, som leken Hoot-Nanny (Magic Designer) fra 1930-årene.',
+  meccanograph: 'Bordet går rundt mens to veiver svinger, som i meccanografen (Meccanograph) fra byggesettet Meccano.',
+  cycloidotrope: 'Flettede rosetter risset i en rund glassplate, som i cycloidotropen til gamle lysbildeapparater.',
+  roseEngine: 'Bølgende ringer som på gamle lommeur. En dreiebenk (rose engine) vugger mot et kamhjul.',
+  geometricChuck: 'Løkker av tannhjul på tannhjul: geometrisk kjoks, geometrisk penn og episykloidramme.',
+  ellipsograph: 'Nøyaktige ellipser, tegnet av en stang som glir i to spor (Arkimedes\' trammel).',
+  pantograph: 'Kopierer et motiv i mindre målestokk, snudd eller speilvendt. Pantograf og eidograf.',
+  curveTracer: 'Følg en kurve og se den bli rundere, eller tegn profilen til lister og buer (cymograf).',
+  harmonicSynth: 'Mange myke bølger legges sammen til firkanter, tagger og interferens (Fourier-synthesizer).',
+  tideMachine: 'Flo og fjære fra månen og solen, for datoene du velger. Steder i Norge og eksempler. Ikke til sjøs.',
+  faraday: 'Ruter, sekskanter og stjerner på vann som rister av lyd (cymatikk, Faraday-bølger).',
+  eidophone: 'Blomster og stjerner av toner, slik en stemme former pulver på en membran.',
+  sandTable: 'En kule som ruller i sand uten å løftes. Hele tegningen er én linje.',
+  heleShaw: 'Runde fingre som brer seg når en tynn væske presses inn i en tykk.',
+  ferrofluid: 'Piggene i en magnetisk væske, rett ovenfra eller på skrå.',
+};
+
+/** Gruppen en algoritme hører til (faller tilbake til meta.category). */
+export function groupOf(meta) {
+  for (const [name, ids] of GROUPS) if (ids.includes(meta.id)) return name;
+  return meta.category || 'Annet';
+}

@@ -1,0 +1,166 @@
+// tools/sync-engine.mjs
+// Henter motoren og tegningene fra UrticaOpenPlot og setter dem sammen til UrticaOpenDrawing.
+//   node tools/sync-engine.mjs --from=../UrticaOpenPlot
+// Alt som kopieres, står i edition/engine.json sammen med utgaven det kom fra. Egne valg står i edition/config.mjs.
+// Hver tilpasning under må treffe nøyaktig. Er noe endret i UrticaOpenPlot, stopper skriptet og sier hvilken det gjelder.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, WORDS, OFFLINE_MB } from '../edition/config.mjs';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
+if (!fs.existsSync(path.join(from, 'sketch.js'))) throw new Error(`Fant ikke ${SISTER} i ${from}. Bruk --from=<mappe>`);
+const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
+const src = (f) => fs.readFileSync(path.join(from, f), 'utf8');
+const has = (f) => fs.existsSync(path.join(from, f));
+
+const out = new Map(); // fil -> innhold (tekst eller Buffer)
+/** Bytter ut nøyaktig ett sted. */
+function patch(file, find, to) {
+  const s = out.get(file);
+  const n = typeof find === 'string' ? s.split(find).length - 1 : [...s.matchAll(new RegExp(find.source, find.flags.includes('g') ? find.flags : find.flags + 'g'))].length;
+  if (n !== 1) throw new Error(`${file}: tilpasningen traff ${n} steder, ventet 1: ${String(find).slice(0, 90)}`);
+  out.set(file, s.replace(find, typeof to === 'function' ? to : () => to));
+}
+
+// 1. Verktøyene som skal være med
+const indexSrc = src('generators/index.js');
+const imported = [...indexSrc.matchAll(/^import \* as (\w+) from '\.\/(\w+)\.js';$/gm)].map((m) => m[1]);
+const tools = Object.keys(TOOLS).filter((id) => {
+  if (imported.includes(id)) return true;
+  if (!TOOLS[id].optional) throw new Error(`Verktøyet ${id} finnes ikke i ${SISTER}`);
+  return false;
+});
+const kept = [...tools, ...HELPERS];
+for (const id of imported) {
+  if (!kept.includes(id) && !(id in NOT_HERE) && /\btraced:/.test(src(`generators/${id}.js`))) console.warn(`OBS: ${id} har sporede tegninger, men står ikke i edition/config.mjs`);
+}
+
+// 2. Filene programmet bruker, funnet ved å følge import fra start
+const FOLDERS = new Set();
+function follow(f) {
+  if (out.has(f)) return;
+  let s = src(f);
+  if (f === 'generators/index.js') {
+    s = s.replace(/^import \* as (\w+) from '\.\/\w+\.js';\n/gm, (line, id) => (kept.includes(id) ? line : ''));
+    s = s.replace(/^export const GENERATORS = \[.*\];$/m, () => {
+      const rules = tools.filter((id) => TOOLS[id].key || TOOLS[id].fixed).map((id) => `  ${id}: { key: ${JSON.stringify(TOOLS[id].key)}, keep: ${TOOLS[id].keep}, fixed: ${JSON.stringify(TOOLS[id].fixed)} },`);
+      return `const RULES = {\n${rules.join('\n')}\n};\nexport const GENERATORS = [${kept.join(', ')}].map((g) => onlyTraced(g, RULES[g.meta.id]));\nfitRecipes(DICE_RECIPES, GENERATORS, RULES);`;
+    });
+    s = s.replace("import { NAMES } from './catalog.js';", "import { NAMES } from './catalog.js';\nimport { onlyTraced, fitRecipes } from './edition.js';\nimport { DICE_RECIPES } from '../core/diceRecipes.js';");
+    if (!s.includes('onlyTraced(g') || !s.includes("from './edition.js'")) throw new Error('generators/index.js har fått en ny form');
+  }
+  out.set(f, s);
+  for (const m of s.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s+'(\.[^']+)'|(?:^|\n)import\s+'(\.[^']+)'/g)) {
+    const t = path.posix.join(path.posix.dirname(f), m[1] || m[2]);
+    if (t !== 'generators/edition.js') follow(t);
+  }
+}
+follow('sketch.js');
+follow('core/worker.js');
+out.set('generators/edition.js', fs.readFileSync(path.join(root, 'edition/edition.js'), 'utf8'));
+// Mappene med sporede streker, og bare motivene som hører til verktøyene her
+const traced = [...out.get('core/tracedData.js').matchAll(/^ {2}(\w+): \(id\) => import\(/gm)].map((m) => m[1]);
+for (const folder of traced) {
+  if (kept.some((id) => out.get(`generators/${id}.js`).includes(`folder: '${folder}'`))) FOLDERS.add(folder);
+  else patch('core/tracedData.js', new RegExp(`^ {2}${folder}: .*\\n`, 'm'), '');
+}
+const all = (dir, ok = () => true) => {
+  for (const f of fs.readdirSync(path.join(from, dir), { recursive: true }).map((x) => x.split(path.sep).join('/')).sort()) {
+    const rel = `${dir}/${f}`;
+    if (fs.statSync(path.join(from, rel)).isDirectory() || !ok(rel)) continue;
+    if (!out.has(rel)) out.set(rel, /\.(js|mjs|json|css|html|txt|md|sh|bat|command|webmanifest)$/.test(rel) ? src(rel) : fs.readFileSync(path.join(from, rel)));
+  }
+};
+for (const f of FOLDERS) all(`core/${f}`);
+all('vendor');
+all('LICENSES');
+all('assets/plates');
+all('assets/variants', (f) => kept.includes(path.basename(f, '.webp')));
+all('docs/guide/thumbs', (f) => kept.includes(path.parse(f).name));
+all('tools/offline-install');
+for (const f of fs.readdirSync(path.join(root, 'edition/thumbs'))) out.set(`docs/guide/thumbs/${f}`, fs.readFileSync(path.join(root, 'edition/thumbs', f)));
+for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js'])
+  if (has(f)) out.set(f, src(f));
+if (has('assets/urtica-design-logo.png')) out.set('assets/urtica-design-logo.png', fs.readFileSync(path.join(from, 'assets/urtica-design-logo.png')));
+
+// 3. Navnet, og et eget lager i nettleseren. Begge programmene ligger på samme adresse (urticadesign.github.io), så like
+//    navn ville blandet oppsettene, og det ene programmet ville slettet filene til det andre
+for (const [f, s] of out) {
+  if (typeof s !== 'string' || f.startsWith('vendor/') || f.startsWith('LICENSE')) continue;
+  out.set(
+    f,
+    s
+      .replaceAll(SISTER, NAME)
+      .replaceAll(SISTER.toUpperCase(), NAME.toUpperCase())
+      .replaceAll('Urtica<span>OpenPlot</span>', 'Urtica<span>OpenDrawing</span>')
+      .replace(/'(?:penplotter-generator|urtica-openplot):/g, "'urtica-opendrawing:")
+      .replace(/'penplotter-(lang|theme|uilevel|stage-size)'/g, "'urtica-opendrawing-$1'")
+      .replace(/(['"`])urtica-openplot-/g, '$1urtica-opendrawing-')
+  );
+}
+// Ordene som er annerledes her
+const LANG_FILES = ['i18n/keys.js', 'i18n/da.js', 'i18n/en.js', 'i18n/sv.js', 'i18n/de.js'];
+for (const [old, now] of WORDS) {
+  LANG_FILES.forEach((f, i) => {
+    if (!out.get(f).includes(old[i])) throw new Error(`${f}: fant ikke «${old[i]}»`);
+    out.set(f, out.get(f).replaceAll(old[i], now[i]));
+  });
+  for (const [f, s] of out) if (typeof s === 'string' && !LANG_FILES.includes(f) && /\.(js|html)$/.test(f) && !f.startsWith('vendor/')) out.set(f, s.replaceAll(old[0], now[0]));
+}
+patch('core/imageStore.js', "const DB = 'penplotter-generator'", "const DB = 'urtica-opendrawing'");
+patch('core/localData.js', "['penplotter', 'urtica-openplot']", "['urtica-opendrawing']");
+
+// 4. Katalogen
+const js = (v) => JSON.stringify(v, null, 2);
+const groups = GROUPS.map(([n, ids]) => [n, ids.filter((id) => kept.includes(id))]).filter(([, ids]) => ids.length);
+const placed = groups.flatMap(([, ids]) => ids);
+for (const id of kept) if (!placed.includes(id)) throw new Error(`${id} mangler i GROUPS`);
+patch('generators/catalog.js', /^export const GROUPS = \[\n[\s\S]*?^\];/m, `export const GROUPS = ${js(groups)};`);
+patch('generators/catalog.js', /^export const THEMES = \[\n[\s\S]*?^\];/m, `export const THEMES = ${js(THEMES)};`);
+patch('generators/catalog.js', /^export const THEME_INFO = \{\n[\s\S]*?^\};/m, `export const THEME_INFO = ${js(THEME_INFO)};`);
+
+// 5. Programmet
+patch('sketch.js', '\n  buildSeismicPanel();\n', '\n'); // seismografen er ikke med
+patch('core/i18n.js', /^/, "import '../generators/firstVisit.js';\n");
+out.set('generators/firstVisit.js', fs.readFileSync(path.join(root, 'edition/firstVisit.js'), 'utf8'));
+patch('core/algoPicker.js', '    if (!pickImage) return;', '    return; // opplasting av bilder hører til i UrticaOpenPlot\n    if (!pickImage) return;');
+patch('index.html', /offline-versjonen \(omtrent \d+ MB\)/, `offline-versjonen (omtrent ${OFFLINE_MB} MB)`);
+const link = 'https://urticadesign.github.io/UrticaOpenPlot/';
+patch('index.html', '\n        <details class="explain" id="about-algo">', `\n        <p class="muted sister-link">Mønstre, kart og foto til tegning finner du i <a href="${link}" target="_blank" rel="noopener" class="no-i18n">${SISTER}</a></p>\n        <details class="explain" id="about-algo">`);
+patch('index.html', /(<meta name="claude:search" content=")[^"]*"/, (m, a) => `${a}Tegninger for penplotter, sporet strek for strek fra gamle bøker: fugler, planter, skjell, havdyr, pattedyr og skjeletter. Last ned plotteklar SVG i millimeter."`);
+patch('index.html', '<details class="group" id="guide-section">', '<details class="group" id="guide-section" hidden>'); // egen veiledning kommer
+patch('index.html', /(<p class="muted credits-intro">)[^<]*(<\/p>)/, (m, a, b) => a + TEXTS.find(([t]) => t.startsWith('Tegningene er sporet'))[0] + b);
+patch('manifest.webmanifest', /"description": "[^"]*"/, '"description": "Tegninger for penplotter, sporet strek for strek fra gamle bøker. Virker uten nett etter installasjon."');
+
+// 6. Egne tekster på fem språk
+const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
+['keys', 'da', 'en', 'sv', 'de'].forEach((lang, i) => {
+  const f = `i18n/${lang}.js`;
+  const known = out.get('i18n/keys.js');
+  const add = TEXTS.filter(([nb]) => i === 0 ? !known.includes(`\n${JSON.stringify(nb)},`) : !TEXTS.skip?.has(nb));
+  if (i === 0) TEXTS.skip = new Set(TEXTS.filter((t) => !add.includes(t)).map(([nb]) => nb));
+  patch(f, /\n\];\s*$/, () => '\n' + add.map((t) => JSON.stringify(t[i].replace(NUM, '#')) + ',\n').join('') + '];\n');
+});
+
+// 7. Byggeverktøyene
+patch('tools/build-sw.mjs', "import { GUIDES } from './build-guide.mjs';", 'const GUIDES = {};');
+patch('tools/build-sw.mjs', "fs.readdirSync(path.join(root, 'assets/maps'))", "(fs.existsSync(path.join(root, 'assets/maps')) ? fs.readdirSync(path.join(root, 'assets/maps')) : [])");
+patch('tools/build-sw.mjs', /const tracedDirs = \[.*\];/, `const tracedDirs = ${JSON.stringify([...FOLDERS].map((f) => `core/${f}`))};`);
+for (const f of ['tools/build-offline.mjs']) if (/build-guide/.test(out.get(f))) patch(f, /import \{ GUIDES \} from '[^']*build-guide\.mjs';/, 'const GUIDES = {};');
+
+patch('tests/i18n.test.js', "'OpenPlot'", "'OpenDrawing'");
+patch('tests/i18n.test.js', "test('tegninger som skriver på valgt språk", "test.skip('gjelder verktøy i UrticaOpenPlot: tegninger som skriver på valgt språk");
+
+// 8. Skriv: ta bort det som ble kopiert sist, og legg inn det nye
+const list = path.join(root, 'edition/engine.json');
+if (fs.existsSync(list)) for (const f of JSON.parse(fs.readFileSync(list, 'utf8')).files) if (!out.has(f)) fs.rmSync(path.join(root, f), { force: true });
+for (const [f, s] of out) {
+  fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+  fs.writeFileSync(path.join(root, f), s);
+  if (/\.(sh|command)$/.test(f)) fs.chmodSync(path.join(root, f), 0o755);
+}
+fs.writeFileSync(list, JSON.stringify({ from: `https://github.com/UrticaDesign/${SISTER}`, commit: git('rev-parse', 'HEAD'), date: git('log', '-1', '--format=%cI'), tools: kept, files: [...out.keys()].sort() }, null, 1) + '\n');
+for (const t of ['csp.mjs', 'build-sw.mjs']) execFileSync('node', [path.join(root, 'tools', t)], { stdio: 'inherit' });
+console.log(`${out.size} filer fra ${SISTER} ${git('rev-parse', '--short', 'HEAD')}: ${tools.length} tegneverktøy og ${HELPERS.length} hjelpere`);
