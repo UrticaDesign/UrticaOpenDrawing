@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, WORDS, OFFLINE_MB } from '../edition/config.mjs';
+import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, OFFLINE_MB } from '../edition/config.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
@@ -81,7 +81,7 @@ all('assets/variants', (f) => kept.includes(path.basename(f, '.webp')));
 all('docs/guide/thumbs', (f) => kept.includes(path.parse(f).name));
 all('tools/offline-install');
 for (const f of fs.readdirSync(path.join(root, 'edition/thumbs'))) out.set(`docs/guide/thumbs/${f}`, fs.readFileSync(path.join(root, 'edition/thumbs', f)));
-for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js'])
+for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/build-guide.mjs', 'tools/build-guide-images.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js', 'tests/guide.test.js'])
   if (has(f)) out.set(f, src(f));
 if (has('assets/urtica-design-logo.png')) out.set('assets/urtica-design-logo.png', fs.readFileSync(path.join(from, 'assets/urtica-design-logo.png')));
 
@@ -120,6 +120,10 @@ for (const id of kept) if (!placed.includes(id)) throw new Error(`${id} mangler 
 patch('generators/catalog.js', /^export const GROUPS = \[\n[\s\S]*?^\];/m, `export const GROUPS = ${js(groups)};`);
 patch('generators/catalog.js', /^export const THEMES = \[\n[\s\S]*?^\];/m, `export const THEMES = ${js(THEMES)};`);
 patch('generators/catalog.js', /^export const THEME_INFO = \{\n[\s\S]*?^\};/m, `export const THEME_INFO = ${js(THEME_INFO)};`);
+for (const [id, texts] of Object.entries(DESCRIPTIONS)) {
+  patch('generators/catalog.js', new RegExp(`(?<=^export const DESCRIPTIONS = [\\s\\S]*?^  ${id}: )'[^\\n]*'(?=,$)`, 'm'), `'${texts[0]}'`);
+  TEXTS.push(texts);
+}
 
 // 5. Programmet
 patch('sketch.js', '\n  buildSeismicPanel();\n', '\n'); // seismografen er ikke med
@@ -130,7 +134,6 @@ patch('index.html', /offline-versjonen \(omtrent \d+ MB\)/, `offline-versjonen (
 const link = 'https://urticadesign.github.io/UrticaOpenPlot/';
 patch('index.html', '\n        <details class="explain" id="about-algo">', `\n        <p class="muted sister-link">Mønstre, kart og foto til tegning finner du i <a href="${link}" target="_blank" rel="noopener" class="no-i18n">${SISTER}</a></p>\n        <details class="explain" id="about-algo">`);
 patch('index.html', /(<meta name="claude:search" content=")[^"]*"/, (m, a) => `${a}Tegninger for penplotter, sporet strek for strek fra gamle bøker: fugler, planter, skjell, havdyr, pattedyr og skjeletter. Last ned plotteklar SVG i millimeter."`);
-patch('index.html', '<details class="group" id="guide-section">', '<details class="group" id="guide-section" hidden>'); // egen veiledning kommer
 patch('index.html', /(<p class="muted credits-intro">)[^<]*(<\/p>)/, (m, a, b) => a + TEXTS.find(([t]) => t.startsWith('Tegningene er sporet'))[0] + b);
 patch('manifest.webmanifest', /"description": "[^"]*"/, '"description": "Tegninger for penplotter, sporet strek for strek fra gamle bøker. Virker uten nett etter installasjon."');
 
@@ -145,10 +148,19 @@ const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
 });
 
 // 7. Byggeverktøyene
-patch('tools/build-sw.mjs', "import { GUIDES } from './build-guide.mjs';", 'const GUIDES = {};');
 patch('tools/build-sw.mjs', "fs.readdirSync(path.join(root, 'assets/maps'))", "(fs.existsSync(path.join(root, 'assets/maps')) ? fs.readdirSync(path.join(root, 'assets/maps')) : [])");
 patch('tools/build-sw.mjs', /const tracedDirs = \[.*\];/, `const tracedDirs = ${JSON.stringify([...FOLDERS].map((f) => `core/${f}`))};`);
-for (const f of ['tools/build-offline.mjs']) if (/build-guide/.test(out.get(f))) patch(f, /import \{ GUIDES \} from '[^']*build-guide\.mjs';/, 'const GUIDES = {};');
+// Veiledningen: egne kilder og skjermbilder i edition/guide, samme byggeverktøy
+const G = 'tools/build-guide.mjs';
+patch(G, "const SRC = path.join(root, 'docs/guide');", "const SRC = path.join(root, 'edition/guide');");
+patch(G, "path.join(SRC, 'thumbs', id + '.jpg')", "path.join(root, 'docs/guide/thumbs', id + '.jpg')");
+patch(G, 'DATA_CREDITS.map(', "DATA_CREDITS.filter(([s]) => !/^(d3-celestial|Høydedata|Danmarks Højdemodel|Mapterhorn|PMTiles|Natural Earth|OpenStreetMap|Overture|IUCN|Mammal Diversity|Demolyden)/.test(s)).map(");
+for (const [a, b] of [['Algoritme', 'Tegning'], ['Algorithm', 'Drawing'], ['Algoritm', 'Teckning'], ['Algorithmus', 'Zeichnung']]) out.set(G, out.get(G).replaceAll(`algo: '${a}'`, `algo: '${b}'`));
+for (const [a, b] of [['Hva den gjør', 'Hva du får'], ['Hvad den gør', 'Hvad du får'], ['What it does', 'What you get'], ['Vad den gör', 'Vad du får'], ['Was er macht', 'Was du bekommst']]) patch(G, `what: '${a}'`, `what: '${b}'`);
+const GI = 'tools/build-guide-images.mjs';
+out.set(GI, out.get(GI).replaceAll("'docs/guide/shots'", "'edition/guide/shots'"));
+patch(GI, /  await page\.selectOption\('#generator-select', 'crossHatching'[\s\S]*?await shot\('image'\);\n/, '');
+patch(GI, "'flowField'", "'nettles'");
 
 patch('tests/i18n.test.js', "'OpenPlot'", "'OpenDrawing'");
 patch('tests/i18n.test.js', "test('tegninger som skriver på valgt språk", "test.skip('gjelder verktøy i UrticaOpenPlot: tegninger som skriver på valgt språk");
