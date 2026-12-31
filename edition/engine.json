@@ -1,7 +1,7 @@
 {
  "from": "https://github.com/UrticaDesign/UrticaOpenPlot",
- "commit": "49b45775937f5257cfed0a6063312dc535a91b10",
- "date": "2026-12-31T15:56:46+00:00",
+ "commit": "35ad33a975042a1cf8e1d9bc4cabb80197633ac3",
+ "date": "2026-12-31T20:17:57+00:00",
  "tools": [
   "birds",
   "mammals",
@@ -231,6 +231,7 @@
   "core/designCheck.js",
   "core/designVersions.js",
   "core/diceRecipes.js",
+  "core/documentTitle.js",
   "core/download.js",
   "core/echinoParts.js",
   "core/echoRings.js",
