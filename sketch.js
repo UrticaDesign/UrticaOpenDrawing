@@ -54,6 +54,7 @@ import { charcoalCanvas, turnCount, turnOf, shownAt } from './core/charcoalView.
 import { parseEdits as parseThreadEdits, formatEdit as formatThreadEdit } from './generators/connectedSketch.js';
 import { canvasToPng } from './core/pngDpi.js';
 import { variantSlug } from './core/moduleName.js';
+import { startLatin } from './core/latinNames.js';
 import { moduleNamesFor, modulesInFilename } from './generators/moduleIndex.js';
 import { designHash, peekVersion, registerVersion, listVersions, removeVersion, listDesigns, versionLabel } from './core/designVersions.js';
 import qrcode from './vendor/qrcode.mjs';
@@ -97,7 +98,7 @@ import { harmonize, isHeavyValue } from './core/harmony.js';
 import { DESCRIPTIONS } from './generators/catalog.js';
 import { howToUse } from './core/toolHelp.js';
 import { setupMobileLayout } from './core/mobileLayout.js';
-import { createAlgoPicker, algoThumb, buildAreas, buildTree, groupLabel, nodeOf, nodePath, variantName } from './core/algoPicker.js';
+import { createAlgoPicker, algoThumb, buildAreas, buildTree, groupLabel, nodeOf, nodePath, speciesName } from './core/algoPicker.js';
 import { ABOUT_DOT_ART, PREPARE_IMAGE, DOT_ART_IDS } from './generators/about.js';
 import { edgeAt as celticEdgeAt } from './generators/celticKnot.js';
 import { testWidths } from './generators/penTest.js';
@@ -3547,7 +3548,7 @@ function buildStartRow(gen) {
   gen.meta.starts.forEach((start, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = start.name;
+    b.textContent = startLatin(gen.meta, start);
     b.addEventListener('click', () => pickStart(gen, start));
     (i < shown ? row : moreRow).append(b);
   });
@@ -5155,7 +5156,7 @@ function paintAlgoPlace() {
   const variant = currentVariant(meta, currentParams());
   document.getElementById('algo-current-place').textContent = nodePath(nodeOf(algoTree, meta.id)?.up)
     .map((n) => groupLabel(n.name, tr))
-    .concat(variant ? variantName(tr(variant.name))[0] : [])
+    .concat(variant ? speciesName(tr(variant.name)) : [])
     .join(' › ');
 }
 function paintGenFav() {

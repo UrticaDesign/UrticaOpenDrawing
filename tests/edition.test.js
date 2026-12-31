@@ -93,3 +93,28 @@ test('sw.js er laget på nytt etter siste endring', () => {
 test('et ukjent verktøy fra UrticaOpenPlot gir ikke en annen tegning i lenker', () => {
   assert.notEqual(getGenerator('flowField').meta.id, 'flowField');
 });
+
+test('arter vises med navnet på språket først og dagens latinske navn i parentes, på alle språk', async () => {
+  const { t } = await import('../core/i18n.js');
+  const { variantLists } = await import('../core/variants.js');
+  const { startLatin } = await import('../core/latinNames.js');
+  const { GENERATORS: all } = await import('../generators/index.js');
+  const LATIN = String.raw`[A-Z][a-z]+(?: [a-z-]+)*`;
+  const noSpecies = new Set(['poster', 'penTest', 'rockArt', 'woodCarving', 'seedHeads']);
+  let n = 0;
+  for (const { meta } of all) {
+    if (noSpecies.has(meta.id)) continue;
+    for (const { items } of variantLists(meta)) for (const v of items) {
+      if (v.start || /mixed$/i.test(v.value)) continue;
+      n++;
+      for (const lang of ['nb', 'da', 'en', 'sv', 'de']) {
+        const name = t(v.name, lang);
+        const m = new RegExp(`^([^(:]+) \\((${LATIN})[),]`).exec(name);
+        assert.ok(m && m[1] !== m[2], `${meta.id} ${lang}: ${name}`);
+      }
+    }
+  }
+  assert.ok(n > 230);
+  const birds = all.find((g) => g.meta.id === 'birds').meta;
+  assert.equal(t(startLatin(birds, birds.starts.find((s) => s.name === 'Hubro')), 'sv'), 'Berguv (Bubo bubo)');
+});

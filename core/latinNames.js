@@ -133,3 +133,12 @@ export function withLatin(tool, labels) {
   const names = LATIN_NAMES[tool];
   return Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, names[key] ? addLatin(label, names[key]) : label]));
 }
+
+/** Navnet på et utgangspunkt i «Kom i gang» med det latinske navnet på arten: «Hubro» → «Hubro (Bubo bubo)». */
+export function startLatin(meta, start) {
+  const d = meta.params.find((x) => (x.key === 'species' || x.key === 'motif') && x.labels);
+  const latin = d && / \(([A-Z][a-z]+(?: [a-z-]+)*)\)/.exec(d.labels[start.params[d.key] ?? d.default] ?? '')?.[1];
+  if (!latin) return start.name;
+  KNOWN.add(latin);
+  return addLatin(start.name, latin);
+}

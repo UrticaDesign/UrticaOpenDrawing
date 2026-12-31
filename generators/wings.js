@@ -14,7 +14,7 @@ const LABELS = {
   bluehawker: 'Blågrønnlibelle: glassklare vinger', fourspot: 'Firflekkbredlibelle: mørke flekker', demoiselle: 'Blåpraktvannymfe: brede, blå vinger', banded: 'Båndpraktvannymfe: bredt, blått bånd', bluet: 'Spydblåvannymfe: smale vinger på stilk',
   nettle: 'Neslesommerfugl: oransje med blå prikker', peacock: 'Dagpåfugløye: fire store øyeflekker', admiral: 'Admiral: svart med røde bånd', swallowtail: 'Svalestjert: gul med svarte ribber og haler', cloak: 'Sørgekåpe: mørk med lys kant', emperor: 'Nattpåfugløye: øyeflekker og fjærformede antenner',
   mixed: 'Ulike arter på samme ark',
-  dione: 'Dione: vingeribber, sporet etter Holland (1898)',
+  dione: 'Sommerfugl (Dione): vingeribber, sporet etter Holland (1898)',
 };
 // Sporet strek for strek etter en gammel tegning: ingenting regnes ut, så feltene som styrer de bygde vingene, skjules
 const traced = (p) => p.species === 'dione';

@@ -1,11 +1,11 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = '5d2f123805ea';
+const VERSION = '634015dacfd9';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
-const GUIDE = 'urtica-opendrawing-guide-03de08fe5cfb';
+const GUIDE = 'urtica-opendrawing-guide-3e63bbca2ffb';
 const GUIDES = ["assets/guide/veiledning-nb.pdf",
   "assets/guide/vejledning-da.pdf",
   "assets/guide/guide-en.pdf",
@@ -701,7 +701,7 @@ self.addEventListener('install', (e) => {
         GUIDES.map(async (f) => {
           try {
             if (await g.match(f)) return;
-            const res = await fetch(new Request(f + '?v=03de08fe5cfb', { cache: 'reload' }));
+            const res = await fetch(new Request(f + '?v=3e63bbca2ffb', { cache: 'reload' }));
             if (res.ok) await g.put(f, res);
           } catch {
             /* hentes neste gang */

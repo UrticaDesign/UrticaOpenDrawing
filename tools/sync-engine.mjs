@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, OFFLINE_MB } from '../edition/config.mjs';
+import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, RELABEL, OFFLINE_MB } from '../edition/config.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
@@ -137,8 +137,53 @@ patch('index.html', /(<meta name="claude:search" content=")[^"]*"/, (m, a) => `$
 patch('index.html', /(<p class="muted credits-intro">)[^<]*(<\/p>)/, (m, a, b) => a + TEXTS.find(([t]) => t.startsWith('Tegningene er sporet'))[0] + b);
 patch('manifest.webmanifest', /"description": "[^"]*"/, '"description": "Tegninger for penplotter, sporet strek for strek fra gamle bøker. Virker uten nett etter installasjon."');
 
+// Dagens latinske navn i parentes etter navnet på det valgte språket, overalt der en art vises
+const AP = 'core/algoPicker.js';
+patch(AP, '\n// Disse trenger egne kartdata', `
+/** «Hubro (Bubo bubo): sittende» → «Hubro (Bubo bubo)»: navnet på språket først, og det latinske i parentes. */
+export function speciesName(name) {
+  const [own, latin] = variantName(name);
+  return latin ? \`\${own} (\${latin})\` : own;
+}
+
+// Disse trenger egne kartdata`);
+patch(AP, 'const [name, ...more] = variantName(tr(v.name));', 'const [name, latin, ...more] = variantName(tr(v.name));');
+patch(AP, "b.append(variantThumb(meta.id, v.id), el('strong', '', name));", "const strong = el('strong', '', name);\n    if (latin) strong.append(' ', el('span', 'latin', `(${latin})`));\n    b.append(variantThumb(meta.id, v.id), strong);");
+patch(AP, 'variantName(tr(v.name))[0])).join', 'speciesName(tr(v.name)))).join');
+patch('sketch.js', 'nodePath, variantName }', 'nodePath, speciesName }');
+patch('sketch.js', 'variant ? variantName(tr(variant.name))[0] : []', 'variant ? speciesName(tr(variant.name)) : []');
+patch('sketch.js', '    b.textContent = start.name;\n    b.addEventListener(\'click\', () => pickStart(gen, start));', '    b.textContent = startLatin(gen.meta, start);\n    b.addEventListener(\'click\', () => pickStart(gen, start));');
+patch('sketch.js', "import { variantSlug } from './core/moduleName.js';", "import { variantSlug } from './core/moduleName.js';\nimport { startLatin } from './core/latinNames.js';");
+out.set('core/latinNames.js', out.get('core/latinNames.js') + `
+/** Navnet på et utgangspunkt i «Kom i gang» med det latinske navnet på arten: «Hubro» → «Hubro (Bubo bubo)». */
+export function startLatin(meta, start) {
+  const d = meta.params.find((x) => (x.key === 'species' || x.key === 'motif') && x.labels);
+  const latin = d && / \\(([A-Z][a-z]+(?: [a-z-]+)*)\\)/.exec(d.labels[start.params[d.key] ?? d.default] ?? '')?.[1];
+  if (!latin) return start.name;
+  KNOWN.add(latin);
+  return addLatin(start.name, latin);
+}
+`);
+out.set('style.css', out.get('style.css') + '\n.algo-pick-btn strong .latin { font-weight: 400; font-style: italic; }\n');
+
 // 6. Egne tekster på fem språk
 const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
+{
+  const lines = LANG_FILES.map((f) => out.get(f).split('\n'));
+  const own = (l) => { try { return JSON.parse(l.trim().replace(/,$/, '')); } catch { return null; } };
+  const rows = lines.map((f) => f.flatMap((l, n) => (typeof own(l) === 'string' ? [n] : [])));
+  if (new Set(rows.map((r) => r.length)).size > 1) throw new Error('Språkfilene har ulikt antall tekster');
+  for (const [old, now] of RELABEL) {
+    const at = rows[0].findIndex((n) => own(lines[0][n]) === old.replace(NUM, '#'));
+    if (at < 0) throw new Error(`RELABEL: fant ikke «${old}» i i18n/keys.js`);
+    now.forEach((s, i) => { if (s) lines[i][rows[i][at]] = JSON.stringify(s.replace(NUM, '#')) + ','; });
+    if (!now[0]) continue;
+    const files = [...out].filter(([f, s]) => typeof s === 'string' && /^(generators|core)\/[\w]+\.js$/.test(f) && s.includes(`'${old}'`));
+    if (!files.length) throw new Error(`RELABEL: fant ikke «${old}» i verktøyene`);
+    for (const [f, s] of files) out.set(f, s.replaceAll(`'${old}'`, `'${now[0]}'`));
+  }
+  LANG_FILES.forEach((f, i) => out.set(f, lines[i].join('\n')));
+}
 ['keys', 'da', 'en', 'sv', 'de'].forEach((lang, i) => {
   const f = `i18n/${lang}.js`;
   const known = out.get('i18n/keys.js');

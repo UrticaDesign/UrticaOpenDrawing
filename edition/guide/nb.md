@@ -48,7 +48,7 @@ Boksen [[Om tegningen]] forteller hvor tegningen kommer fra, hvem som laget den,
 
 ### Finn en tegning {#finn}
 
-Trykk [[Velg hva du vil tegne]] og gå fra område til gruppe til motiv. Raden øverst viser hvor du er. Du kan også trykke 🔍 og søke etter en art, for eksempel «hubro». Både dagens navn og det latinske navnet virker.
+Trykk [[Velg hva du vil tegne]] og gå fra område til gruppe til motiv. Raden øverst viser hvor du er. Du kan også trykke 🔍 og søke etter en art, for eksempel «hubro». Dagens latinske navn står i parentes etter artsnavnet, og begge navnene virker i søket.
 
 | Du vil ha | Velg |
 |---|---|

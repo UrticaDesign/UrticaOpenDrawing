@@ -48,7 +48,7 @@ The [[Om tegningen]] box tells where the drawing comes from and who made it, and
 
 ### Find a drawing {#finn}
 
-Press [[Velg hva du vil tegne]] and go from area to group to subject. The row at the top shows where you are. You can also press 🔍 and search for a species, for example «eagle owl». Both the modern name and the Latin name work.
+Press [[Velg hva du vil tegne]] and go from area to group to subject. The row at the top shows where you are. You can also press 🔍 and search for a species, for example «eagle owl». The current Latin name is shown in parentheses after the species name, and both names work in the search.
 
 | You want | Choose |
 |---|---|

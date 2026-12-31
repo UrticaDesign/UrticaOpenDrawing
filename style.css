@@ -1373,3 +1373,5 @@ body.tablet.sheet-layers #layer-legend { left: auto; right: 12px; min-width: 300
 .shade-idea { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; height: auto; white-space: normal; text-align: center; }
 .shade-idea canvas { width: 100%; height: auto; max-height: 46vh; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; }
 @media (max-width: 640px) { .shade-ideas { grid-template-columns: 1fr 1fr; gap: 8px; } }
+
+.algo-pick-btn strong .latin { font-weight: 400; font-style: italic; }
