@@ -1,7 +1,7 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = '3394f8a0ed1f';
+const VERSION = '7e103cc95f9c';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
@@ -148,6 +148,7 @@ const FILES = ["./",
   "core/mobileLayout.js",
   "core/moduleName.js",
   "core/motifs.js",
+  "core/moved.js",
   "core/naturalDemo.js",
   "core/naturePattern.js",
   "core/nettles.js",

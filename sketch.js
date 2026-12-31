@@ -107,6 +107,7 @@ import { saveLastImage, loadLastImage, clearLastImage, saveCalendarDesign, loadC
 import { ALGO_CREDITS, ENGINE_CREDITS, DATA_CREDITS, DESIGN_CREDITS, MOTIF_EXAMPLES, EXAMPLES_INTRO, creditsFor } from './generators/credits.js';
 import { analyzeImage, describeBits as describeImageBits, suggestSettings, rankAlgorithms, IMAGE_NEEDS } from './core/imageAnalysis.js';
 import { normalizeRings, ringsFromImage, ringsFromSvgText } from './core/customShape.js';
+import { DRAWING_URL, drawingLink, isMoved, splitMoved } from './core/moved.js';
 import { dropRecent, swapGone, useRecent } from './core/recentTools.js';
 import { addStroke, createKeeper, keptOf, packMask, settingsOf, unpackMask, withKept } from './core/undoKeeper.js';
 import { clearOwnKeys, clearRuntimeCache } from './core/localData.js';
@@ -197,6 +198,15 @@ function loadState() {
       if (old && base.globals.drawTimes === '1') base.globals.drawTimes = 'auto';
       // Lagret før papiret kunne snu seg selv: liggende ark er valgt med vilje, og blir liggende
       if (saved.globals && !('autoPaper' in saved.globals)) base.globals.autoPaper = saved.globals.orientation !== 'landscape';
+      // Tegninger som er flyttet til UrticaOpenDrawing: resten av arket åpnes her, og en beskjed viser veien (core/moved.js)
+      const parts = splitMoved({ generatorId: base.generatorId, params: base.paramsByGenerator[base.generatorId], globals: base.globals, stack: Array.isArray(saved.stack) ? saved.stack.map(movedDesign) : undefined });
+      for (const [id, params] of Object.entries(base.paramsByGenerator)) if (isMoved({ generatorId: id, params })) delete base.paramsByGenerator[id];
+      if (parts.moved) {
+        base.moved = parts.moved;
+        saved.stack = parts.rest?.stack;
+        base.generatorId = parts.rest?.generatorId ?? GENERATORS[0].meta.id;
+        if (parts.rest) base.paramsByGenerator[base.generatorId] = parts.rest.params;
+      }
       base.locks = saved.locks || {};
       base.userSet = saved.userSet || {};
       base.keepOnSwitch = !!saved.keepOnSwitch;
@@ -319,8 +329,10 @@ function stackUsesVector() {
 }
 /** Har noe i stabelen (eller det aktive laget) plass til et innlastet design (kalenderen)? */
 function stackUsesDesign() {
-  return currentGenerator().meta.usesDesign || enabledStack().some((e) => getGenerator(e.generatorId).meta.usesDesign);
+  return wantsDesign(currentGenerator().meta, currentParams()) || enabledStack().some((e) => wantsDesign(getGenerator(e.generatorId).meta, e.params));
 }
+/** Noen tegninger bruker bare et innlastet design når det er valgt i innstillingene (meta.designWhen, tapetmønstrene). */
+const wantsDesign = (meta, params) => !!meta.usesDesign && (!meta.designWhen || meta.designWhen(params || {}));
 function stackUsesModel() {
   return currentGenerator().meta.usesModel || enabledStack().some((e) => getGenerator(e.generatorId).meta.usesModel);
 }
@@ -1497,6 +1509,9 @@ function showModelName() {
 
 const MODEL_MISSING = 'Ingen 3D-fil er lastet opp, så et innebygd legeme vises. Trykk «Last opp din egen 3D-fil» under «Modell» i panelet.';
 /** Et synlig lag skal tegne en opplastet 3D-fil, men det finnes ingen. */
+const DESIGN_MISSING = 'Ingen fil er valgt, så en ranke vises i stedet. Velg en fil under «Motiv» i panelet.';
+/** Et synlig lag skal bruke et eget design som motiv, men det er ikke lastet inn. */
+const designMissing = () => !calendarDesign && [{ generatorId: state.generatorId, params: currentParams() }, ...enabledStack()].some((e) => getGenerator(e.generatorId).meta.designWhen?.(e.params || {}));
 const modelMissing = () => !currentModel && [{ generatorId: state.generatorId, params: currentParams() }, ...enabledStack()].some((e) => getGenerator(e.generatorId).meta.usesModel && e.params?.source === 'upload');
 
 /** iPad og iPhone kan gjøre filer grå når typen er ukjent for systemet. Der vises alle filer, og innholdet kontrolleres når filen leses. */
@@ -1727,7 +1742,7 @@ function renderStageNotice() {
   if (!el) return;
   const empty = rawResult && !rawResult.missingImage && !rawResult.missingMap && !rawResult.layers.some((l) => l.polylines.length);
   const noImage = rawResult?.missingImage && imageRemoved ? 'Ingen bilde er valgt. Velg et bilde i panelet, eller bruk demobildet.' : '';
-  const text = stageFlash || stageNotice || (tracedFailed ? TRACED_FAILED : '') || (seismicParams().some((p) => !seismicTraces.has(traceKey(p))) ? (seismicJob ? 'Henter målinger …' : SEISMIC_MISSING) : '') || noImage || (modelMissing() ? MODEL_MISSING : '') || (empty ? (rawResult.fillLayers?.some((it) => removedLayersOf(entryAt(it.key)?.params).includes(it.sub)) ? 'Alt i tegningen er tatt bort. Hent det tilbake i «☰ Alt på tegningen».' : stackUsesImage() ? 'Innstillingene ga ingen linjer. Bildet kan være for lyst: prøv et bilde med mer kontrast, eller trykk Angre.' : 'Innstillingene ga ingen linjer. Trykk Angre, eller nullstill algoritmen.') : '');
+  const text = stageFlash || stageNotice || (tracedFailed ? TRACED_FAILED : '') || (seismicParams().some((p) => !seismicTraces.has(traceKey(p))) ? (seismicJob ? 'Henter målinger …' : SEISMIC_MISSING) : '') || noImage || (modelMissing() ? MODEL_MISSING : '') || (designMissing() ? DESIGN_MISSING : '') || (empty ? (rawResult.fillLayers?.some((it) => removedLayersOf(entryAt(it.key)?.params).includes(it.sub)) ? 'Alt i tegningen er tatt bort. Hent det tilbake i «☰ Alt på tegningen».' : stackUsesImage() ? 'Innstillingene ga ingen linjer. Bildet kan være for lyst: prøv et bilde med mer kontrast, eller trykk Angre.' : 'Innstillingene ga ingen linjer. Trykk Angre, eller nullstill algoritmen.') : '');
   el.querySelector('span').textContent = text;
   el.hidden = !text;
 }
@@ -3792,6 +3807,12 @@ function buildGeneratorPanel() {
           parkUploads();
           placeUploads();
         }
+        if (gen.meta.designWhen && def.key === 'motif') {
+          syncActiveLayer();
+          updateImagePanelVisibility();
+          renderStageNotice();
+          if (gen.meta.designWhen(params) && !calendarDesign) openUpload('design-section');
+        }
         if (gen.meta.usesModel && def.key === 'source') {
           renderStageNotice();
           if (v === 'upload' && !currentModel) openUpload('model-section');
@@ -3837,12 +3858,15 @@ const UPLOAD_SECTIONS = ['model-section', 'vector-section', 'font-section', 'aud
 /** Setter opplastingene tilbake under verktøyet. Må gjøres før panelet tømmes. */
 function parkUploads() {
   document.getElementById('gen-section').after(...UPLOAD_SECTIONS.map((s) => document.getElementById(s)));
+  // Kalenderen og plakaten har designet sitt øverst, over innstillingene
+  document.getElementById('theme-algo').before(document.getElementById('design-section'));
 }
 /** Flytter opplastingene til det aktive verktøyet opp til valget de hører til, eller øverst når verktøyet bare tegner filen. */
 function placeUploads() {
   const { meta } = currentGenerator();
   const top = document.getElementById('gen-params').querySelector(':scope > .field, :scope > .param-heading');
   const put = (section, before) => before?.parentElement.insertBefore(document.getElementById(section), before);
+  if (meta.designWhen) put('design-section', genControls.get('motif').nextElementSibling);
   if (meta.usesModel) put('model-section', genControls.get('source').nextElementSibling);
   if (meta.usesVector) put('vector-section', top);
   // Er lyden ett av flere valg, står den ved valget
@@ -3873,7 +3897,7 @@ function paintWidthRead() {
   const box = document.getElementById('width-read');
   if (!box) return;
   const p = currentParams();
-  box.hidden = !['full-sheet', 'line-width'].includes(p.testType);
+  box.hidden = p.testType === 'full-sheet' ? p.showWidth === false : p.testType !== 'line-width';
   const pens = p.testType === 'line-width' ? Math.round(p.widthPens) : 1;
   const root = document.getElementById('width-read-pens');
   const focus = root.contains(document.activeElement) ? document.activeElement.dataset.pen : null;
@@ -5103,7 +5127,7 @@ const GEN_RECENT_KEY = 'urtica-opendrawing:recent-generators:v1';
 function readRecentGens() {
   try {
     const v = JSON.parse(localStorage.getItem(GEN_RECENT_KEY) || '[]');
-    return Array.isArray(v) ? v : [];
+    return Array.isArray(v) ? v.filter((id) => getGenerator(id).meta.id === id) : [];
   } catch {
     return [];
   }
@@ -7168,7 +7192,9 @@ function renderVersionList() {
       load.textContent = tr('Hent fram');
       load.addEventListener('click', () => {
         recordNow();
-        applyPreset(expandPreset(x.setup, genDefaults, defaultGlobals()), { keepSeed: false, keepName: true });
+        const old = keepHere(expandPreset(x.setup, genDefaults, defaultGlobals()));
+        if (!old) return;
+        applyPreset(old, { keepSeed: false, keepName: true });
         const st = document.getElementById('design-status');
         if (st) st.textContent = tr(`${versionLabel(x.v)} er hentet fram. Har den et bilde, last det inn på nytt om tegningen ser feil ut.`);
       });
@@ -7715,7 +7741,9 @@ function setupForField(preset) {
 
 const MAX_DESIGNS = 6;
 /** Gjelder designfeltet plakaten (flere design) eller kalenderen (ett design)? */
-const designForPoster = () => state.generatorId === 'poster' || (!currentGenerator().meta.usesDesign && enabledStack().some((e) => e.generatorId === 'poster'));
+const designForPoster = () => designHome() === 'poster';
+const designHome = () => (posterIsHome() ? 'poster' : currentGenerator().meta.designWhen || (!currentGenerator().meta.usesDesign && !enabledStack().some((e) => e.generatorId === 'calendar') && enabledStack().some((e) => getGenerator(e.generatorId).meta.designWhen)) ? 'wallpaper' : 'calendar');
+const posterIsHome = () => state.generatorId === 'poster' || (!currentGenerator().meta.usesDesign && enabledStack().some((e) => e.generatorId === 'poster'));
 
 function designTitle(d) {
   const n = d.layers?.reduce((sum, l) => sum + (l.travel ? 0 : l.polylines.length), 0);
@@ -7726,12 +7754,13 @@ function designTitle(d) {
 
 function showDesignFile() {
   const all = allDesigns(calendarDesign), poster = designForPoster();
-  for (const el of document.querySelectorAll('[data-design-for]')) el.hidden = (el.dataset.designFor === 'poster') !== poster;
+  for (const el of document.querySelectorAll('[data-design-for]')) el.hidden = el.dataset.designFor !== designHome();
   document.getElementById('design-input').multiple = poster;
   const name = document.getElementById('design-file-name');
   const named = !poster && all.length > 0;
   name.classList.toggle('no-i18n', named);
   name.textContent = named ? designTitle(all[0])
+    : designHome() === 'wallpaper' ? 'Ingen fil: en ranke vises i stedet'
     : !poster ? 'Ingen fil: kalenderen vises uten design'
     : all.length ? 'Legg til et design til' : 'Ingen fil: plakaten får et ferdig motiv';
   document.getElementById('btn-design-remove').hidden = poster || !all.length;
@@ -7758,6 +7787,7 @@ function storeDesigns(list, { forPoster = designForPoster() } = {}) {
   calendarDesign = first ? { ...first, id: `${first.name}:${Date.now()}:${designCount++}`, more, forPoster } : null;
   saveCalendarDesign(calendarDesign);
   showDesignFile();
+  renderStageNotice();
   scheduleRecompute();
 }
 
@@ -7768,7 +7798,7 @@ function setCalendarDesign(design) {
   const before = poster && calendarDesign?.forPoster ? allDesigns(calendarDesign).map(({ more, ...d }) => d) : [];
   if (before.length >= MAX_DESIGNS) throw new Error('Plakaten har plass til seks design. Fjern ett først.');
   syncActiveLayer();
-  if (!poster) {
+  if (designHome() === 'calendar') {
     const active = currentGenerator().meta.usesDesign;
     const params = active ? currentParams() : enabledStack().find((e) => getGenerator(e.generatorId).meta.usesDesign)?.params;
     if (params && (params.artPlace || 'none') === 'none') {
@@ -7828,7 +7858,12 @@ async function handleDesignFile(file) {
     if (/\.json$/i.test(file.name) || text.trimStart().startsWith('{')) {
       let preset;
       try {
-        preset = cleanSetup(parsePresetText(text), getGenerator);
+        const read = parsePresetText(text);
+        if (!keepHere(read)) {
+          status.textContent = '';
+          return false;
+        }
+        preset = cleanSetup(splitMoved(read).rest, getGenerator);
       } catch {
         throw new Error('Filen er ikke et gyldig oppsett');
       }
@@ -7878,7 +7913,7 @@ function buildDesignPanel() {
   });
   const sel = document.getElementById('design-saved');
   sel.addEventListener('change', () => {
-    const preset = sel.value && getPreset(sel.value);
+    const preset = sel.value && keepHere(getPreset(sel.value));
     if (!preset) return;
     const status = document.getElementById('design-file-status');
     status.textContent = '';
@@ -7902,6 +7937,12 @@ function buildDesignPanel() {
   // Designet fra forrige besøk
   loadCalendarDesign().then((d) => {
     if (!d || calendarDesign) return;
+    // Design i plakaten som er flyttet til UrticaOpenDrawing, kan ikke tegnes her lenger
+    const all = allDesigns(d);
+    const [first, ...more] = all.filter((x) => x.kind !== 'setup' || splitMoved(x.preset).rest);
+    if (1 + more.length < all.length) keepHere(all.find((x) => x.kind === 'setup' && !splitMoved(x.preset).rest).preset);
+    if (!first) return;
+    if (1 + more.length < all.length) d = { ...first, id: d.id, more, forPoster: d.forPoster };
     calendarDesign = d;
     settleHistory('design');
     showDesignFile();
@@ -8500,8 +8541,7 @@ function bindShareControls() {
   document.getElementById('btn-code-apply')?.addEventListener('click', async () => {
     if (!input.value.trim()) return status('Lim inn en kode først.');
     try {
-      await applyCode(input.value);
-      status('Koden er brukt.');
+      status((await applyCode(input.value)) ? 'Koden er brukt.' : '');
     } catch (err) {
       status(`Koden virket ikke: ${err.message}`);
     }
@@ -8535,7 +8575,7 @@ function notInLink(left) {
   if (stackUsesAudio() && currentAudio && currentAudio.name !== 'demo') out.push('Lyden. Send den ved siden av.');
   if (stackUsesModel() && currentModel) out.push('3D-modellen. Send den ved siden av.');
   if (stackUsesVector() && currentVector) out.push('Tegningen du har lastet opp. Send den ved siden av.');
-  if (stackUsesDesign() && calendarDesign) out.push('Designet i kalenderen. Send det ved siden av.');
+  if (stackUsesDesign() && calendarDesign) out.push(designHome() === 'wallpaper' ? 'Filen med motivet. Send den ved siden av.' : 'Designet i kalenderen. Send det ved siden av.');
   if (currentFontData() && [currentParams(), ...enabledStack().map((e) => e.params)].some((p) => ['uploaded', 'hand'].includes(p.fontStyle))) out.push('Din egen skrift. En innebygd skrift brukes i stedet.');
   if (left.length) out.push('Egne former, viskede streker eller tekster som er for store for en lenke. De blir med i filen.');
   return out;
@@ -8652,12 +8692,40 @@ function bindShareDialog() {
   });
 }
 
+// ---------------------------------------------------------------- tegninger som er flyttet til UrticaOpenDrawing (core/moved.js)
+let movedTurn = 0;
+/** Beskjed øverst på tegneflaten med lenke til tegningen der den ligger nå. Den blir stående til den lukkes. */
+async function showMoved(moved, text) {
+  const turn = ++movedTurn;
+  const box = document.getElementById('moved-note');
+  const link = await drawingLink(moved, defaultGlobals()).catch(() => DRAWING_URL);
+  if (turn !== movedTurn) return;
+  box.querySelector('span').textContent = text;
+  box.querySelector('a').href = link;
+  box.hidden = false;
+}
+/** Det i et oppsett som kan åpnes her, eller null når hele tegningen er flyttet. Er noe flyttet, vises lenken dit. */
+function keepHere(preset) {
+  if (!preset) return null;
+  const { moved, rest } = splitMoved(movedDesign(preset));
+  if (moved) showMoved(moved, rest ? 'En del av tegningen er sporet fra en gammel bok, og ligger nå i UrticaOpenDrawing. Resten er åpnet her.' : 'Denne tegningen er sporet fra en gammel bok, og ligger nå i UrticaOpenDrawing.');
+  return rest;
+}
+function bindMovedNote() {
+  document.getElementById('moved-note').querySelector('button').addEventListener('click', () => {
+    movedTurn++;
+    document.getElementById('moved-note').hidden = true;
+  });
+  if (state.moved) showMoved(state.moved, 'Tegningen fra sist er sporet fra en gammel bok, og ligger nå i UrticaOpenDrawing.');
+  delete state.moved;
+}
+
 /** Lenke med #k=…: bruk innstillingene i lenken når siden åpnes. */
 async function applyCodeFromLink() {
   const m = /[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash);
   if (!m) return;
   try {
-    await applyCode(m[1]);
+    if (!(await applyCode(m[1], { fromLink: true }))) return;
     presetStatus('Innstillingene fra lenken er brukt.');
   } catch (err) {
     console.warn(err);
@@ -8705,7 +8773,7 @@ function renderPresetGallery() {
     } else {
       const ph = document.createElement('span');
       ph.className = 'gallery-empty';
-      ph.textContent = getGenerator(p?.generatorId).meta.name;
+      ph.textContent = splitMoved(p).rest ? getGenerator(p?.generatorId).meta.name : 'UrticaOpenDrawing';
       b.append(ph);
     }
     const cap = document.createElement('span');
@@ -8713,9 +8781,10 @@ function renderPresetGallery() {
     cap.textContent = name;
     b.append(cap);
     b.addEventListener('click', () => {
-      if (!p) return;
+      const here = keepHere(p);
+      if (!here) return;
       document.getElementById('preset-select').value = name;
-      useTemplate('preset', () => applyPreset(p));
+      useTemplate('preset', () => applyPreset(here));
       presetStatus(`Bruker «${name}».`);
     });
     box.append(b);
@@ -8762,7 +8831,7 @@ function thumbnailDataUrl(maxPx = 140) {
   }
 }
 
-const genDefaults = (id) => defaultParams(getGenerator(id));
+const genDefaults = (id) => (getGenerator(id).meta.id === id ? defaultParams(getGenerator(id)) : {});
 
 /** Oppsettet slik det deles, før det private er tatt bort. */
 function sharedPreset() {
@@ -8785,15 +8854,24 @@ async function currentShareLink(drop = []) {
   return `${base}#k=${(await currentCode(drop)).slice(5)}`;
 }
 
-/** Bruker en innstillingskode (fra PDF, lenke eller QR-kode). */
-async function applyCode(text) {
+/** Bruker en innstillingskode (fra PDF, lenke eller QR-kode). false når hele tegningen er flyttet til UrticaOpenDrawing. */
+async function applyCode(text, { fromLink = false } = {}) {
   const c = await decodeCode(text);
-  const preset = cleanSetup(expandPreset(c, genDefaults, defaultGlobals()), getGenerator);
+  const read = expandPreset(c, genDefaults, defaultGlobals());
+  // En gammel lenke til en tegning som er flyttet, går rett dit. Uten nett vises en beskjed i stedet
+  if (fromLink && !splitMoved(movedDesign(read)).rest && location.protocol !== 'file:' && navigator.onLine) {
+    location.replace(`${DRAWING_URL}#k=${text}`);
+    return false;
+  }
+  const here = keepHere(read);
+  if (!here) return false;
+  const preset = cleanSetup(here, getGenerator);
   const keep = document.getElementById('preset-keep-seed');
   const was = keep?.checked;
   if (keep) keep.checked = false;
   applyPreset(preset);
   if (keep) keep.checked = was;
+  return true;
 }
 
 /** QR-kode som PNG (med hvit kant rundt), eller null hvis lenken er for lang. */
@@ -9258,8 +9336,9 @@ function bindPresetControls() {
     } else presetStatus('Kunne ikke lagre i nettleseren. Bruk «Eksporter som fil».');
   });
   document.getElementById('btn-preset-load').addEventListener('click', () => {
-    const p = sel.value && getPreset(sel.value);
-    if (!p) return presetStatus('Velg et oppsett i listen.');
+    if (!getPreset(sel.value)) return presetStatus('Velg et oppsett i listen.');
+    const p = keepHere(getPreset(sel.value));
+    if (!p) return presetStatus('');
     useTemplate('preset', () => applyPreset(p));
     presetStatus(`Bruker «${sel.value}».`);
   });
@@ -9293,17 +9372,24 @@ function bindPresetControls() {
       if (all) {
         const taken = new Set(listPresets());
         let count = 0;
+        let other = 0;
         for (const { name, preset, thumb } of all) {
+          const { moved, rest } = splitMoved(movedDesign(preset));
+          if (moved) other++;
+          if (!rest) continue;
           const free = freeName(name, taken);
-          if (!savePreset(free, { ...cleanSetup(preset, getGenerator), thumb })) break;
+          if (!savePreset(free, { ...cleanSetup(rest, getGenerator), thumb })) break;
           taken.add(free);
           count++;
         }
         refreshPresetList();
+        if (other) return presetStatus(`Importerte ${count} oppsett. ${other} av oppsettene i filen har tegninger som er sporet fra gamle bøker. De ligger nå i UrticaOpenDrawing.`);
         return presetStatus(count === all.length ? `Importerte ${count} oppsett.` : `Det ble fullt i nettleseren. Importerte ${count} av ${all.length} oppsett.`);
       }
       const read = parsePresetText(text);
-      const preset = cleanSetup(read, getGenerator);
+      const here = keepHere(read);
+      if (!here) return presetStatus('');
+      const preset = cleanSetup(here, getGenerator);
       const name = String(read.name || file.name.replace(/\.[^.]+$/, '')).slice(0, 120);
       savePreset(name, preset);
       refreshPresetList(name);
@@ -12421,6 +12507,7 @@ function init() {
   bindPresetControls();
   bindFeedback();
   showStartPage();
+  bindMovedNote();
   applyCodeFromLink();
   bindHistoryControls();
   bindUiLevel();
