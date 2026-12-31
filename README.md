@@ -15,6 +15,7 @@ Motoren (penner, papir, nedlasting, språk) og de sporede tegningene hentes fra 
 | `edition/config.mjs` | hvilke tegninger som er med, gruppene i velgeren og egne tekster |
 | `edition/edition.js` | tar bort valgene som ikke er sporet fra gamle bilder |
 | `edition/firstVisit.js` | henter språk, penner og papir fra UrticaOpenPlot første gang |
+| `edition/strokePack.js`, `edition/strokeFiles.js` | pakker, leser og pakker ut strekene |
 | `edition/engine.json` | hvilken utgave av UrticaOpenPlot filene kom fra, og listen over dem |
 
 Filene i listen skal ikke rettes her. Rett dem i UrticaOpenPlot og hent på nytt:
@@ -23,6 +24,18 @@ Filene i listen skal ikke rettes her. Rett dem i UrticaOpenPlot og hent på nytt
 node tools/sync-engine.mjs --from=../UrticaOpenPlot
 npm test
 ```
+
+## Strekene ligger pakket
+
+Hver tegning er en egen fil, `core/<mappe>/<motiv>.bin`, som er pakket uten tap og pakkes ut først når noen velger den. Pakkingen skjer av seg selv når motoren hentes. Ellers:
+
+```
+node tools/pack-traced.mjs                                # pakker nye core/<mappe>/<motiv>.js
+node tools/pack-traced.mjs --unpack=core/birds/tufted.bin # gjør en fil lesbar igjen, til arbeid med sporingen
+node tools/pack-traced.mjs --check                        # ser at innholdet er det som ble pakket
+```
+
+Hvor skanningen til hver tegning kommer fra, står i `edition/strokes.json`.
 
 Offline-filen bygges av GitHub når `main` endres, og skal ikke lagres i kodelageret.
 

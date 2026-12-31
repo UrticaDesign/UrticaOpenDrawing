@@ -2,6 +2,7 @@
 // Vinterstander: tørre stengler og frøstander, regnet ut etter art eller lest fra et foto mot lys bakgrunn.
 // Stenglene er enkeltstreker. Frø og kapsler er lukkede former, klare for fyll.
 
+import { tracedData } from '../core/tracedData.js';
 import { FILL_LABELS, FILL_PATTERNS, fillRings, insideRings } from '../core/fillEngine.js';
 import { withLatin } from '../core/latinNames.js';
 import { isClosed, length } from '../core/polyline.js';
@@ -14,7 +15,6 @@ import { cutDiscs, dewDrops } from '../core/spiderWeb.js';
 import { divide } from '../core/woodFiction.js';
 import { cutAway } from '../core/woodDetails.js';
 import { plateLines } from '../core/carvingPlates.js';
-import meyer33 from '../core/carvingPlates/meyer33.js';
 import * as treeCrown from './treeCrown.js';
 import { lightFields } from '../core/light.js';
 import { relief } from '../core/relief.js';
@@ -195,7 +195,7 @@ export function generate(ctx) {
   if (traced(p)) {
     // Nivå 1 og 2 tar bare med de lengste strekene. Høyden følger «Høyde (% av arket)».
     const h = (b.h * p.heightPct) / 100;
-    lines = plateLines(meyer33, { x: b.x, y: b.y + b.h - h, w: b.w, h }, { fill: 1, shortest: [0.02, 0.008, 0, 0][Number(p.detail) - 1] });
+    lines = plateLines(tracedData('carvingPlates', 'meyer33'), { x: b.x, y: b.y + b.h - h, w: b.w, h }, { fill: 1, shortest: [0.02, 0.008, 0, 0][Number(p.detail) - 1] });
   } else if (drawn(p)) {
     ({ lines, shapes, tips } = drawPlants(p, b));
     if (p.ground) {

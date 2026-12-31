@@ -13,6 +13,9 @@
 import { getGenerator } from '../generators/index.js';
 import { runPipeline } from './pipeline.js';
 import { withTraced } from './tracedData.js';
+import { onStrokes, rememberStrokes } from './strokeFiles.js';
+
+onStrokes((name, data) => self.postMessage({ type: 'strokes', name, data }));
 
 let image = null;
 let mapData = null;
@@ -29,6 +32,7 @@ self.onmessage = async (e) => {
     image = msg.image;
     return;
   }
+  if (msg.type === 'strokes') for (const [name, data] of msg.known) rememberStrokes(name, data);
   if (msg.type !== 'run') return;
   const { jobId } = msg;
   if (msg.image !== undefined) image = msg.image;

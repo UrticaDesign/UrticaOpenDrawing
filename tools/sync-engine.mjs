@@ -5,8 +5,11 @@
 // Hver tilpasning under må treffe nøyaktig. Er noe endret i UrticaOpenPlot, stopper skriptet og sier hvilken det gjelder.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, RELABEL, OFFLINE_MB } from '../edition/config.mjs';
+import { packFile, codeOf, readList, writeList } from './pack-traced.mjs';
+import { unpackStrokes } from '../edition/strokePack.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
@@ -194,7 +197,6 @@ const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
 
 // 7. Byggeverktøyene
 patch('tools/build-sw.mjs', "fs.readdirSync(path.join(root, 'assets/maps'))", "(fs.existsSync(path.join(root, 'assets/maps')) ? fs.readdirSync(path.join(root, 'assets/maps')) : [])");
-patch('tools/build-sw.mjs', /const tracedDirs = \[.*\];/, `const tracedDirs = ${JSON.stringify([...FOLDERS].map((f) => `core/${f}`))};`);
 // Veiledningen: egne kilder og skjermbilder i edition/guide, samme byggeverktøy
 const G = 'tools/build-guide.mjs';
 patch(G, "const SRC = path.join(root, 'docs/guide');", "const SRC = path.join(root, 'edition/guide');");
@@ -210,7 +212,75 @@ patch(GI, "'flowField'", "'nettles'");
 patch('tests/i18n.test.js', "'OpenPlot'", "'OpenDrawing'");
 patch('tests/i18n.test.js', "test('tegninger som skriver på valgt språk", "test.skip('gjelder verktøy i UrticaOpenPlot: tegninger som skriver på valgt språk");
 
-// 8. Skriv: ta bort det som ble kopiert sist, og legg inn det nye
+// 8. Strekene lagres pakket (core/<mappe>/<motiv>.bin) og pakkes ut når motivet velges. Se tools/pack-traced.mjs
+for (const f of ['strokePack.js', 'strokeFiles.js']) out.set(`core/${f}`, fs.readFileSync(path.join(root, 'edition', f), 'utf8'));
+for (const d of ['carvingPlates', 'rockPlates']) FOLDERS.add(d);
+const TD = 'core/tracedData.js';
+patch(TD, "import { seriesOn } from './series.js';", "import { seriesOn } from './series.js';\nimport { readStrokes } from './strokeFiles.js';");
+patch(TD, /^const FOLDERS = \{\n[\s\S]*?^\};/m, `const FOLDERS = new Set(${JSON.stringify([...FOLDERS])});`);
+patch(TD, '!Object.hasOwn(FOLDERS, folder)', '!FOLDERS.has(folder)');
+patch(TD, /    const job = FOLDERS\[folder\]\(id\)\n[\s\S]*?\.then\(\(m\) => \(ready\.set\(name, m\.default\), m\.default\)\)/, '    const job = readStrokes(name)\n      .then((data) => (ready.set(name, data), data))');
+patch(TD, /^\/\/ Hvert motiv er en egen fil på[^\n]*$/m, '// Hvert motiv er en egen, pakket fil (core/strokeFiles.js).');
+patch(TD, /^\/\/ {3}1\. [^\n]*$/m, '//   1. legg filene i core/<mappe>/<motiv>.js med `export default { … }`, kjør node tools/pack-traced.mjs, og legg mappen i FOLDERS under');
+// Tegningene som lå rett i verktøyene, hentes på samme måte som de andre
+patch('core/carvingPlates.js', /(?:^import \w+ from '\.\/carvingPlates\/\w+\.js';\n)+/m, "import { tracedSet } from './tracedData.js';\n");
+patch('core/carvingPlates.js', /^export const CARVING_PLATES = \{ ([\w, ]+) \};/m, (m, ids) => `export const CARVING_PLATES = tracedSet('carvingPlates', ${JSON.stringify(ids.split(', '))});`);
+patch('core/rockPlates.js', "import tegneby from './rockPlates/tegneby.js';", "import { tracedSet } from './tracedData.js';");
+patch('core/rockPlates.js', '= { tegneby };', "= tracedSet('rockPlates', ['tegneby']);");
+patch('generators/ferns.js', /^const TRACED = \{(.*)\};/m, (m, list) => `const TRACED = tracedSet('carvingPlates', {${list.replace(/: (\w+)/g, ": '$1'")}});`);
+patch('generators/ferns.js', "import { tracedData } from '../core/tracedData.js';", "import { tracedData, tracedSet } from '../core/tracedData.js';");
+for (const [f, s] of out) {
+  if (!/^generators\/\w+\.js$/.test(f)) continue;
+  const ids = [...s.matchAll(/^import (\w+) from '\.\.\/core\/carvingPlates\/\1\.js';\n/gm)].map((m) => m[1]);
+  if (!ids.length) continue;
+  let now = s.replace(/^import (\w+) from '\.\.\/core\/carvingPlates\/\1\.js';\n/gm, '');
+  if (!/import \{[^}]*\btracedData\b/.test(now)) now = now.replace(/^import /m, "import { tracedData } from '../core/tracedData.js';\nimport ");
+  for (const id of ids) now = now.replace(new RegExp(`(?<!['\\w])${id}(?!['\\w])`, 'g'), `tracedData('carvingPlates', '${id}')`);
+  out.set(f, now);
+}
+for (const [f, s] of out) if (typeof s === 'string' && /^(core|generators)\/\w+\.js$/.test(f)) for (const d of FOLDERS) if (new RegExp(`from '[^']*/${d}/`).test(s)) throw new Error(`${f}: henter ${d} rett fra .js-filen`);
+// Workeren gir siden det den har pakket ut, og får det igjen når den må startes på nytt
+patch('core/worker.js', "import { withTraced } from './tracedData.js';", "import { withTraced } from './tracedData.js';\nimport { onStrokes, rememberStrokes } from './strokeFiles.js';\n\nonStrokes((name, data) => self.postMessage({ type: 'strokes', name, data }));");
+patch('core/worker.js', "  if (msg.type !== 'run') return;", "  if (msg.type === 'strokes') for (const [name, data] of msg.known) rememberStrokes(name, data);\n  if (msg.type !== 'run') return;");
+const WC = 'core/workerClient.js';
+patch(WC, "import { withTraced } from './tracedData.js';", "import { withTraced } from './tracedData.js';\nimport { recentStrokes, rememberStrokes } from './strokeFiles.js';");
+patch(WC, '      this.worker.onmessage = (e) => this.handleMessage(e.data);', "      this.worker.onmessage = (e) => this.handleMessage(e.data);\n      if (recentStrokes().length) this.worker.postMessage({ type: 'strokes', known: recentStrokes() });");
+patch(WC, '  handleMessage(msg) {\n', `  handleMessage(msg) {
+    if (msg.type === 'strokes') return rememberStrokes(msg.name, msg.data);
+    // Offline-filen: de pakkede strekene ligger i siden, og workeren ber om dem (tools/build-offline.mjs)
+    if (msg.type === 'wantStrokes') {
+      globalThis.__PP_STROKES__(msg.name).catch(() => null).then((bytes) => this.worker?.postMessage({ type: 'gotStrokes', name: msg.name, bytes }));
+      return;
+    }
+`);
+const BO = 'tools/build-offline.mjs';
+patch(BO, "import { withCsp } from './csp.mjs';", "import { withCsp } from './csp.mjs';\nimport { strokeBlocks, STROKES_IN_PAGE, STROKES_IN_WORKER } from './offline-strokes.mjs';");
+patch(BO, "const worker = await bundle({ entryPoints: [path.join(root, 'core/worker.js')] });", "const worker = `(() => {\\n${STROKES_IN_WORKER}\\n})();\\n` + (await bundle({ entryPoints: [path.join(root, 'core/worker.js')] }));");
+patch(BO, `"if (typeof document === 'undefined') require('./core/worker.js');\\nelse require('./sketch.js');"`, "`if (typeof document === 'undefined') {\\n${STROKES_IN_WORKER}\\nrequire('./core/worker.js');\\n} else require('./sketch.js');`");
+patch(BO, '`<script>\\n// Web Workeren lagt inn som tekst, så den virker fra file://\\n${extras}', '`${strokeBlocks()}\\n<script>\\n// Web Workeren lagt inn som tekst, så den virker fra file://\\n${STROKES_IN_PAGE}\\n${extras}');
+patch(BO, "`${packedBlock('pp-app', both)}\\n<script>\\n${extras}", "`${strokeBlocks()}\\n${packedBlock('pp-app', both)}\\n<script>\\n${STROKES_IN_PAGE}\\n${extras}");
+patch('tools/build-sw.mjs', /const tracedDirs = \[.*\];/, `const tracedDirs = ${JSON.stringify([...FOLDERS].map((f) => `core/${f}`))};`);
+patch('tests/tracedAll.js', "import { GENERATORS }", "import './strokeFiles.js';\nimport fs from 'node:fs';\nimport { GENERATORS }");
+out.set('tests/tracedAll.js', out.get('tests/tracedAll.js') + "for (const d of ['carvingPlates', 'rockPlates']) for (const f of fs.readdirSync(new URL(`../core/${d}`, import.meta.url))) await loadTraced(d, f.slice(0, -4));\n");
+// En fil som er pakket før og har det samme innholdet, pakkes ikke på nytt
+const packed = readList(), strokes = {};
+for (const d of FOLDERS) all(`core/${d}`);
+for (const [f, s] of [...out]) {
+  const name = /^core\/(\w+\/\w+)\.js$/.exec(f)?.[1];
+  if (!name || !FOLDERS.has(name.split('/')[0])) continue;
+  out.delete(f);
+  const text = crypto.createHash('sha256').update(s).digest('hex').slice(0, 16), bin = path.join(root, 'core', name + '.bin');
+  if (packed[name]?.text === text && fs.existsSync(bin) && codeOf(unpackStrokes(fs.readFileSync(bin))) === packed[name].code) {
+    out.set(`core/${name}.bin`, fs.readFileSync(bin));
+    strokes[name] = packed[name];
+  } else {
+    const { bytes, head, code } = await packFile(name, s);
+    out.set(`core/${name}.bin`, Buffer.from(bytes));
+    strokes[name] = { head, code, text };
+  }
+}
+
+// 9. Skriv: ta bort det som ble kopiert sist, og legg inn det nye
 const list = path.join(root, 'edition/engine.json');
 if (fs.existsSync(list)) for (const f of JSON.parse(fs.readFileSync(list, 'utf8')).files) if (!out.has(f)) fs.rmSync(path.join(root, f), { force: true });
 for (const [f, s] of out) {
@@ -218,6 +288,7 @@ for (const [f, s] of out) {
   fs.writeFileSync(path.join(root, f), s);
   if (/\.(sh|command)$/.test(f)) fs.chmodSync(path.join(root, f), 0o755);
 }
+writeList(strokes);
 fs.writeFileSync(list, JSON.stringify({ from: `https://github.com/UrticaDesign/${SISTER}`, commit: git('rev-parse', 'HEAD'), date: git('log', '-1', '--format=%cI'), tools: kept, files: [...out.keys()].sort() }, null, 1) + '\n');
 for (const t of ['csp.mjs', 'build-sw.mjs']) execFileSync('node', [path.join(root, 'tools', t)], { stdio: 'inherit' });
 console.log(`${out.size} filer fra ${SISTER} ${git('rev-parse', '--short', 'HEAD')}: ${tools.length} tegneverktøy og ${HELPERS.length} hjelpere`);

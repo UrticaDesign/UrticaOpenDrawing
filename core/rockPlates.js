@@ -3,9 +3,9 @@
 // tegneby: Oscar Montelius, «Kulturgeschichte Schwedens» (1906), fig. 220, feltet på Tegneby i Tanum, Bohuslän.
 // Data lages av tools/trace_rock_field.py og tools/build_rock_plate.py.
 
-import tegneby from './rockPlates/tegneby.js';
+import { tracedSet } from './tracedData.js';
 
-export const ROCK_PLATES = { tegneby };
+export const ROCK_PLATES = tracedSet('rockPlates', ['tegneby']);
 
 /** Flatene i et sporet felt, lagt midt i b: hver flate er [ytterkant, ...hull], lukkede ringer i mm. */
 export function plateRegions(plate, b, fill = 0.96) {

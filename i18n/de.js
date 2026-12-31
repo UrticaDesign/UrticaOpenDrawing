@@ -7734,7 +7734,7 @@ export const DE = [
 "Kleines Nachtpfauenauge",
 "Insektensammlung",
 "Fantasieflügel",
-"Tier",
+"Tiere",
 "Das Muster folgt Beschreibungen des Tiers. In der Natur hat jedes Tier sein eigenes Muster, und das hat hier auch jede Variante.",
 "Steppenzebra: breite Streifen mit Schattenstreifen",
 "Grevyzebra: schmale, dichte Streifen",

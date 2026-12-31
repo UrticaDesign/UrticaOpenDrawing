@@ -104,6 +104,7 @@ export const WORDS = [
  * null: uendret. Har arten ikke noe navn i bruk på språket, brukes navnet på gruppen den hører til.
  */
 export const RELABEL = [
+  ['Dyr', [null, null, 'Animals', null, 'Tiere']], // området i velgeren står i flertall
   ['Archaeopteryx siemensii (urfugl)', ['Urfugl (Archaeopteryx siemensii)', 'Urfugl (Archaeopteryx siemensii)', 'Archaeopteryx (Archaeopteryx siemensii): early bird', 'Urfågel (Archaeopteryx siemensii)', 'Urvogel (Archaeopteryx siemensii)']],
   ['Triceratops prorsus (dinosaur)', ['Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaurie', 'Triceratops (Triceratops prorsus): Dinosaurier']],
   ['Stegosaurus ungulatus (dinosaur)', ['Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaurie', 'Stegosaurus (Stegosaurus ungulatus): Dinosaurier']],
@@ -128,4 +129,4 @@ export const RELABEL = [
 ];
 
 /** Størrelsen på offline-filen i MB, slik den står på nedlastingsknappen (tests/offline.test.js sier fra når den er feil). */
-export const OFFLINE_MB = 73;
+export const OFFLINE_MB = 57;

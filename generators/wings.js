@@ -1,6 +1,7 @@
 // generators/wings.js
 // Vinger hos navngitte øyenstikkere og sommerfugler: hele dyret, vingene på én side eller en samling.
 
+import { tracedData } from '../core/tracedData.js';
 import { gridSpots } from '../core/gridSpots.js';
 import { withLatin } from '../core/latinNames.js';
 import { fillFields, naturePattern } from '../core/naturePattern.js';
@@ -8,7 +9,6 @@ import { createNoise } from '../core/noise.js';
 import { createRng } from '../core/prng.js';
 import { BUTTERFLIES, DRAGONFLIES, WING_SPECIES, isDragonfly, wings } from '../core/wings.js';
 import { plateLines } from '../core/carvingPlates.js';
-import holland87 from '../core/carvingPlates/holland87.js';
 
 const LABELS = {
   bluehawker: 'Blågrønnlibelle: glassklare vinger', fourspot: 'Firflekkbredlibelle: mørke flekker', demoiselle: 'Blåpraktvannymfe: brede, blå vinger', banded: 'Båndpraktvannymfe: bredt, blått bånd', bluet: 'Spydblåvannymfe: smale vinger på stilk',
@@ -107,7 +107,7 @@ function tracedWings(p, b) {
   const whole = p.part === 'whole';
   const gap = whole ? b.w * 0.015 : 0;
   const box = whole ? { x: b.x + b.w / 2 + gap, y: b.y, w: b.w / 2 - gap, h: b.h } : b;
-  const right = plateLines(holland87, box, { fill: whole ? 1 : 0.94, shortest: [0.02, 0.01, 0, 0][Number(p.detail) - 1] });
+  const right = plateLines(tracedData('carvingPlates', 'holland87'), box, { fill: whole ? 1 : 0.94, shortest: [0.02, 0.01, 0, 0][Number(p.detail) - 1] });
   // Inntil midten, så de to sidene møtes der kroppen sitter
   const shift = whole ? box.x - Math.min(...right.flat().map((q) => q[0])) : 0;
   const side = right.map((pl) => pl.map(([x, y]) => [x + shift, y]));

@@ -6,12 +6,9 @@
 // bronsebeslag, Gotland) og fig. 567 f (seks dyr flettet i hverandre, Södermanland).
 // Data lages av tools/trace_line_plate.py.
 
-import meyer26a from './carvingPlates/meyer26a.js';
-import meyer26b from './carvingPlates/meyer26b.js';
-import salin607 from './carvingPlates/salin607.js';
-import salin567 from './carvingPlates/salin567.js';
+import { tracedSet } from './tracedData.js';
 
-export const CARVING_PLATES = { meyer26a, meyer26b, salin607, salin567 };
+export const CARVING_PLATES = tracedSet('carvingPlates', ["meyer26a","meyer26b","salin607","salin567"]);
 
 /**
  * Strekene i en sporet tegning, lagt midt i b, i mm. Lengste først.
