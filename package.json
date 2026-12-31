@@ -1,0 +1,11 @@
+{
+  "name": "urticaopendrawing",
+  "private": true,
+  "type": "module",
+  "description": "Tegninger for penplotter, sporet fra gamle bøker. package.json brukes kun til tester.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "sync": "node tools/sync-engine.mjs",
+    "serve": "python3 -m http.server 8000"
+  }
+}

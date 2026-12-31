@@ -1,0 +1,63 @@
+// core/worker.js
+// Web Worker for tunge beregninger: new Worker('./core/worker.js', { type: 'module' }).
+// Kjører hele pipelinen (generer -> klipp -> optimaliser -> statistikk) utenfor hovedtråden.
+//
+// Meldinger inn:  { type: 'run', jobId, generatorId, params, stack?, globals, image? }
+//                 (stack = [{ generatorId, params, label }] for flere lag oppå hverandre)
+//                 { type: 'setImage', image }   (image = { id, data, width, height } | null)
+// Meldinger ut:   { type: 'progress', jobId, value }
+//                 { type: 'result', jobId, result }
+//                 { type: 'error', jobId, message }
+// Avbryt gjøres ved at hovedtråden terminerer workeren.
+
+import { getGenerator } from '../generators/index.js';
+import { runPipeline } from './pipeline.js';
+import { withTraced } from './tracedData.js';
+
+let image = null;
+let mapData = null;
+let audioData = null;
+let seismicData = null;
+let modelData = null;
+let vectorData = null;
+let fontData = null;
+let designData = null;
+
+self.onmessage = async (e) => {
+  const msg = e.data;
+  if (msg.type === 'setImage') {
+    image = msg.image;
+    return;
+  }
+  if (msg.type !== 'run') return;
+  const { jobId } = msg;
+  if (msg.image !== undefined) image = msg.image;
+  if (msg.mapData !== undefined) mapData = msg.mapData;
+  if (msg.audioData !== undefined) audioData = msg.audioData;
+  if (msg.seismicData !== undefined) seismicData = msg.seismicData;
+  if (msg.modelData !== undefined) modelData = msg.modelData;
+  if (msg.vectorData !== undefined) vectorData = msg.vectorData;
+  if (msg.fontData !== undefined) fontData = msg.fontData;
+  if (msg.designData !== undefined) designData = msg.designData;
+  try {
+    const generator = getGenerator(msg.generatorId);
+    const stack = toStack(msg.stack);
+    const result = await withTraced(stack ?? [{ generator, params: msg.params }], msg.globals, () => runPipeline({
+      generator,
+      params: msg.params,
+      stack,
+      globals: msg.globals,
+      inputs: { image, mapData, audioData, modelData, vectorData, fontData, designData, seismicData },
+      getGenerator,
+      onProgress: (value) => self.postMessage({ type: 'progress', jobId, value }),
+    }));
+    self.postMessage({ type: 'result', jobId, result });
+  } catch (err) {
+    self.postMessage({ type: 'error', jobId, message: err?.stack || String(err) });
+  }
+};
+
+function toStack(stack) {
+  if (!stack || !stack.length) return null;
+  return stack.map((e) => ({ generator: getGenerator(e.generatorId), params: e.params, label: e.label, shapeArea: e.shapeArea, color: e.color, hand: e.hand, haloMm: e.haloMm }));
+}

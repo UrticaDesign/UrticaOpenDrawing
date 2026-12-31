@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Bare programmets egen kode får kjøre. Lages av tools/csp.mjs -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YB49wU1iTVmWdnI9Wg+BjY0ZZ2fIwwBG4336LReEV2k='; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://s3.us-west-2.amazonaws.com https://overturemaps-extras-us-west-2.s3.amazonaws.com https://s3.amazonaws.com https://overpass-api.de https://nominatim.openstreetmap.org https://earthscope-geophysical-data.s3.amazonaws.com https://earthquake.usgs.gov; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UrticaOpenDrawing</title>
+    <meta name="claude:search" content="Tegninger for penplotter, sporet strek for strek fra gamle bøker: fugler, planter, skjell, havdyr, pattedyr og skjeletter. Last ned plotteklar SVG i millimeter." />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon/UrticaOpenDrawing-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon/UrticaOpenDrawing-192.png" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64 128x128 256x256" href="assets/icon/UrticaOpenDrawing.ico" />
+    <link rel="apple-touch-icon" href="assets/icon/UrticaOpenDrawing-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#e8792b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="UrticaOpenDrawing" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- p5.js v1.11.x (aldri v2.0). Brukes kun til forhåndsvisning og PNG-eksport. -->
+    <script src="vendor/p5.min.js"></script>
+  </head>
+  <body>
+    <!-- Fargeblindhet: Machado, Oliveira og Fernandes (2009), full styrke; brukes bare på skjermen -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="cb-protan"><feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0" /></filter>
+      <filter id="cb-deutan"><feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0" /></filter>
+      <filter id="cb-tritan"><feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0" /></filter>
+      <filter id="cb-achro"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0" /></filter>
+    </svg>
+
+    <header id="topbar">
+      <div class="brand">Urtica<span>OpenDrawing</span><img class="brand-logo" src="assets/urtica-design-logo.png" alt="Urtica design" title="Urtica design" /></div>
+      <div id="stats" class="stats" aria-live="polite">
+        <span><b id="stat-lines">–</b> linjer</span>
+        <span><b id="stat-lifts">–</b> penneløft</span>
+        <span><b id="stat-draw">–</b> m tegnet</span>
+        <span><b id="stat-travel">–</b> m luft</span>
+        <span><b id="stat-time">–</b> estimert</span>
+        <span class="muted" id="stat-ms"></span>
+      </div>
+
+      <label class="lang-pick no-i18n" title="Språk / Sprog / Language / Sprache">🌐 <select id="lang-select" aria-label="Språk / Sprog / Language / Sprache"></select></label>
+      <div class="history-actions">
+        <button id="btn-undo" type="button" title="Angre siste endring (Ctrl/Cmd+Z)" aria-label="Angre">↶ Angre</button>
+        <button id="btn-redo" type="button" title="Gjør om (Ctrl/Cmd+Shift+Z)" aria-label="Gjør om">↷</button>
+        <button id="btn-reset-all" type="button" title="Setter alt tilbake til start: form, ramme, symmetri, effekter, lag og innstillingene for tegningen. Tegningen du har valgt, bildet, papiret og pennen beholdes. Kan angres."><i>⟲</i> <span>Nullstill</span></button>
+      </div>
+      <button id="btn-install-top" type="button" class="install-top" title="Installer UrticaOpenDrawing som app, eller last ned offline-versjonen">📲 Installer</button>
+      <div class="actions">
+        <button id="btn-png" type="button" title="Last ned PNG-forhåndsvisning (tast 3)">PNG <kbd class="key-num">3</kbd></button>
+        <button id="btn-pdf" type="button" title="PDF: vektortegning + innstillinger og bildebeskrivelse (tast 2)">PDF med innstillinger <kbd class="key-num">2</kbd></button>
+        <button id="btn-svg" type="button" class="primary" title="Last ned plotteklar SVG (tast 1 eller S)">Eksporter SVG <kbd class="key-num">1</kbd></button>
+        <div class="export-more">
+          <button id="btn-export-more" type="button" aria-haspopup="true" aria-expanded="false" title="Alle formater for nedlasting">Mer ▾</button>
+          <div id="export-menu" class="export-menu" role="menu" hidden>
+            <button type="button" role="menuitem" data-export="svg">SVG, plotteklar <kbd>1</kbd></button>
+            <button type="button" role="menuitem" data-export="png">PNG-bilde <kbd>3</kbd></button>
+            <button type="button" role="menuitem" data-export="pdfSettings">PDF med innstillinger <kbd>2</kbd></button>
+            <button type="button" role="menuitem" data-export="pdf">PDF, bare tegningen</button>
+            <button type="button" role="menuitem" data-export="svg-layers">Én SVG per lag (zip)</button>
+            <button type="button" role="menuitem" data-export="gcode">G-code</button>
+            <button type="button" role="menuitem" data-export="hpgl">HPGL (.plt)</button>
+            <button type="button" role="menuitem" data-export="dxf">DXF</button>
+            <button type="button" role="menuitem" data-export="qgis">Kart til QGIS (zip)</button>
+            <button type="button" role="menuitem" data-export="bundle">Samlet nedlasting (zip)</button>
+            <p class="muted export-menu-note">Innstillinger for G-code og den samlede nedlastingen står under «Eksport til andre formater».</p>
+          </div>
+        </div>
+        <button id="btn-share" type="button" aria-haspopup="dialog" title="Del tegningen med en lenke eller en QR-kode">🔗 Del</button>
+      </div>
+    </header>
+
+    <aside id="panel">
+      <!-- Bare på mobil og nettbrett: det som ellers står i toppfeltet (core/mobileLayout.js) -->
+      <section id="phone-more" class="theme phone-more"><h2 class="theme-head">Språk og tall om plottet</h2></section>
+      <section class="group algo-pick" id="algo-pick">
+        <h2><span class="step-no">1</span> <span>Start her</span></h2>
+        <div class="algo-box">
+          <div class="algo-row">
+            <button id="btn-algo-change" type="button" class="algo-change" aria-haspopup="dialog">Velg hva du vil tegne</button>
+            <button id="btn-algo-search" type="button" aria-haspopup="dialog" title="Søk etter tegning" aria-label="Søk etter tegning">🔍</button>
+            <button id="btn-gen-fav" type="button" class="gen-fav" aria-pressed="false" title="Legg algoritmen til i favoritter (vises øverst i listen)">☆</button>
+          </div>
+          <button id="btn-algo-open" type="button" class="algo-current" aria-haspopup="dialog" title="Åpner gruppen denne tegningen ligger i">
+            <span id="algo-current-pic"></span>
+            <span class="algo-current-text"><small>Valgt nå</small><strong id="algo-current-name"></strong><small id="algo-current-place" class="no-i18n"></small></span>
+          </button>
+          <select id="generator-select" aria-label="Algoritme" hidden></select>
+        </div>
+        <div class="ui-level" role="group" aria-label="Hvor mange innstillinger som vises">
+          <button type="button" data-uilevel="beginner" title="Viser de viktigste innstillingene og forklaringer. Tekniske innstillinger beholder gode standardverdier.">🌱 Enkel</button>
+          <button type="button" data-uilevel="expert" title="Viser alle innstillinger">🛠 Alle innstillinger</button>
+          <button type="button" id="btn-help-toggle" class="help-toggle" aria-pressed="false" title="Vis alle forklaringene">❔</button>
+        </div>
+        <p class="muted sister-link">Mønstre, kart og foto til tegning finner du i <a href="https://urticadesign.github.io/UrticaOpenPlot/" target="_blank" rel="noopener" class="no-i18n">UrticaOpenPlot</a></p>
+        <details class="explain" id="about-algo"><summary>Om tegningen</summary><p id="generator-desc" class="gen-desc"></p><div id="generator-how" class="gen-how"></div><p id="generator-credits" class="muted gen-credits"></p></details>
+        <button id="btn-make-poster" type="button" title="Setter tegningen du har på arket inn i en plakat med overskrift og tekst. Angre henter tegningen tilbake.">🖼 Lag plakat av tegningen</button>
+        <div class="design-name-box" id="design-name-box">
+          <label class="design-name-label" for="design-name">Designnavn</label>
+          <input id="design-name" type="text" maxlength="60" list="design-names" placeholder="For eksempel Fugl i skog" autocomplete="off" title="Navnet brukes i alle filnavn, med versjonsnummer (v01, v02 …)" />
+          <datalist id="design-names"></datalist>
+          <p id="design-version" class="muted design-version"></p>
+          <details class="sub" id="design-versions" hidden><summary>Versjoner</summary>
+            <ul id="design-version-list" class="version-list"></ul>
+            <p id="design-status" class="muted status"></p>
+            <p class="muted">Versjonene lagres bare i nettleseren på denne enheten. Bildet lagres ikke i versjonen, så last det inn på nytt om nødvendig.</p>
+          </details>
+        </div>
+        <label class="field checkbox keep-switch" title="Når du bytter algoritme, legges den nye oppå som et eget lag i stedet for å erstatte den du har">
+          <input id="keep-on-switch" type="checkbox" />
+          <span>Behold forrige tegning som lag når du bytter</span>
+        </label>
+        <div id="stack">
+          <ol id="stack-list"></ol>
+          <button id="btn-stack-add" type="button" class="link" title="Legg et nytt lag oppå, med egen generator og egne innstillinger">+ Legg til lag oppå</button>
+          <details class="explain stack-hint"><summary>Forklaring</summary><p class="muted">Hvert lag har egen generator og egne innstillinger. Trykk på et lag for å redigere det.</p></details>
+        </div>
+
+      </section>
+
+
+      <section class="group image-first" id="map-section" hidden>
+        <h2>Kart</h2>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Velg et ferdig område, så følger veier, vann, natur og stedsnavn med. Et annet sted finner du med søkefeltet under «Område». Under «Andre steder» kan du laste opp din egen kartfil.</p></details>
+        <div id="map-place"></div>
+        <div id="map-search-box" class="map-search-box">
+          <label for="map-search">Søk etter et annet sted</label>
+          <div class="preset-row">
+            <input id="map-search" type="search" enterkeyhint="search" autocomplete="off" placeholder="By, øy, fjell eller adresse" />
+            <button id="btn-map-search" type="button">Søk</button>
+          </div>
+          <div id="map-results" class="map-results" aria-live="polite"></div>
+          <p class="muted privacy-note">🔒 Søket dekker Norge, Sverige og Danmark. Søkeordet sendes til OpenStreetMap.</p>
+        </div>
+        <p id="map-status" class="muted status"></p>
+        <div id="map-zoom" class="preset-row map-zoom">
+          <button id="btn-map-fill" type="button">🔍 Fyll arket med stedet</button>
+          <button id="btn-map-pick" type="button" aria-pressed="false">👆 Pek ut noe i kartet</button>
+          <button id="btn-map-whole" type="button">↺ Hele området</button>
+        </div>
+        <details class="explain"><summary>Slik zoomer du inn</summary><p class="muted">«Fyll arket med stedet» gjør øya så stor som det er plass til. Smale odder kan gå ut over kanten. Med «Pek ut noe i kartet» trykker du på det som skal fylle arket, for eksempel en innsjø, en skog eller en bygning. «Hele området» går tilbake.</p></details>
+        <details class="sub" id="map-text-section" open>
+          <summary>Tekst på kartet</summary>
+          <div id="map-text"></div>
+          <div id="map-names" class="map-names" hidden></div>
+        </details>
+        <details class="sub" id="map-more-places">
+          <summary>Andre steder: hent eller last opp</summary>
+        <details class="explain"><summary>Slik lager du kart over et annet sted</summary>
+          <p class="muted">1. Skriv navnet på stedet i søkefeltet under «Område», trykk Søk og velg et treff. 2. Vent noen sekunder, mens høydedata, veier, vann, natur og navn hentes av seg selv. 3. Juster radiusen. Ingen konto trengs, men maskinen må være på nett.</p>
+          <p class="muted">Søket dekker Norge, Sverige og Danmark. Flytter du kartet med koordinatene, hentes nye data av seg selv. Går det ikke, prøv «Hent kartdata» om litt, eller last opp en kartfil.</p>
+        </details>
+        <div class="preset-row">
+          <button id="btn-map-fetch" type="button">Hent kartdata</button>
+          <label class="link">Last opp kartfil (QGIS, GPX, OSM)<input id="map-file" type="file" multiple accept=".gpx,.osm,.xml,.json,.geojson,.gpkg,.shp,.dbf,.prj,.shx,.cpg,.zip,.tif,.tiff,.asc,.qgs,.qgz,application/gpx+xml,application/json,application/geopackage+sqlite3,application/zip,image/tiff" hidden /></label>
+        </div>
+        <p id="map-file-row" class="muted" hidden><span id="map-file-name"></span> <button id="btn-map-file-clear" type="button" class="link">Fjern fil</button> <button id="btn-map-file-draw" type="button" class="link" hidden>Tegn hvert lag med egen penn</button></p>
+        <p id="map-file-note" class="muted" hidden></p>
+        <p class="muted privacy-note">🔒 Stedssøket sender søkeordet til OpenStreetMap. Kartdata for andre steder hentes fra åpne kartfliser hos Amazon (AWS), så de kan se hvilket kartutsnitt du henter. Opplastede kartfiler blir i nettleseren. Et GPX-spor eller et kart over hjemstedet kan vise hvor du bor og ferdes: tenk over det før du deler tegningen.</p>
+        </details>
+        <details class="sub">
+          <summary>Målestokk, form og pynt</summary>
+          <div id="map-params"></div>
+        </details>
+        <div class="preset-row">
+          <button id="btn-map-qgis" type="button">Åpne kartet i QGIS (zip)</button>
+        </div>
+        <p id="map-qgis-status" class="muted status warn" hidden></p>
+        <details class="explain"><summary>Slik virker QGIS begge veier</summary>
+          <p class="muted">Fra QGIS: høyreklikk på laget, velg Eksporter og lagre som GeoPackage. Last opp filen her. Flere lag kan ligge i samme fil. En høydemodell lagres som GeoTIFF. Skal flere filer brukes sammen, velges alle samtidig.</p>
+          <p class="muted">Til QGIS: trykk på knappen over, pakk ut zip-filen og åpne filen som slutter på .qgs. Hver penn er et eget lag, på riktig sted i terrenget.</p>
+          <p class="muted">Tilbake igjen: last opp zip-filen, eller lagene du har endret sammen med kartrammen. Flytter du kartrammen i QGIS, flytter kartet seg på arket.</p>
+        </details>
+      </section>
+
+      <section class="group image-first" id="image-section" hidden>
+        <h2>Bilde</h2>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Last opp et foto eller en tegning som skal bli til streker. Tydelige motiver med god forskjell på lyst og mørkt gir best resultat.</p></details>
+        <label id="image-drop" class="drop">
+          <img id="image-thumb" alt="" />
+          <span id="image-name">Ingen bilde</span>
+          <span class="muted">Trykk for å velge bilde, eller dra det hit</span>
+          <input id="image-input" type="file" accept="image/*" />
+        </label>
+        <button id="btn-image-remove" type="button" title="Fjerner bildet fra arket og fra lageret på denne enheten. Bildefilen din røres ikke." hidden>✕ Fjern bildet</button>
+        <button id="btn-demo-image" type="button" class="link">Bruk demobilde (ammonitt)</button>
+        <button id="btn-photofix" type="button" title="For foto tatt på skrå, for eksempel en bokside, et fat eller en vegg">📐 Rett opp bildet …</button>
+        <button id="btn-photoclean" type="button" title="For bilder fra bøker, bak glass eller med svake farger">🧽 Rens bildet …</button>
+        <p id="photofix-status" class="muted" hidden><span>Bildet er endret.</span> <button id="btn-photofix-original" type="button" class="link">Hent originalbildet</button></p>
+        <div class="layer-recipe" id="layer-recipe">
+          <strong>Farge og strek i flere lag</strong>
+          <details class="explain"><summary>Forklaring</summary><p class="muted">Løse fargelag nederst og en presis strektegning øverst. Hvert lag kan endres for seg, både innstillinger og farge.</p></details>
+          <label class="field" for="recipe-colors"><span>Antall fargelag</span>
+            <select id="recipe-colors"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+          </label>
+          <label class="field checkbox"><input id="recipe-crop" type="checkbox" checked /><span>Beskjær til motivet når bakgrunnen er jevn</span></label>
+          <button id="btn-image-layers" type="button" title="Erstatter lagene du har nå. Angre henter dem tilbake.">Bygg bildet i lag</button>
+        </div>
+        <p class="muted privacy-note">🔒 Bildet blir i nettleseren og sendes ikke noe sted. Siste bilde huskes på denne enheten (i nettleserens lager), til du laster opp et nytt, fjerner det eller trykker «Glem alt som er lagret på denne enheten» under «Personvern og nettvett». Tenk over hvem som er på bildet før du deler tegningen.</p>
+        <details class="sub">
+          <summary>Bildejustering (beskjæring, bakgrunn, tone …)</summary>
+          <div id="image-params"></div>
+        </details>
+      </section>
+
+      <section class="group image-first" id="design-section" hidden>
+        <h2 data-design-for="calendar">Design i kalenderen</h2>
+        <h2 data-design-for="poster" hidden>Design i plakaten</h2>
+        <label class="drop" id="design-drop">
+          <span id="design-file-name">Ingen fil: kalenderen vises uten design</span>
+          <span class="muted">Trykk for å velge et lagret oppsett (JSON) eller en SVG-fil, eller dra filen hit</span>
+          <input id="design-input" type="file" accept=".json,.svg,.dxf,.plt,.hpgl,application/json,image/svg+xml" />
+        </label>
+        <label class="field" id="design-saved-row" for="design-saved" hidden><span>Eller velg et lagret oppsett</span>
+          <select id="design-saved" class="no-i18n"></select>
+        </label>
+        <ul id="design-list" class="design-list" hidden></ul>
+        <button id="btn-design-remove" type="button" class="link" hidden>Fjern designet</button>
+        <button id="btn-poster-back" type="button" class="back-btn template-back" hidden>‹ Tilbake til det du hadde</button>
+        <p id="design-file-status" class="muted status"></p>
+        <details class="explain"><summary>Forklaring</summary><p class="muted" data-design-for="calendar">Velg plasseringen med «Plass til et design» i innstillingene under. Et oppsett (JSON) lages med «Eksporter som fil» under «Lagrede oppsett» og tegnes på nytt i feltet. Bygger designet på et foto, et kart, lyd eller en annen fil, lagrer du det som SVG i stedet. Designet blir i nettleseren og sendes ikke noe sted. Det følger ikke med når kalenderen lagres som oppsett eller deles.</p><p class="muted" data-design-for="poster" hidden>Last inn opptil seks design: SVG-filer fra andre prosjekter, eller oppsett du har lagret. De står ved siden av hverandre på plakaten. Et oppsett (JSON) tegnes på nytt i feltet. Bygger designet på et foto, et kart, lyd eller en annen fil, åpner du det og trykker «Lag plakat av tegningen» øverst i panelet. Designene blir i nettleseren og sendes ikke noe sted. De følger ikke med når plakaten lagres som oppsett eller deles.</p></details>
+      </section>
+
+      <section class="theme" id="theme-algo">
+        <h2 class="theme-head"><span class="step-no">2</span> <span>Juster tegningen</span></h2>
+      <div class="settings-search">
+        <input id="settings-search" type="search" placeholder="Søk i innstillingene, for eksempel «vinkel»" aria-label="Søk i innstillingene" autocomplete="off" />
+        <span id="settings-search-status" class="muted"></span>
+      </div>
+
+      <details class="group" id="gen-section" open>
+        <summary id="gen-title">Parametere</summary>
+        <div id="gen-params"></div>
+        <div class="seed-row compact" title="Seed er startnummeret for tilfeldighetene. Samme seed og samme innstillinger gir samme tegning.">
+          <label class="seed-label" for="seed-input">Seed</label>
+          <input id="seed-input" type="number" min="1" max="999999" step="1" />
+          <button id="btn-seed-prev" type="button" title="Forrige seed">−</button>
+          <button id="btn-seed-next" type="button" title="Neste seed">+</button>
+          <button id="btn-seed-random" type="button" title="Tilfeldig seed (R)">🎲</button>
+        </div>
+        <details class="seed-help"><summary>Hva er seed?</summary><p class="muted">Seed er startnummeret for tilfeldighetene. Samme seed og samme innstillinger gir alltid nøyaktig samme tegning. Trykk 🎲 for en ny variant, og noter nummeret hvis du vil finne den igjen.</p></details>
+        <p id="seed-note" class="muted seed-note" hidden>Denne algoritmen er ren matematikk eller følger bildet, så seed endrer ingenting. Endre innstillingene for å få nye varianter.</p>
+        <button id="btn-reset-params" type="button" class="link">↺ Nullstill algoritmen (også låser og egne endringer)</button>
+      </details>
+
+
+      <section class="group" id="model-section" hidden>
+        <h2>3D-modell</h2>
+        <label class="drop" id="model-drop">
+          <strong>⬆ Last opp din egen 3D-fil</strong>
+          <span id="model-name">Ingen fil er lastet opp</span>
+          <span class="muted">Trykk for å velge en STL- eller OBJ-fil (fra 3D-printing), eller dra den hit</span>
+          <input id="model-input" type="file" accept=".stl,.obj,model/stl,application/sla" />
+        </label>
+        <p id="model-status" class="muted status"></p>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Gratis modeller: Tinkercad (lag selv) og Printables. Sjekk lisensen før salg.</p></details>
+      </section>
+
+      <section class="group" id="vector-section" hidden>
+        <h2>Fil fra en annen maskin</h2>
+        <label class="drop" id="vector-drop">
+          <span id="vector-name">Ingen fil: viser et eksempel (tannhjul og blad)</span>
+          <span class="muted">Trykk for å velge SVG, DXF, G-code, HPGL, DST, EXP, JEF eller PES, eller dra filen hit</span>
+          <input id="vector-input" type="file" accept=".svg,.dxf,.gcode,.nc,.ngc,.gco,.g,.tap,.cnc,.plt,.hpgl,.dst,.exp,.jef,.pes,image/svg+xml" />
+        </label>
+        <p id="vector-status" class="muted status"></p>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Eksperimentelt. Filen leses bare i nettleseren og sendes ikke noe sted. PNG fra et kutterprogram kan brukes som bilde (seksjonen Bilde) eller som egen form (Form → Egen form).</p></details>
+      </section>
+
+      <section class="group" id="font-section" hidden>
+        <h2>Skrift og håndskrift</h2>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Velg «Skrift fra fil» eller «Egen håndskrift» under Skrift i algoritmen. Begge lagres bare i denne nettleseren.</p></details>
+        <h3 class="sub">Skrift fra fil</h3>
+        <label class="drop" id="font-drop">
+          <span id="font-name">Ingen skriftfil lastet</span>
+          <span class="muted">Trykk for å velge TTF, OTF eller WOFF, eller dra filen hit</span>
+          <input id="font-input" type="file" accept=".ttf,.otf,.woff,font/ttf,font/otf,font/woff" />
+        </label>
+        <div class="row" id="font-saved-row"><select id="font-saved" aria-label="Lagrede skrifter"></select><button id="btn-font-delete" type="button" class="link">Slett</button></div>
+        <p id="font-status" class="muted status"></p>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Bruk bare skrifter du har lov til å bruke. Skrifter med SIL Open Font License (for eksempel fra Google Fonts) kan brukes fritt i egne tegninger. Skriften får en kant rundt bokstavene, og fyll kan velges i algoritmen. Til tynne penner gir énstreksskriftene (Enkel, Dobbel, Løkkeskrift, Bredpenn) penest resultat.</p></details>
+        <h3 class="sub">Egen håndskrift</h3>
+        <p id="hand-status" class="muted">Ingen bokstaver tegnet ennå.</p>
+        <div class="row">
+          <button id="btn-hand-open" type="button">✍ Tegn din egen håndskrift</button>
+          <button id="btn-hand-export" type="button" class="link">Last ned (.json)</button>
+          <label class="link file-link">Hent fra fil<input id="hand-import" type="file" accept=".json,application/json" hidden /></label>
+        </div>
+      </section>
+
+      <section class="group" id="audio-section" hidden>
+        <h2>Lyd</h2>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Lyden blir til en tegning. Velg en lydfil eller ta opp selv. Korte og tydelige lyder er enklest å kjenne igjen.</p></details>
+        <label class="drop" id="audio-drop">
+          <span id="audio-name">Demolyd (en kort melodi)</span>
+          <span class="muted">Trykk for å velge en lydfil (MP3, WAV, M4A, OGG), eller dra den hit</span>
+          <input id="audio-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" />
+        </label>
+        <div class="preset-row audio-row">
+          <button id="btn-audio-record" type="button">● Ta opp</button>
+          <button id="btn-audio-demo" type="button" class="link">Bruk demolyd</button>
+        </div>
+        <p id="audio-status" class="muted status"></p>
+        <p class="muted privacy-note">🔒 Opptak og lydfiler blir i nettleseren og lagres ikke. Spør før du tar opp andres stemmer.</p>
+      </section>
+
+      <section class="group" id="seismic-section" hidden>
+        <h2>Seismograf</h2>
+        <label class="field"><span>Seismograf</span><select id="seismic-station"></select></label>
+        <label class="field"><span>Dato (UTC)</span><input id="seismic-day" type="date" min="1988-01-01" /></label>
+        <label class="field"><span>Klokkeslett (UTC)</span><input id="seismic-time" type="time" /></label>
+        <label class="field"><span>Lengde</span><select id="seismic-length"></select></label>
+        <div class="preset-row">
+          <button id="btn-seismic-fetch" type="button">Hent målinger</button>
+          <button id="btn-seismic-newest" type="button">Nyeste dag</button>
+        </div>
+        <button id="btn-seismic-quakes" type="button" class="link">Finn jordskjelv denne dagen</button>
+        <div id="seismic-quakes" class="map-results"></div>
+        <p id="seismic-status" class="muted status"></p>
+        <p class="muted privacy-note">🔒 «Hent målinger» og «Nyeste dag» sender stasjon og dato til EarthScopes åpne lager hos Amazon. «Finn jordskjelv denne dagen» sender datoen til USGS.</p>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Målingene går fra 1988 til noen få dager siden, og nye dager kommer til hele tiden. Klokkeslettet er UTC: norsk vintertid er én time foran, og sommertid to timer. Bølger fra jordskjelv langt borte bruker fra noen minutter til over en halvtime på å nå fram. Velger du seks timer eller mer, vises bare de lange bølgene, ellers fyller bølgene fra havet hele arket. Det kan endres under «Bølger som vises». De siste målingene du har hentet, huskes på denne enheten og kan tegnes uten nett.</p></details>
+      </section>
+
+      </section>
+
+      <div id="global-params"></div>
+
+      <details class="group" id="guide-section" hidden>
+        <summary>Veiledning (PDF)</summary>
+        <p class="muted">Hele brukerveiledningen som PDF, til å lese på skjermen eller skrive ut. Den starter med det viktigste for nybegynnere og har et eget avsnitt for iDraw.</p>
+        <div class="guide-links">
+          <button type="button" data-guide="nb"><span class="no-i18n">📖 Norsk</span></button>
+          <button type="button" data-guide="da"><span class="no-i18n">📖 Dansk</span></button>
+          <button type="button" data-guide="en"><span class="no-i18n">📖 English</span></button>
+          <button type="button" data-guide="sv"><span class="no-i18n">📖 Svenska</span></button>
+          <button type="button" data-guide="de"><span class="no-i18n">📖 Deutsch</span></button>
+        </div>
+        <p id="guide-status" class="muted status"></p>
+      </details>
+      <details class="group" id="faq-section">
+        <summary>Ofte stilte spørsmål</summary>
+        <details class="sub faq"><summary>Hvordan kommer jeg i gang?</summary><p class="muted">Trykk på den grønne knappen «Velg hva du vil tegne», velg et område og trykk på et bilde. Endre noen få glidebrytere under «Juster tegningen» og se tegningen endre seg. Trykk «Eksporter SVG» øverst til høyre, og åpne filen i Inkscape for å plotte.</p></details>
+        <details class="sub faq"><summary>Hva er seed og terningen?</summary><p class="muted">Seed er startnummeret for tilfeldighetene: samme seed og samme innstillinger gir alltid samme tegning. 🎲 ved seed gir en ny variant av den samme tegningen. Terningen øverst i algoritmen gir et nytt design der innstillingene passer sammen; innstillinger med 🔒 endres ikke.</p></details>
+        <details class="sub faq"><summary>Hva er forskjellen på Enkel og Alle innstillinger?</summary><p class="muted">Enkel viser de viktigste innstillingene for hver algoritme, og hvor på arket designet står. Nederst i hver seksjon står det hvor mange som er skjult, og et trykk der viser dem. Søket finner også skjulte innstillinger. Terningen kan også stille innstillinger som er skjult, men aldri dem du har låst eller endret selv. Alle innstillinger viser alt. Å bytte visning endrer ikke tegningen.</p></details>
+        <details class="sub faq"><summary>Hvorfor er arket tomt?</summary><p class="muted">Noen algoritmer trenger et bilde, kartdata, en lydfil eller en vektorfil. Da står det en beskjed på arket om hva som mangler. Sjekk også at ikke alle lag er skjult i oversikten over lagene øverst til høyre.</p></details>
+        <details class="sub faq"><summary>Hvordan får jeg flere farger?</summary><p class="muted">Under «Penner og lag» velges antall lag og en farge for hvert lag. Hvert lag blir et eget lag i Inkscape, så du kan bytte penn mellom lagene.</p></details>
+        <details class="sub faq"><summary>Plottingen tar for lang tid. Hva kan jeg gjøre?</summary><p class="muted">Se estimert tid øverst. Færre linjer i algoritmen, «Færre noder» og «Plotter-optimalisering» gjør plottet kortere.</p></details>
+        <details class="sub faq"><summary>Hvordan lagrer jeg et oppsett?</summary><p class="muted">Nederst i panelet, under «Lagrede oppsett». Et navn foreslås av seg selv, og du kan skrive ditt eget.</p></details>
+        <details class="sub faq"><summary>Hvorfor åpnes PDF-en i en ny fane i Firefox?</summary><p class="muted">Firefox lagrer PDF-en i Nedlastinger og åpner den i tillegg i en ny fane. Det er Firefox sin egen standard for PDF, og en nettside kan ikke slå den av. Filen er lagret uansett. Vil du at PDF-er bare skal lagres: Innstillinger › Generelt › Programmer › PDF › «Lagre fil». SVG, PNG og de andre formatene lastes ned direkte.</p></details>
+        <details class="sub faq"><summary>Blir bildene mine sendt noe sted?</summary><p class="muted">Nei. Bilder, lyd og filer blir i nettleseren. Se «Personvern og nettvett».</p></details>
+        <details class="sub faq"><summary>Kan jeg bruke programmet uten nett?</summary><p class="muted">Ja. Trykk «📲 Installer» øverst. Da får programmet eget ikon og virker uten nett. Det finnes også en offline-fil til egen datamaskin.</p></details>
+        <details class="sub faq"><summary>Hvordan slår jeg av de små forklaringene?</summary><p class="muted">Under «Utseende» kan du slå av forklaringene som dukker opp når pekeren holdes over. Forklaringene under innstillingene er lukket til du trykker på «?» ved navnet. Knappen ❔ øverst åpner eller lukker alle.</p></details>
+      </details>
+      <details class="group" id="theme-section">
+        <summary>Utseende (farger i programmet)</summary>
+        <label class="field"><span>Tema</span><select id="theme-select"></select></label>
+        <div id="theme-custom" class="theme-custom" hidden>
+          <label class="color-field"><input type="color" data-k="bg" /><span>Bakgrunn</span></label>
+          <label class="color-field"><input type="color" data-k="panel" /><span>Panel</span></label>
+          <label class="color-field"><input type="color" data-k="text" /><span>Tekst</span></label>
+          <label class="color-field"><input type="color" data-k="accent" /><span>Uthevingsfarge</span></label>
+        </div>
+        <label class="field checkbox"><input id="tooltips-toggle" type="checkbox" checked /><span>Vis små forklaringer når pekeren holdes over knapper og felt</span></label>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Gjelder bare programmet, ikke tegningen. Velg «Egne farger» for å bygge videre på temaet du har.</p></details>
+      </details>
+      <details class="group" id="privacy-section">
+        <summary>Personvern og nettvett</summary>
+        <ul class="privacy-list muted">
+          <li>Programmet kjører i nettleseren din. Bilder, lyd, opptak og kartfiler sendes ikke til noen server.</li>
+          <li>Unntak: stedssøk og «Hent kartdata» spør OpenStreetMap. Talegjenkjenning («🎤 Snakk inn») kan sende lyden til Google, Microsoft eller Apple, avhengig av nettleseren.</li>
+          <li>Seismografen henter målinger fra EarthScope (lagret hos Amazon) og jordskjelv fra USGS når du trykker på knappene. Da sendes stasjon og dato.</li>
+          <li>SVG-filen inneholder vanligvis alle innstillingene, også kartsted, stjernekartets sted og dato, signatur og tekst du har skrevet. Slå det av under «Filnavn» før du deler filer offentlig.</li>
+          <li>Del aldri bilder av andre uten lov, og vær varsom med kart, spor og stjernekart som avslører hjemsted, adresse eller viktige datoer.</li>
+          <li>Innstillinger, lagrede oppsett, tekstutkast, skrifter, håndskrift, tema og siste bilde huskes bare på denne enheten.</li>
+          <li>Innstillingskoden, delingslenker og QR-koder inneholder innstillingene, også tekst du har skrevet og kartsted. Tenk over hvem du deler dem med.</li>
+        </ul>
+        <button id="btn-forget-local" type="button" class="link">Glem alt som er lagret på denne enheten</button>
+        <p id="privacy-status" class="muted status"></p>
+      </details>
+      <details class="group" id="feedback-section">
+        <summary>Tilbakemelding</summary>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Ros, feil eller ønsker? Skriv her, så åpnes e-postprogrammet ditt med alt ferdig utfylt. Innstillingskoden legges ved, så designet kan lages på nytt.</p></details>
+        <label class="field"><span>Overskrift</span><input id="fb-title" type="text" placeholder="Kort om hva det gjelder" /></label>
+        <label class="field"><span>Melding</span><textarea id="fb-text" class="param-text" rows="4" placeholder="Hva skjedde, og hva ventet du?"></textarea></label>
+        <div class="preset-row">
+          <button id="btn-fb-shot" type="button">1. Last ned bilde av tegningen</button>
+          <button id="btn-fb-mail" type="button" class="primary">2. Skriv e-post</button>
+        </div>
+        <p class="muted">E-post kan ikke legge ved filer av seg selv: legg ved bildet (eller et skjermbilde) i e-posten før du sender. Meldingen sendes fra din egen e-post, så mottakeren ser adressen din.</p>
+        <p class="muted">Adresse for tilbakemeldinger: <a href="mailto:urticaopenplot@gmail.com" class="no-i18n">urticaopenplot@gmail.com</a></p>
+        <p id="fb-status" class="muted status"></p>
+      </details>
+      <details class="group" id="offline-section">
+        <summary>Installer som app og bruk uten nett</summary>
+        <div class="install-box offline-online" id="install-box">
+          <p><b>Installer som app</b></p>
+          <p class="muted">Appen får eget ikon på Hjem-skjermen eller skrivebordet, åpner i eget vindu og virker uten nett etter første oppstart. Den installeres fra nettadressen <a id="app-url" href="https://urticadesign.github.io/UrticaOpenDrawing/" target="_blank" rel="noopener">urticadesign.github.io/UrticaOpenDrawing</a>. Ingen konto, ingen sporing, og ingenting sendes noe sted.</p>
+          <p><button id="btn-install" type="button" class="primary" hidden>📲 Installer appen</button></p>
+          <p id="install-status" class="install-status" hidden></p>
+          <p id="install-here" class="install-here" hidden></p>
+          <details class="sub" id="install-how"><summary>Slik installerer du på hver enhet</summary>
+            <ul class="muted install-list">
+              <li><b>iPhone og iPad (Safari):</b> åpne adressen over, trykk Del-knappen (firkant med pil opp) og velg «Legg til på Hjem-skjerm».</li>
+              <li><b>Android (Chrome):</b> trykk «Installer appen» over, eller menyen ⋮ › «Legg til på startskjermen» › «Installer».</li>
+              <li><b>Android (Firefox):</b> menyen ⋮ › «Installer».</li>
+              <li><b>Android (Samsung Internet):</b> installasjonsikonet i adressefeltet, eller menyen ☰ › «Legg til side på» › «Startskjerm».</li>
+              <li><b>Windows, macOS og Linux (Chrome):</b> trykk «Installer appen» over, installasjonsikonet til høyre i adressefeltet, eller menyen ⋮ › «Cast, lagre og del» › «Installer siden som app».</li>
+              <li><b>Windows, macOS og Linux (Edge):</b> trykk «Installer appen» over, eller menyen … › «Apper» › «Installer dette nettstedet som en app».</li>
+              <li><b>Mac (Safari, macOS 14 Sonoma og nyere):</b> menyen Arkiv › «Legg til i Dock».</li>
+              <li><b>Windows (Firefox):</b> knappen «Legg til fane på oppgavelinjen» til høyre i adressefeltet. Appen havner på oppgavelinjen og i Start-menyen, ikke på skrivebordet.</li>
+              <li><b>Firefox på Mac og Linux:</b> kan ikke installere nett-apper. Bruk zip-filen under (den gir eget ikon), eller Chrome, Edge eller Safari.</li>
+            </ul>
+          </details>
+        </div>
+        <p><b>Offline-fil til egen datamaskin</b></p>
+        <p class="muted">Hele programmet i én fil som kan lagres på din egen datamaskin, med Windows, macOS eller Linux. Åpne filen med et dobbeltklikk (Chrome, Edge, Firefox, Safari eller Chromium). Den virker uten internett, og ingenting sendes noe sted.</p>
+        <p class="muted">Linux: lagre filen i hjemmemappen (for eksempel Nedlastinger), fordi Firefox og Chromium installert som Snap eller Flatpak bare åpner filer der. Fra terminalen: xdg-open UrticaOpenDrawing.html</p>
+        <p class="muted">Uten nett virker ikke kartdata, steder på kart og demobildet, men alt annet virker, også egne bilder.</p>
+        <p class="offline-online"><a id="offline-link" class="btn-link" href="offline/UrticaOpenDrawing.html" download="UrticaOpenDrawing.html">⬇ Last ned offline-versjonen (omtrent 73 MB)</a></p>
+        <p class="offline-online"><a id="offline-zip-link" class="btn-link" href="offline/UrticaOpenDrawing-offline.zip" download="UrticaOpenDrawing-offline.zip">⬇ Med ikon på skrivebordet (zip for Windows, macOS og Linux)</a></p>
+        <p class="muted offline-online">Zip-filen har programmet, ikonet og en liten installasjonsfil for hver maskin. Pakk ut og les LES-MEG.txt. Installasjonen kopierer bare filer til din egen brukermappe og krever ikke administrator.</p>
+        <details class="sub" id="icon-help"><summary>Ikonet på skrivebordet viser nettleserens logo</summary>
+          <p class="muted">Programmet virker likevel. Logoen kommer når selve filen UrticaOpenDrawing.html eller en lenke til nettadressen ligger på skrivebordet, for da gir datamaskinen den nettleserens ikon. Siden selv kan ikke endre det, men du kan gi snarveien UrticaOpenDrawing-ikonet:</p>
+          <ul class="muted install-list">
+            <li><b>Windows:</b> enklest er installer-windows.bat i zip-filen, som lager en snarvei med riktig ikon. Eller last ned ikonfilen under, høyreklikk snarveien › «Egenskaper» › «Endre ikon» › «Bla gjennom» og velg UrticaOpenDrawing.ico. Ligger selve html-filen på skrivebordet, lag først en snarvei: høyreklikk filen › «Vis flere alternativer» › «Send til» › «Skrivebord (lag snarvei)».</li>
+            <li><b>macOS:</b> enklest er installer-mac.command i zip-filen. Eller åpne PNG-bildet under i Forhåndsvisning, kopier det (⌘C), marker filen eller aliaset › Arkiv › «Vis info», klikk det lille ikonet øverst og lim inn (⌘V).</li>
+            <li><b>Linux:</b> installer-linux.sh i zip-filen lager en programoppføring med riktig ikon.</li>
+          </ul>
+          <div class="guide-links">
+            <button type="button" data-iconfile="UrticaOpenDrawing.ico">⬇ Ikonfil for Windows (.ico)</button>
+            <button type="button" data-iconfile="UrticaOpenDrawing-512.png">⬇ Ikon som bilde (PNG)</button>
+          </div>
+          <p id="icon-status" class="muted status"></p>
+        </details>
+        <p id="offline-note" class="muted" hidden>Dette er offline-versjonen. Last ned en ny fil av og til for å få med nye funksjoner.</p>
+      </details>
+      <details class="group" id="credits-section">
+        <summary>Takk og kilder</summary>
+        <p class="muted credits-intro">Tegningene er sporet strek for strek fra gamle bøker og plansjer. Takk til alle som laget dem, og til bibliotekene som har skannet dem. Selve programmet har lisensen GPL-3.0 (© 2026 Urtica design).</p>
+        <div id="credits-list" class="credits-list"></div>
+      </details>
+      <details class="group" id="preset-section">
+        <summary>Lagrede oppsett</summary>
+        <details class="explain"><summary>Forklaring</summary><p class="muted">Ta vare på alle innstillingene, så du kan lage samme tegning igjen senere. Oppsettet lagres på denne enheten, eller som en fil du kan dele.</p></details>
+        <div class="preset-row">
+          <select id="preset-select" aria-label="Lagrede oppsett"><option value="">Velg oppsett …</option></select>
+          <button id="btn-preset-load" type="button">Bruk</button>
+          <button id="btn-preset-delete" type="button" title="Slett valgt oppsett">Slett</button>
+        </div>
+        <div class="preset-row">
+          <input id="preset-name" type="text" placeholder="Navn på oppsett" aria-label="Navn på oppsett" />
+          <button id="btn-preset-save" type="button">Lagre</button>
+        </div>
+        <label class="field checkbox"><input id="preset-keep-seed" type="checkbox" checked /><span>Behold seed når et oppsett brukes</span></label>
+        <div class="preset-row files">
+          <button id="btn-preset-export" type="button" class="link">Eksporter som fil</button>
+          <button id="btn-preset-export-all" type="button" class="link">Eksporter alle</button>
+          <label class="link">Importer fil (.json eller .svg)<input id="preset-import" type="file" accept=".json,.svg,application/json,image/svg+xml" hidden /></label>
+        </div>
+        <div class="share-box">
+          <label class="field"><span>Innstillingskode (fra PDF, lenke eller QR-kode)</span>
+            <textarea id="code-input" class="param-text no-i18n" rows="2" placeholder="PPG1-…" aria-label="Innstillingskode" spellcheck="false"></textarea>
+          </label>
+          <div class="preset-row">
+            <button id="btn-code-apply" type="button">Bruk koden</button>
+            <button id="btn-code-copy" type="button">Kopier koden</button>
+          </div>
+          <div class="preset-row">
+            <button id="btn-share-link" type="button">Del lenke</button>
+            <button id="btn-share-qr" type="button">QR-kode (PNG)</button>
+          </div>
+        </div>
+        <p id="preset-status" class="muted status"></p>
+        <button id="btn-preset-back" type="button" class="back-btn template-back" hidden>‹ Tilbake til det du hadde</button>
+        <div id="preset-gallery" class="preset-gallery" hidden></div>
+      </details>
+      <button id="btn-panel-top" type="button" class="panel-top" title="Tilbake til toppen av panelet">↑ Til toppen</button>
+      <footer class="made-by">
+        <img src="assets/urtica-design-logo.png" alt="Urtica design" />
+        <span>Laget av Urtica design</span>
+        <span id="app-version" class="app-version muted">Utgave <span class="v no-i18n"></span></span>
+      </footer>
+    </aside>
+
+    <main id="stage">
+      <div id="panel-resizer" class="panel-resizer" role="separator" aria-orientation="vertical" aria-label="Dra for å endre bredden på panelet" title="Dra for å endre bredden på panelet. Dobbeltklikk for vanlig bredde."><span></span></div>
+      <div class="stage-head">
+        <button id="btn-stage-back" type="button" class="back-btn" aria-haspopup="dialog" title="Tilbake til gruppen denne tegningen ligger i">‹ Tilbake</button>
+        <button id="btn-home" type="button" class="home-btn" aria-haspopup="dialog" title="Til hovedsiden, der du velger hva du vil tegne">🏠 Hovedside</button>
+        <div id="stage-title" class="stage-title" aria-live="polite"></div>
+        <button id="btn-shape-off" type="button" class="shape-chip" title="Tar bort formen, så hele tegningen vises. Angre henter den tilbake." hidden><span></span> <b class="no-i18n" aria-hidden="true">✕</b></button>
+        <button id="btn-plot-check" type="button" class="check-btn" aria-haspopup="dialog" title="Kontroll før nedlasting: sier om noe bør rettes, og kan rette det" hidden><span class="mark no-i18n" aria-hidden="true">✓</span> <span class="word">Kontroll</span> <span class="n no-i18n"></span></button>
+        <button id="btn-stage-size" type="button" class="stage-size" title="Endre høyden på tegningen">⇕ Middels</button>
+      </div>
+      <div id="stage-notice" class="stage-notice" role="status" hidden><span></span></div>
+        <div id="check-bar" class="check-bar" role="region" aria-label="Kontroll før nedlasting" hidden>
+          <p></p>
+          <div class="row"></div>
+        </div>
+      <div id="busy" class="busy" hidden>
+        <span>Beregner <b id="busy-pct"></b></span>
+        <div class="bar"><div id="busy-bar"></div></div>
+        <span id="busy-time" class="busy-time"></span>
+        <button id="btn-cancel" type="button">Avbryt</button>
+        <p id="busy-warn" class="busy-warn" hidden>Dette tar tid. Innstillinger merket ⚠ gjør beregningen tung; senk dem, eller trykk Avbryt.</p>
+      </div>
+      <div id="canvas-holder"></div>
+      <div id="stage-tools" data-tool="view">
+        <div class="tool-row">
+          <button id="btn-stage-help" type="button" class="stage-help-btn" aria-haspopup="dialog" title="Hva gjør knappene?" aria-label="Hva gjør knappene?">?</button>
+          <button id="btn-zoom-out" type="button" title="Zoom ut (tasten −, mot musepekeren)">−</button>
+          <span id="zoom-level" class="zoom-level">100 %</span>
+          <button id="btn-zoom-in" type="button" title="Zoom inn (tasten +, mot musepekeren)">+</button>
+          <button id="btn-zoom-lock" type="button" aria-pressed="false" title="Lås zoomen, så musehjul, knip og taster ikke endrer den. Trykk igjen for å låse opp.">🔓 Lås zoom</button>
+          <button id="btn-zoom-fit" type="button" title="Zoom til den vektoriserte tegningen">Tilpass</button>
+          <button id="btn-zoom-page" type="button" title="Vis hele arket">Hele arket</button>
+          <button id="btn-fit-margins" type="button" title="Endrer størrelsen og plasseringen, så hele designet er så stort det kan være uten å kuttes ved margen">⤢ Pass inn i margene</button>
+          <button id="btn-stage-sim" type="button" class="view-toggle" title="Spill av plottet: se pennen tegne i riktig rekkefølge. Innstillinger under «Simulering av plottet».">▶ Simuler</button>
+          <button id="btn-show-travel" type="button" class="view-toggle" title="Vis eller skjul luftbevegelsene: der pennen flytter seg uten å tegne. Bare på skjermen.">⇢ Luft</button>
+          <button id="btn-show-nodes" type="button" class="view-toggle" title="Vis eller skjul nodene (grønn = start, rød = slutt). Bare på skjermen.">• Noder</button>
+          <button id="btn-one-line" type="button" class="view-toggle" aria-pressed="false" title="Tegn alt som berører hverandre som én lang linje, også på tvers av lag med samme farge. Trykk igjen for å slå av.">〰 Én linje</button>
+          <button id="btn-one-color" type="button" class="view-toggle" aria-pressed="false" title="Gjør designet ensfarget: alle lag samles i én farge. Trykk igjen for å få fargene tilbake.">◑ Én farge</button>
+          <span id="one-line-info" class="zoom-level" hidden></span>
+          <button id="btn-stage-list" type="button" aria-haspopup="dialog" title="Viser alt som er på tegningen, også rammer, merker, papirfarge og hjelpelinjer. Her kan hver ting endres, tas bort og hentes tilbake.">☰ Alt på tegningen</button>
+          <button id="btn-compare" type="button" class="view-toggle" title="Lagre denne varianten som A, endre noe, og trykk igjen for å se A og den nye ved siden av hverandre">⇄ Sammenlign</button>
+        </div>
+        <div class="tool-row sim-tools">
+          <button id="btn-sim-toggle" type="button" title="Stopp simuleringen midlertidig, eller spill videre">⏸ Pause</button>
+          <button id="btn-sim-restart" type="button" title="Begynn simuleringen på nytt fra første strek">⏮ Til start</button>
+          <input id="sim-progress" type="range" min="0" max="100" step="0.1" title="Dra for å spole fram eller tilbake" aria-label="Hvor langt plottet har kommet (%)" />
+          <span id="sim-clock" class="zoom-level no-i18n"></span>
+          <label>Fart <select id="sim-speed" class="no-i18n" title="Fart i avspillingen"></select></label>
+          <button id="btn-stage-sim-stop" type="button" title="Avslutt simuleringen og vis hele tegningen">⏹ Ferdig</button>
+        </div>
+        <div class="tool-row coal-tools">
+          <span id="coal-view" class="coal-view" role="group" aria-label="Hva som vises på tegningen">
+            <button type="button" class="view-toggle" data-coal-view="coal" title="Vis bare den ferdige kulltegningen">● Kulltegningen</button>
+            <button type="button" class="view-toggle" data-coal-view="lines" title="Vis bare de tynne strekene plotteren tegner">✎ Strekene under</button>
+            <button type="button" class="view-toggle" data-coal-view="both" title="Vis strekene oppå kulltegningen">◐ Begge</button>
+          </span>
+          <button id="btn-coal-play" type="button" title="Se plotteren og deg tegne annenhver gang, gruppe for gruppe">▶ Tur for tur</button>
+          <button id="btn-coal-prev" type="button" title="Forrige tur" aria-label="Forrige tur">◀</button>
+          <span id="coal-info" class="coal-info no-i18n"></span>
+          <button id="btn-coal-next" type="button" title="Neste tur" aria-label="Neste tur">▶</button>
+        </div>
+        <div class="tool-row image-tools">
+          <button id="btn-show-image" type="button" class="view-toggle" aria-pressed="false" title="Vis eller skjul bildet bak strekene. Bare på skjermen; tegningen og filen endres ikke.">🖼 Vis bildet</button>
+          <button type="button" data-tool="view" class="on" title="Dra for å flytte visningen, knip for å zoome">✋ Visning</button>
+          <button type="button" data-tool="image" title="Dra for å flytte bildet, knip for å zoome bildet">Flytt bildet</button>
+          <button id="btn-cut-background" type="button" class="view-toggle" aria-pressed="false" title="Finner motivet og visker bort alt rundt det, også ramme og tekst. Passer bilder med rolig, jevn bakgrunn. Trykk igjen for å få bakgrunnen tilbake. Rett på resultatet med «Viskelær» og «Gjenopprett».">✂ Fjern bakgrunn</button>
+          <button type="button" data-tool="erase" title="Mal over det som skal bort fra bildet">Viskelær</button>
+          <button type="button" data-tool="restore" title="Mal tilbake det som er visket bort">Gjenopprett</button>
+          <button type="button" data-tool="tone-up" class="tone-btn" title="Mal over et område som skal komme tydeligere fram: algoritmen tegner flere streker eller prikker der, i samme stil som resten">✚ Forsterk</button>
+          <button type="button" data-tool="tone-down" class="tone-btn" title="Mal over et område som skal bli roligere: algoritmen tegner færre streker eller prikker der">− Demp</button>
+          <button type="button" data-tool="tone-erase" class="tone-btn" title="Mal over for å ta bort forsterking og demping">○ Fjern maling</button>
+          <button id="btn-erase-done" type="button" class="done" title="Avslutt verktøyet og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row cut-tools">
+          <label title="Hvor mye av de lyse partiene i motivet som blir stående. Dra mot høyre hvis noe av motivet er borte, og mot venstre hvis for mye av bakgrunnen er igjen.">Behold lyse partier <input id="cut-keep" type="range" min="0" max="100" step="10" value="50" /> <output id="cut-keep-out">50 %</output></label>
+        </div>
+        <div class="tool-row line-tools">
+          <button type="button" data-tool="view" class="on line-view" title="Dra for å flytte visningen, knip for å zoome">✋ Visning</button>
+          <button type="button" data-tool="erase-lines" title="Mal over linjer som skal bort (virker i alle algoritmer)">Visk linjer</button>
+          <button type="button" data-tool="erase-whole" title="Klikk eller trykk på en linje for å fjerne hele linja">Fjern hele linjer</button>
+          <button type="button" data-tool="nodes" title="Dra i nodene for å rette linjene for hånd, eller la programmet finne og rette ender og kryss som ikke møtes riktig">✥ Flytt noder</button>
+          <button type="button" class="done line-done" data-tool="view" title="Avslutt verktøyet og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row node-tools">
+          <span id="node-info" class="node-info" aria-live="polite"></span>
+          <span class="node-btns">
+          <button id="btn-node-together" type="button" class="view-toggle" title="På: alle linjer som møtes i noden, følger med. Av: bare én linje flyttes eller slettes. Trykk på noden igjen for å velge hvilken.">🔗 Flytt sammen</button>
+          <button id="btn-node-snap" type="button" class="view-toggle" title="Noden fester seg til en node eller linje i nærheten når den slippes, så linjene møtes nøyaktig">🧲 Fest</button>
+          <button id="btn-node-add" type="button" title="Setter inn en ny node der du har trykket på en linje">＋ Ny node</button>
+          <button id="btn-node-delete" type="button" title="Sletter den valgte noden. Linjen går rett mellom naboene. Tasten Delete gjør det samme.">✕ Slett node</button>
+          <button id="btn-node-cut" type="button" title="Deler linjen i to der du har trykket, så endene kan flyttes hver for seg">✂ Del linjen</button>
+          <button id="btn-node-find" type="button" class="view-toggle" title="Setter en ring rundt ender som ikke når fram, spredte kryss, små kroker og stumper. Trykk på en ring for å rette den. I knuter og vev er åpningene laget med vilje.">✨ Finn feil</button>
+          <button id="btn-node-fix" type="button" title="Retter alle stedene med ring rundt på én gang">Rett alle</button>
+          <label id="node-reach-box">Rekkevidde <input id="node-reach" type="range" min="0.2" max="3" step="0.1" /> <output id="node-reach-out"></output></label>
+          <button id="btn-node-undo" type="button" title="Angre siste endring av noder">Angre</button>
+          <button id="btn-node-clear" type="button" title="Tar bort alle endringer av noder, så tegningen blir som den ble regnet ut">Nullstill</button>
+          </span>
+          <button type="button" class="done" data-tool="view" title="Avslutt og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row fill-layer-tools">
+          <span>Valgt:</span> <b id="fill-layer-name"></b>
+          <span id="sel-scope" class="sel-scope" role="group" aria-label="Hva som er valgt">
+            <button type="button" data-scope="layer" title="Velg hele laget du trykket på">Laget</button>
+            <button type="button" data-scope="area" title="Velg bare feltet du trykket i, så fyllet kan tas bort eller få et annet mønster der">Feltet</button>
+            <button type="button" data-scope="line" title="Velg bare streken du trykket på">Streken</button>
+          </span>
+          <input id="sel-color" type="color" title="Fargen på pennen til laget" aria-label="Fargen på pennen til laget" />
+          <span id="area-fields" class="area-fields" hidden>
+            <select id="area-pattern" title="Mønsteret i feltet" aria-label="Mønsteret i feltet"></select>
+            <label>mm <input id="area-spacing" type="number" min="0.2" max="15" step="0.1" title="Avstand mellom strekene i feltet (mm)" aria-label="Avstand mellom strekene i feltet (mm)" /></label>
+            <label>° <input id="area-angle" type="number" min="-180" max="180" step="5" title="Vinkelen på mønsteret i feltet" aria-label="Vinkelen på mønsteret i feltet" /></label>
+          </span>
+          <button id="btn-fill-layer" type="button" title="Åpner «Fyll og skravering» for dette laget">▨ Endre fyllet</button>
+          <button id="btn-sel-open" type="button" title="Åpner innstillingene for det som er valgt">⚙ Innstillinger</button>
+          <button id="btn-sel-remove" type="button" title="Tar bort det som er valgt. Kan angres, og hentes tilbake i «☰ Alt på tegningen». Tasten Delete gjør det samme.">🗑 Ta bort</button>
+          <button id="btn-fill-all" type="button" title="Ikke velg noe">✕</button>
+        </div>
+        <div class="tool-row knot-tools">
+          <button type="button" data-tool="knot" title="Trykk på et kryss for å gjøre det til en vending (brudd), eller omvendt. Trykk igjen for å angre.">✂ Endre knuten</button>
+          <span id="knot-edit-count" class="zoom-level"></span>
+          <button id="btn-knot-clear" type="button" title="Fjern alle egne endringer i knuten">Fjern egne endringer</button>
+          <button type="button" class="done" data-tool="view" title="Avslutt og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row thread-tools">
+          <button type="button" data-tool="threads" title="Vis trådene mellom fargeklattene stiplet. Trykk på en tråd for å velge den, eller dra den dit den skal gå.">🧵 Tråder</button>
+          <span id="thread-info" class="zoom-level"></span>
+          <button id="btn-thread-keep" type="button" title="Behold tråden som foreslått">Behold</button>
+          <button id="btn-thread-relink" type="button" title="Koble den løse klatten til en annen klatt i samme farge">Koble til en annen klatt</button>
+          <button id="btn-thread-remove" type="button" title="Fjern tråden og ta ut klatten den førte til">Fjern, ta ut klatten</button>
+          <button id="btn-thread-layer" type="button" title="Fjern tråden; klatten blir et eget lag i samme farge">Fjern, eget lag</button>
+          <button id="btn-thread-reset" type="button" title="Tilbake til tråden programmet foreslo">Tilbakestill</button>
+          <button id="btn-thread-clear" type="button" title="Fjern alle egne endringer av trådene">Fjern egne endringer</button>
+          <button type="button" class="done" data-tool="view" title="Avslutt og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row light-tools">
+          <button type="button" data-tool="light" title="Slå på skyggelegging, og dra sola dit lyset skal komme fra. Nær midten står lyset høyt.">☀ Lys</button>
+          <span id="light-info" class="zoom-level"></span>
+          <button type="button" class="done" data-tool="view" title="Avslutt og gå tilbake til visning">✓ Ferdig</button>
+        </div>
+        <div class="tool-row wood-tools">
+          <button type="button" data-tool="pith" title="Trykk midt i margen, eller dra punktet dit. Årringene leses på nytt.">◎ Marg</button>
+          <button type="button" data-tool="bark" title="Trykk rett innenfor barken noen steder rundt stokken. Dra et punkt for å flytte det.">◌ Bark</button>
+          <button id="btn-wood-reset" type="button" title="Ta bort egne punkter, så programmet finner marg og bark selv">Nullstill punktene</button>
+          <button type="button" class="done" data-tool="view" title="Avslutt og gå tilbake til visning">✓ Ferdig</button>
+          <label>Foto / tegning <input id="wood-split" type="range" min="0" max="100" step="1" value="0" /></label>
+          <span id="wood-info"></span>
+        </div>
+        <div class="tool-row tone-tools">
+          <label>Størrelse <input id="tone-size" type="range" min="1" max="60" step="0.5" /> <output id="tone-size-out"></output></label>
+          <label>Styrke <input id="tone-strength" type="range" min="0.05" max="1" step="0.05" /> <output id="tone-strength-out"></output></label>
+          <label>Myk kant <input id="tone-soft" type="range" min="0" max="1" step="0.05" /> <output id="tone-soft-out"></output></label>
+          <button id="btn-tone-undo" type="button" title="Angre siste penselstrøk">Angre</button>
+          <button id="btn-tone-clear" type="button" title="Fjern all forsterking og demping">Fjern alt</button>
+        </div>
+        <div class="tool-row brush-tools">
+          <label>Pensel <input id="eraser-size" type="range" min="1" max="40" step="0.5" /> <output id="eraser-size-out"></output></label>
+          <button id="btn-erase-undo" type="button" title="Angre siste penselstrøk på bildet">Angre</button>
+          <button id="btn-erase-clear" type="button" title="Ta bort all visking, så hele bildet kommer tilbake">Nullstill</button>
+          <button id="btn-erase-shrink" type="button" title="Beskjærer bildet til det som ikke er visket bort, så tegneområdet krymper til motivet">⤡ Krymp til det som er igjen</button>
+        </div>
+      </div>
+      <div id="layer-legend"></div>
+      <div id="phone-bar" class="phone-bar">
+        <span id="phone-zoom" class="phone-zoom"></span>
+        <span id="phone-lang" class="phone-lang"></span>
+        <button id="btn-phone-done" type="button" class="done" title="Avslutt verktøyet og gå tilbake til visning">✓ Ferdig</button>
+        <button id="btn-phone-layers" type="button" aria-expanded="false" title="Vis lagene. Trykk på et lag for å skjule eller vise det på skjermen." hidden>Lag</button>
+        <button id="btn-phone-tools" type="button" aria-expanded="false" title="Vis alle verktøyene for tegningen">🛠 Verktøy</button>
+      </div>
+      <nav id="panel-tabs" class="panel-tabs" aria-label="Snarveier til innstillingene">
+        <button type="button" data-go="pick"><i class="no-i18n" aria-hidden="true">✏️</i><span>Velg</span></button>
+        <button type="button" data-go="adjust"><i class="no-i18n" aria-hidden="true">🎚️</i><span>Juster</span></button>
+        <button type="button" data-go="paper"><i class="no-i18n" aria-hidden="true">📄</i><span>Papir</span></button>
+        <button type="button" data-go="form"><i class="no-i18n" aria-hidden="true">◩</i><span>Form</span></button>
+        <button type="button" data-go="more"><i class="no-i18n" aria-hidden="true">⋯</i><span>Mer</span></button>
+      </nav>
+    </main>
+
+    <dialog id="check-dialog" class="check-dialog" aria-labelledby="check-dialog-title">
+      <div class="check-head"><h2 id="check-dialog-title">Kontroll før nedlasting</h2></div>
+      <p id="check-verdict" class="check-verdict"></p>
+      <ul id="check-list" class="check-list"></ul>
+      <details class="explain"><summary>Hva kontrollen ser etter</summary><p class="muted">Linjer utenfor arket og i margen, steder der pennen hakker eller går mange ganger over samme flekk, svært korte streker, og om tiden og antall penneløft går over grensene dine. Grensene stilles i panelet, under «Plotting og eksport». Rødt er bare for det som kan skade papiret eller plotteren. Tegningen endres først når du trykker på en av knappene, og alt kan angres. Kontrollen er et anslag: et prøveplott sier alltid mest.</p></details>
+      <div class="check-actions">
+        <button id="btn-check-close" type="button">Lukk</button>
+        <button id="btn-check-go" type="button" class="primary" hidden>Last ned likevel</button>
+      </div>
+    </dialog>
+
+    <dialog id="fix-dialog" class="check-dialog" aria-labelledby="fix-title">
+      <div class="check-head"><h2 id="fix-title"></h2></div>
+      <p id="fix-result" class="check-verdict" role="status"></p>
+      <div class="fix-views">
+        <figure><canvas id="fix-before"></canvas><figcaption>Før</figcaption></figure>
+        <figure><canvas id="fix-after"></canvas><figcaption>Etter</figcaption></figure>
+      </div>
+      <p id="fix-zoom" class="muted" hidden>Bildene er forstørret og viser stedet der det var mest å rette.</p>
+      <div class="check-actions">
+        <button id="btn-fix-undo" type="button">Angre</button>
+        <button id="btn-fix-keep" type="button" class="primary">Behold</button>
+      </div>
+    </dialog>
+
+    <dialog id="algo-dialog" class="algo-dialog" aria-labelledby="algo-dialog-title">
+      <div class="algo-dialog-box">
+        <div class="algo-dialog-head">
+          <div class="algo-nav">
+            <button id="btn-algo-up" type="button" class="back-btn" hidden>‹ Tilbake</button>
+            <button id="btn-algo-back" type="button" class="home-btn" hidden>🏠 Hovedside</button>
+          </div>
+          <h2 id="algo-dialog-title" tabindex="-1">Hva vil du tegne?</h2>
+          <button id="btn-algo-close" type="button" title="Lukk" aria-label="Lukk">✕</button>
+          <input id="generator-search" type="search" placeholder="Søk etter tegning …" autocomplete="off" aria-label="Søk etter tegning" />
+        </div>
+        <ol id="algo-steps" class="algo-steps" hidden>
+          <li><span class="step-no">1</span> <span>Velg et område og trykk på et bilde</span></li>
+          <li><span class="step-no">2</span> <span>Juster tegningen til du liker den</span></li>
+          <li><span class="step-no">3</span> <span>Last ned filen til plotteren</span></li>
+        </ol>
+        <ol id="algo-path" class="algo-path" aria-label="Lagene i oversikten"></ol>
+        <div id="algo-view"></div>
+      </div>
+    </dialog>
+
+    <dialog id="stage-help" class="stage-help" aria-labelledby="stage-help-title">
+      <div class="compare-head"><strong id="stage-help-title">Hva gjør knappene?</strong><button id="btn-stage-help-close" type="button" title="Lukk" aria-label="Lukk">✕</button></div>
+      <dl id="stage-help-list"></dl>
+    </dialog>
+
+    <dialog id="stage-list" class="stage-help stage-list" aria-labelledby="stage-list-title">
+      <div class="compare-head"><strong id="stage-list-title">Alt på tegningen</strong><button id="btn-stage-list-close" type="button" title="Lukk" aria-label="Lukk">✕</button></div>
+      <details class="explain"><summary>Forklaring</summary><p class="muted">Her står alt som vises nå. «Endre» åpner innstillingene for tingen, og «Ta bort» fjerner den fra tegningen. Det som er tatt bort, står nederst og kan hentes tilbake.</p></details>
+      <div id="stage-list-items"></div>
+    </dialog>
+
+    <div id="hand-modal" class="compare-modal" hidden>
+      <div class="compare-box hand-box" role="dialog" aria-modal="true" aria-labelledby="hand-title">
+        <div class="compare-head"><strong id="hand-title">Egen håndskrift</strong><button id="btn-hand-close" type="button" title="Lukk">✕</button></div>
+        <p class="muted">Tegn tegnet mellom linjene med finger, penn eller mus. Den nederste heltrukne linjen er grunnlinjen, den øverste er høyden på store bokstaver, og den stiplede er høyden på små bokstaver. Vil du ha sammenhengende skrift, start hver bokstav ved grunnlinjen til venstre og slutt til høyre.</p>
+        <div id="hand-chars" class="hand-chars"></div>
+        <div class="hand-pad-wrap"><canvas id="hand-pad" width="600" height="360"></canvas></div>
+        <div class="row hand-tools">
+          <button id="btn-hand-prev" type="button">← Forrige</button>
+          <button id="btn-hand-undo" type="button">Angre strek</button>
+          <button id="btn-hand-clear" type="button">Tøm tegnet</button>
+          <button id="btn-hand-next" type="button">Neste →</button>
+        </div>
+        <p class="muted">Alt lagres med en gang i denne nettleseren. Last ned håndskriften som fil for å ta vare på den eller bruke den på en annen maskin.</p>
+      </div>
+    </div>
+
+    <div id="share-modal" class="compare-modal" hidden>
+      <div class="compare-box share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
+        <div class="compare-head"><strong id="share-title">Del tegningen</strong><button id="btn-share-close" type="button" title="Lukk">✕</button></div>
+        <p>Lenken åpner tegningen i programmet, klar til å endres. Den som får den, trenger ingen konto.</p>
+        <div id="share-missing" class="share-note" hidden>
+          <strong>Dette blir ikke med i lenken</strong>
+          <ul id="share-missing-list"></ul>
+          <button id="btn-share-file" type="button">Eksporter som fil</button>
+        </div>
+        <div id="share-private" class="share-note" hidden>
+          <strong>Dette kan den som får lenken, se</strong>
+          <div id="share-private-list"></div>
+          <p class="muted">Fjern krysset ved det som ikke skal være med. Tegningen i lenken bruker da programmets egne verdier i stedet.</p>
+        </div>
+        <div class="share-actions">
+          <button id="btn-share-send" type="button" class="primary" hidden>Del lenken …</button>
+          <button id="btn-share-copy" type="button">Kopier lenken</button>
+          <button id="btn-share-qr-save" type="button">Last ned QR-kode</button>
+        </div>
+        <p id="share-status" class="muted" role="status"></p>
+        <input id="share-link" class="no-i18n" type="text" readonly aria-label="Delelenken" hidden />
+        <img id="qr-preview" class="qr-preview" alt="QR-kode med innstillingene" hidden />
+      </div>
+    </div>
+
+    <div id="compare-modal" class="compare-modal" hidden>
+      <div class="compare-box" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+        <div class="compare-head"><strong id="compare-title">Sammenlign to varianter</strong><button id="btn-compare-close" type="button" title="Lukk">✕</button></div>
+        <div class="compare-panes">
+          <figure class="compare-pane"><figcaption>A (lagret)</figcaption><img id="compare-img-a" alt="Variant A" /><p id="compare-stats-a" class="muted"></p><button id="btn-compare-use-a" type="button">Bruk A</button></figure>
+          <figure class="compare-pane"><figcaption>B (nå)</figcaption><img id="compare-img-b" alt="Variant B" /><p id="compare-stats-b" class="muted"></p><button id="btn-compare-keep-b" type="button">Behold B</button></figure>
+        </div>
+        <div class="compare-foot"><button id="btn-compare-new-a" type="button" class="link">Gjør B til ny A</button><button id="btn-compare-forget" type="button" class="link">Glem A</button></div>
+      </div>
+    </div>
+
+    <div id="photofix-modal" class="compare-modal" hidden>
+      <div class="compare-box" role="dialog" aria-modal="true" aria-labelledby="photofix-title">
+        <div class="compare-head"><strong id="photofix-title">Rett opp og rens bildet</strong><button id="btn-photofix-close" type="button" title="Lukk">✕</button></div>
+        <div id="photofix-mode"></div>
+        <p id="photofix-help" class="muted"></p>
+        <div class="compare-panes">
+          <figure class="compare-pane"><figcaption>Fotoet</figcaption><canvas id="photofix-src" tabindex="0" aria-label="Fotoet med punkter som kan dras. Piltastene flytter det valgte punktet."></canvas></figure>
+          <figure class="compare-pane"><figcaption>Resultatet</figcaption><canvas id="photofix-out"></canvas><p id="photofix-bad" class="muted" hidden>Punktene krysser hverandre eller ligger for tett. Dra dem fra hverandre.</p></figure>
+        </div>
+        <div class="row photofix-tools">
+          <button id="btn-photofix-undo" type="button">↶ Angre</button>
+          <button id="btn-photofix-reset" type="button">Tilbakestill punkter</button>
+          <button id="btn-photofix-turn" type="button">↻ Drei resultatet</button>
+          <button id="btn-photofix-demo" type="button" class="link" title="Bytter til et bilde laget av programmet, så dette kan prøves uten eget foto"></button>
+        </div>
+        <div id="photofix-fields"></div>
+        <p id="photofix-found" class="muted" role="status" hidden></p>
+        <figure id="photofix-spot" class="photofix-spot" hidden><figcaption>Et utsnitt i full størrelse, før og etter</figcaption><canvas id="photofix-zoom"></canvas></figure>
+        <p id="photofix-more" class="muted">Under «Alle innstillinger» finnes også buet flate, vase, dyp skål, kant til frise og hvert steg i rensingen.</p>
+        <p class="muted">Originalbildet beholdes, så dette kan endres senere. Viskelær og maling på bildet begynner på nytt.</p>
+        <div class="compare-foot"><button id="btn-photofix-use" type="button" class="primary">Bruk bildet</button><button id="btn-photofix-cancel" type="button">Avbryt</button></div>
+      </div>
+    </div>
+
+    <button id="btn-to-drawing" type="button" class="to-drawing" aria-label="Til tegningen">↑ Tegningen</button>
+    <script>
+      // Mobil: knapp som tar deg tilbake til tegningen når du har rullet ned i innstillingene
+      (function () {
+        var btn = document.getElementById('btn-to-drawing');
+        var show = function () { btn.classList.toggle('show', window.scrollY > window.innerHeight * 0.6); };
+        window.addEventListener('scroll', show, { passive: true });
+        btn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        // Mobil: høyden på tegningen som står fast øverst (liten, middels, stor), huskes til neste gang
+        var sizeBtn = document.getElementById('btn-stage-size');
+        var sizes = ['m', 'l', 's'];
+        var names = { s: '⇕ Liten', m: '⇕ Middels', l: '⇕ Stor' };
+        var cur = 'm';
+        try { cur = localStorage.getItem('urtica-opendrawing-stage-size') || 'm'; } catch (e) {}
+        if (sizes.indexOf(cur) < 0) cur = 'm';
+        var apply = function () {
+          document.body.classList.remove('stage-s', 'stage-l');
+          if (cur !== 'm') document.body.classList.add('stage-' + cur);
+          sizeBtn.textContent = names[cur];
+          window.dispatchEvent(new Event('resize'));
+        };
+        sizeBtn.addEventListener('click', function () {
+          cur = sizes[(sizes.indexOf(cur) + 1) % sizes.length];
+          try { localStorage.setItem('urtica-opendrawing-stage-size', cur); } catch (e) {}
+          apply();
+        });
+        apply();
+        // Mobil: stående (tegningen over fanene) eller liggende (panelet ved siden av). Et smalt vindu der
+        // tastaturet tar halve høyden, er fortsatt stående.
+        var side = window.matchMedia('(orientation: landscape) and (max-height: 500px) and (min-width: 500px)');
+        var narrow = window.matchMedia('(max-width: 760px)');
+        // Nettbrett: finger som hovedpeker og god bredde. PC-er med berøringsskjerm har mus som hovedpeker.
+        var tablet = window.matchMedia('(pointer: coarse) and (min-width: 761px) and (max-width: 1400px) and (min-height: 501px)');
+        var mode = function () {
+          var c = document.body.classList;
+          c.toggle('side', side.matches || tablet.matches);
+          c.toggle('tablet', tablet.matches);
+          c.toggle('stacked', narrow.matches && !side.matches);
+          c.toggle('compact', side.matches || narrow.matches || tablet.matches);
+          window.dispatchEvent(new Event('layoutmode'));
+        };
+        side.addEventListener('change', mode);
+        narrow.addEventListener('change', mode);
+        tablet.addEventListener('change', mode);
+        mode();
+      })();
+    </script>
+    <script type="module" src="sketch.js"></script>
+  </body>
+</html>
