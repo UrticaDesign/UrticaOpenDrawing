@@ -7,7 +7,15 @@ import { DICE_RECIPES } from '../core/diceRecipes.js';
 import { CLOSE_GAPS_PARAM, GAP_MM, GAP_TOOLS } from '../core/closeGaps.js';
 import * as poster from './poster.js';
 import * as penTest from './penTest.js';
+import * as birds from './birds.js';
+import * as mammals from './mammals.js';
 import * as reptiles from './reptiles.js';
+import * as insects from './insects.js';
+import * as nettles from './nettles.js';
+import * as wildPlants from './wildPlants.js';
+import * as seaLife from './seaLife.js';
+import * as oldPlates from './oldPlates.js';
+import * as jellyfish from './jellyfish.js';
 
 import { WIDER_RANGES, widen } from '../core/ranges.js';
 
@@ -16,18 +24,10 @@ import * as leafVeins from './leafVeins.js';
 import * as shells from './shells.js';
 import * as seedHeads from './seedHeads.js';
 import * as wings from './wings.js';
-import * as jellyfish from './jellyfish.js';
 import * as skeletons from './skeletons.js';
-import * as seaLife from './seaLife.js';
-import * as birds from './birds.js';
-import * as mammals from './mammals.js';
-import * as insects from './insects.js';
-import * as oldPlates from './oldPlates.js';
 import * as rockArt from './rockArt.js';
 import * as woodCarving from './woodCarving.js';
 import * as ferns from './ferns.js';
-import * as nettles from './nettles.js';
-import * as wildPlants from './wildPlants.js';
 const RULES = {
   leafVeins: { key: "species", keep: /^traced/, fixed: ["source"] },
   ferns: { key: "species", keep: /^traced/, fixed: ["source"] },

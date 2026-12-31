@@ -1,7 +1,7 @@
 {
  "from": "https://github.com/UrticaDesign/UrticaOpenPlot",
- "commit": "ffa0b9b77bcf0602840b9a0f12939aa5ab09503f",
- "date": "2026-12-31T12:13:21+01:00",
+ "commit": "49b45775937f5257cfed0a6063312dc535a91b10",
+ "date": "2026-12-31T15:56:46+00:00",
  "tools": [
   "birds",
   "mammals",
@@ -350,6 +350,7 @@
   "core/mobileLayout.js",
   "core/moduleName.js",
   "core/motifs.js",
+  "core/moved.js",
   "core/naturalDemo.js",
   "core/naturePattern.js",
   "core/nettles.js",
