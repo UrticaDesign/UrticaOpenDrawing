@@ -2,7 +2,9 @@
 // Henter motoren og tegningene fra UrticaOpenPlot og setter dem sammen til UrticaOpenDrawing.
 //   node tools/sync-engine.mjs --from=../UrticaOpenPlot
 // Alt som kopieres, står i edition/engine.json sammen med utgaven det kom fra. Egne valg står i edition/config.mjs, og
-// tegninger som bare finnes her, i edition/own/ (forklart i edition/own.mjs).
+// tegninger som bare finnes her, i edition/own/ (forklart i edition/own.mjs). Verktøyene til tegningene som ble tatt ut av
+// UrticaOpenPlot 31. desember 2026, ligger i edition/base/ (forklart i LESMEG.md der). Strekene, originalbildene og bildene i
+// velgeren finnes bare her, og blir stående.
 // Hver tilpasning under må treffe nøyaktig. Er noe endret i UrticaOpenPlot, stopper skriptet og sier hvilken det gjelder.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,8 +21,14 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
 if (!fs.existsSync(path.join(from, 'sketch.js'))) throw new Error(`Fant ikke ${SISTER} i ${from}. Bruk --from=<mappe>`);
 const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
-// Egne filer (edition/own.mjs) går foran dem i UrticaOpenPlot
-const where = (f) => path.join(...(OVERLAY.includes(f) ? [root, 'edition/own'] : ownFile(f) ? [root] : [from]), f);
+const engine = path.join(root, 'edition/engine.json');
+const before = fs.existsSync(engine) ? JSON.parse(fs.readFileSync(engine, 'utf8')).files : [];
+const based = (f) => fs.existsSync(path.join(root, 'edition/base', f));
+const picture = (f) => /^(assets\/(plates|variants)|docs\/guide\/thumbs)\//.test(f);
+/** Bildene til tegningene eies her: de ligger i repoet fra før og kopieres ikke fra UrticaOpenPlot. */
+const keptPicture = (f) => picture(f) && !HELPERS.includes(path.parse(f).name) && before.includes(f) && fs.existsSync(path.join(root, f));
+// Egne filer (edition/own.mjs) går først, så dem i edition/base/, og så dem i UrticaOpenPlot
+const where = (f) => path.join(...(OVERLAY.includes(f) ? [root, 'edition/own'] : ownFile(f) || keptPicture(f) ? [root] : based(f) ? [root, 'edition/base'] : [from]), f);
 const src = (f) => fs.readFileSync(where(f), 'utf8');
 const has = (f) => fs.existsSync(where(f));
 const TOOLS = withOwnTools(FROM_PLOT);
@@ -40,7 +48,7 @@ function patch(file, find, to) {
 const indexSrc = src('generators/index.js');
 const imported = [...indexSrc.matchAll(/^import \* as (\w+) from '\.\/(\w+)\.js';$/gm)].map((m) => m[1]);
 const tools = Object.keys(TOOLS).filter((id) => {
-  if (imported.includes(id) || ownFile(`generators/${id}.js`)) return true;
+  if (imported.includes(id) || ownFile(`generators/${id}.js`) || based(`generators/${id}.js`)) return true;
   if (!TOOLS[id].optional) throw new Error(`Verktøyet ${id} finnes ikke i ${SISTER}`);
   return false;
 });
@@ -68,6 +76,7 @@ function follow(f) {
   out.set(f, s);
   for (const m of s.matchAll(/(?:^|\n)\s*(?:import|export)\s[^;]*?from\s+'(\.[^']+)'|(?:^|\n)import\s+'(\.[^']+)'/g)) {
     const t = path.posix.join(path.posix.dirname(f), m[1] || m[2]);
+    if (/^core\/(carvingPlates|rockPlates)\//.test(t) && !has(t)) continue; // strekene ligger pakket her, se 8
     if (t !== 'generators/edition.js') follow(t);
   }
 }
@@ -81,7 +90,7 @@ for (const folder of traced) {
   else patch('core/tracedData.js', new RegExp(`^ {2}${folder}: .*\\n`, 'm'), '');
 }
 const all = (dir, ok = () => true) => {
-  const extra = OVERLAY.filter((f) => f.startsWith(dir + '/')).map((f) => f.slice(dir.length + 1));
+  const extra = [...OVERLAY, ...before.filter(keptPicture)].filter((f) => f.startsWith(dir + '/')).map((f) => f.slice(dir.length + 1));
   const there = fs.existsSync(path.join(from, dir)) ? fs.readdirSync(path.join(from, dir), { recursive: true }).map((x) => x.split(path.sep).join('/')) : [];
   for (const f of [...new Set([...there, ...extra])].sort()) {
     const rel = `${dir}/${f}`;
@@ -100,13 +109,20 @@ all('tools/offline-install');
 for (const f of fs.readdirSync(path.join(root, 'edition/thumbs'))) out.set(`docs/guide/thumbs/${f}`, fs.readFileSync(path.join(root, 'edition/thumbs', f)));
 // Egne ark med små bilder, der motivene ser annerledes ut her. items.json sier hvilke varianter arket viser
 const ownSheets = JSON.parse(fs.readFileSync(path.join(root, 'edition/variants/items.json'), 'utf8'));
-const { VARIANT_THUMBS } = await import(pathToFileURL(path.join(from, 'core/variantThumbs.js')).href);
+const { VARIANT_THUMBS } = await import(pathToFileURL(path.join(root, 'core/variantThumbs.js')).href);
 for (const [id, items] of Object.entries(ownSheets)) {
   if (JSON.stringify(VARIANT_THUMBS[id]?.items) === JSON.stringify(items)) out.set(`assets/variants/${id}.webp`, fs.readFileSync(path.join(root, 'edition/variants', `${id}.webp`)));
   else console.warn(`${id}: variantene er endret. Lag arket i edition/variants på nytt (tools/build-guide-images.mjs variants only=${id})`);
 }
 for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/build-guide.mjs', 'tools/build-guide-images.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js', 'tests/insects.test.js', 'tests/guide.test.js'])
   if (has(f)) out.set(f, src(f));
+// Tekstene som bare tegningene bruker, og som ikke finnes i UrticaOpenPlot lenger
+const LANG_FILES = ['i18n/keys.js', 'i18n/da.js', 'i18n/en.js', 'i18n/sv.js', 'i18n/de.js'];
+{
+  const known = out.get('i18n/keys.js');
+  const rows = JSON.parse(fs.readFileSync(path.join(root, 'edition/base/texts.json'), 'utf8')).filter(([nb]) => !known.includes(`\n${JSON.stringify(nb)},`));
+  LANG_FILES.forEach((f, i) => patch(f, /\n\];\s*$/, () => '\n' + rows.map((r) => JSON.stringify(r[i]) + ',\n').join('') + '];\n'));
+}
 if (has('assets/urtica-design-logo.png')) out.set('assets/urtica-design-logo.png', fs.readFileSync(path.join(from, 'assets/urtica-design-logo.png')));
 
 // 3. Navnet, og et eget lager i nettleseren. Begge programmene ligger på samme adresse (urticadesign.github.io), så like
@@ -125,7 +141,6 @@ for (const [f, s] of out) {
   );
 }
 // Ordene som er annerledes her
-const LANG_FILES = ['i18n/keys.js', 'i18n/da.js', 'i18n/en.js', 'i18n/sv.js', 'i18n/de.js'];
 for (const [old, now] of WORDS) {
   LANG_FILES.forEach((f, i) => {
     if (!out.get(f).includes(old[i])) throw new Error(`${f}: fant ikke «${old[i]}»`);
@@ -154,7 +169,8 @@ const VT = 'core/variantThumbs.js';
 if (fs.existsSync(path.join(root, VT))) {
   const rows = (s) => new Map([...s.matchAll(/^ {2}(\w+): \{.*\},$/gm)].map((m) => [m[1], m[0]]));
   const all = rows(out.get(VT));
-  for (const [id, row] of rows(fs.readFileSync(path.join(root, VT), 'utf8'))) if (ownFile(`assets/variants/${id}.webp`) || OVERLAY.includes(`assets/variants/${id}.webp`)) all.set(id, row);
+  for (const [id, row] of rows(fs.readFileSync(path.join(root, VT), 'utf8'))) if (keptPicture(`assets/variants/${id}.webp`) || ownFile(`assets/variants/${id}.webp`) || OVERLAY.includes(`assets/variants/${id}.webp`)) all.set(id, row);
+  for (const id of all.keys()) if (!kept.includes(id)) all.delete(id);
   patch(VT, /(?<=^export const VARIANT_THUMBS = \{\n)[\s\S]*?(?=^\};)/m, [...all.keys()].sort().map((id) => all.get(id) + '\n').join(''));
 }
 
@@ -165,6 +181,7 @@ out.set('generators/firstVisit.js', fs.readFileSync(path.join(root, 'edition/fir
 patch('core/algoPicker.js', '    if (!pickImage) return;', '    return; // opplasting av bilder hører til i UrticaOpenPlot\n    if (!pickImage) return;');
 patch('index.html', /offline-versjonen \(omtrent \d+ MB\)/, `offline-versjonen (omtrent ${OFFLINE_MB} MB)`);
 const link = 'https://urticadesign.github.io/UrticaOpenPlot/';
+if (out.get('index.html').includes('sister-link')) patch('index.html', / *<p class="muted sister-link">.*<\/p>\n/, ''); // lenken hit
 patch('index.html', '\n        <details class="explain" id="about-algo">', `\n        <p class="muted sister-link">Mønstre, kart og foto til tegning finner du i <a href="${link}" target="_blank" rel="noopener" class="no-i18n">${SISTER}</a></p>\n        <details class="explain" id="about-algo">`);
 patch('index.html', /(<meta name="claude:search" content=")[^"]*"/, (m, a) => `${a}Tegninger for penplotter, sporet strek for strek fra gamle bøker: fugler, planter, skjell, havdyr, pattedyr og skjeletter. Last ned plotteklar SVG i millimeter."`);
 patch('index.html', /(<p class="muted credits-intro">)[^<]*(<\/p>)/, (m, a, b) => a + TEXTS.find(([t]) => t.startsWith('Tegningene er sporet'))[0] + b);
@@ -172,7 +189,8 @@ patch('manifest.webmanifest', /"description": "[^"]*"/, '"description": "Tegning
 
 // Dagens latinske navn i parentes etter navnet på det valgte språket, overalt der en art vises
 const AP = 'core/algoPicker.js';
-patch(AP, '\n// Disse trenger egne kartdata', `
+if (!out.get(AP).includes('export function speciesName')) {
+  patch(AP, '\n// Disse trenger egne kartdata', `
 /** «Hubro (Bubo bubo): sittende» → «Hubro (Bubo bubo)»: navnet på språket først, og det latinske i parentes. */
 export function speciesName(name) {
   const [own, latin] = variantName(name);
@@ -180,13 +198,14 @@ export function speciesName(name) {
 }
 
 // Disse trenger egne kartdata`);
-patch(AP, 'const [name, ...more] = variantName(tr(v.name));', 'const [name, latin, ...more] = variantName(tr(v.name));');
-patch(AP, "b.append(variantThumb(meta.id, v.id), el('strong', '', name));", "const strong = el('strong', '', name);\n    if (latin) strong.append(' ', el('span', 'latin', `(${latin})`));\n    b.append(variantThumb(meta.id, v.id), strong);");
-patch(AP, 'variantName(tr(v.name))[0])).join', 'speciesName(tr(v.name)))).join');
-patch('sketch.js', 'nodePath, variantName }', 'nodePath, speciesName }');
-patch('sketch.js', 'variant ? variantName(tr(variant.name))[0] : []', 'variant ? speciesName(tr(variant.name)) : []');
-patch('sketch.js', '    b.textContent = start.name;\n    b.addEventListener(\'click\', () => pickStart(gen, start));', '    b.textContent = startLatin(gen.meta, start);\n    b.addEventListener(\'click\', () => pickStart(gen, start));');
-patch('sketch.js', "import { variantSlug } from './core/moduleName.js';", "import { variantSlug } from './core/moduleName.js';\nimport { startLatin } from './core/latinNames.js';");
+  patch(AP, 'const [name, ...more] = variantName(tr(v.name));', 'const [name, latin, ...more] = variantName(tr(v.name));');
+  patch(AP, "b.append(variantThumb(meta.id, v.id), el('strong', '', name));", "const strong = el('strong', '', name);\n    if (latin) strong.append(' ', el('span', 'latin', `(${latin})`));\n    b.append(variantThumb(meta.id, v.id), strong);");
+  patch(AP, 'variantName(tr(v.name))[0])).join', 'speciesName(tr(v.name)))).join');
+  patch('sketch.js', 'nodePath, variantName }', 'nodePath, speciesName }');
+  patch('sketch.js', 'variant ? variantName(tr(variant.name))[0] : []', 'variant ? speciesName(tr(variant.name)) : []');
+  patch('sketch.js', '    b.textContent = start.name;\n    b.addEventListener(\'click\', () => pickStart(gen, start));', '    b.textContent = startLatin(gen.meta, start);\n    b.addEventListener(\'click\', () => pickStart(gen, start));');
+  patch('sketch.js', "import { variantSlug } from './core/moduleName.js';", "import { variantSlug } from './core/moduleName.js';\nimport { startLatin } from './core/latinNames.js';");
+}
 out.set('core/latinNames.js', out.get('core/latinNames.js') + `
 /** Navnet på et utgangspunkt i «Kom i gang» med det latinske navnet på arten: «Hubro» → «Hubro (Bubo bubo)». */
 export function startLatin(meta, start) {
@@ -197,7 +216,7 @@ export function startLatin(meta, start) {
   return addLatin(start.name, latin);
 }
 `);
-out.set('style.css', out.get('style.css') + '\n.algo-pick-btn strong .latin { font-weight: 400; font-style: italic; }\n');
+if (!out.get('style.css').includes('strong .latin {')) out.set('style.css', out.get('style.css') + '\n.algo-pick-btn strong .latin { font-weight: 400; font-style: italic; }\n');
 
 // 6. Egne tekster på fem språk
 const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
@@ -300,6 +319,14 @@ patch('generators/oldPlates.js', "m.startsWith('ray') || m === 'limosa'", "m.sta
 const packed = readList(), strokes = {};
 for (const [name, info] of Object.entries(packed)) if (ownFile(`core/${name}.bin`)) strokes[name] = info;
 for (const d of FOLDERS) all(`core/${d}`);
+// Strekene som ikke finnes i UrticaOpenPlot, eies her
+for (const f of before) {
+  const name = /^core\/(\w+\/\w+)\.bin$/.exec(f)?.[1];
+  if (!name || !FOLDERS.has(name.split('/')[0]) || ownFile(f) || out.has(`core/${name}.js`)) continue;
+  if (!packed[name]) throw new Error(`${f} mangler i edition/strokes.json`);
+  out.set(f, fs.readFileSync(path.join(root, f)));
+  strokes[name] = packed[name];
+}
 let cleaned = 0;
 for (const [f, raw] of [...out]) {
   const name = /^core\/(\w+\/\w+)\.js$/.exec(f)?.[1];
@@ -322,8 +349,8 @@ console.log(`${cleaned} smårester tatt bort fra bakgrunnen`);
 
 // 9. Skriv: ta bort det som ble kopiert sist, og legg inn det nye. Egne filer på sin vanlige plass røres ikke
 for (const f of [...out.keys()]) if (ownFile(f)) out.delete(f);
-const list = path.join(root, 'edition/engine.json');
-if (fs.existsSync(list)) for (const f of JSON.parse(fs.readFileSync(list, 'utf8')).files) if (!out.has(f) && !ownFile(f)) fs.rmSync(path.join(root, f), { force: true });
+const list = engine;
+for (const f of before) if (!out.has(f) && !ownFile(f)) fs.rmSync(path.join(root, f), { force: true });
 for (const [f, s] of out) {
   fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
   fs.writeFileSync(path.join(root, f), s);

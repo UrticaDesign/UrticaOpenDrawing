@@ -8,7 +8,7 @@ Kildene til hver tegning står i programmet, under «Om tegningen» og «Takk og
 
 ## Slik er det bygget
 
-Motoren (penner, papir, nedlasting, språk) og de sporede tegningene hentes fra UrticaOpenPlot, så en forbedring der også kan komme hit. Det som er eget for dette programmet, står i `edition/`:
+Motoren (penner, papir, nedlasting, språk) hentes fra UrticaOpenPlot, så en forbedring der også kan komme hit. Tegningene, strekene og originalbildene eies her: de ble tatt ut av UrticaOpenPlot 31. desember 2026. Det som er eget for dette programmet, står i `edition/`:
 
 | Fil | Innhold |
 |---|---|
@@ -17,9 +17,11 @@ Motoren (penner, papir, nedlasting, språk) og de sporede tegningene hentes fra 
 | `edition/edition.js` | tar bort valgene som ikke er sporet fra gamle bilder |
 | `edition/firstVisit.js` | henter språk, penner og papir fra UrticaOpenPlot første gang |
 | `edition/strokePack.js`, `edition/strokeFiles.js` | pakker, leser og pakker ut strekene |
+| `edition/base/` | verktøyene til tegningene som kom fra UrticaOpenPlot, og tekstene deres. Rettes her, se `edition/base/LESMEG.md` |
+| `tools/*.py`, `tools/birds/`, `tools/mammals/`, … | skriptene tegningene er sporet med |
 | `edition/engine.json` | hvilken utgave av UrticaOpenPlot filene kom fra, og listen over dem |
 
-Filene i listen skal ikke rettes her. Rett dem i UrticaOpenPlot og hent på nytt:
+Filene i listen skal ikke rettes der de ligger. Er filen i `edition/base/` eller `edition/own/`, rettes den der. Ellers rettes den i UrticaOpenPlot. Hent så på nytt:
 
 ```
 node tools/sync-engine.mjs --from=../UrticaOpenPlot

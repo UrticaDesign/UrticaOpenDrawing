@@ -189,80 +189,161 @@
   "code": "9caac737162ac3bd",
   "text": "22cded236716de94"
  },
+ "insects/aglais": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "dadd531aeb188178"
+ },
  "insects/anatis": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "2179d43ec6047227",
-  "text": "e5697cf9795d9e43"
+  "code": "c206b86b92708cca"
+ },
+ "insects/apisDrone": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "ef53fba37253bf65"
+ },
+ "insects/apisQueen": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "4e5209d1f29addac"
+ },
+ "insects/apisWorker": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "15ea5ce919018c79"
+ },
+ "insects/aporia": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "929428c333f5ff7e"
  },
  "insects/araneus": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "b8b72a7cdb10d817",
-  "text": "4318cf77168afd2e"
+  "code": "45b414531b673ff2"
+ },
+ "insects/bombusCampestris": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "529ec942e266c31b"
+ },
+ "insects/bombusDistinguendus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "855948e9d3b4fef9"
  },
  "insects/bombusLapidarius": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "e126fd7e279e3ebd",
-  "text": "c6762b3507f050e5"
+  "code": "e8066ce41c3da1c1"
+ },
+ "insects/bombusMonticola": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "6f64bf35bafbcbaf"
+ },
+ "insects/bombusRupestris": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "2ae3b84280dbe0b8"
+ },
+ "insects/bombusSoroeensis": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "abc182d710ffb141"
  },
  "insects/bombusSylvarum": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "203e300e24abc0ff",
-  "text": "0e4705443a20ad49"
+  "code": "203e300e24abc0ff"
  },
  "insects/bombusTerrestris": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "990457d7edd2055b",
-  "text": "c40d3940ab399c16"
+  "code": "10a64664e443134a"
+ },
+ "insects/bombusVestalis": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "d7ac637bd7178a1c"
+ },
+ "insects/bupalus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "943257df5317e732"
+ },
+ "insects/catocala": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "13a7f428c4b9fa6b"
  },
  "insects/cetonia": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "3ebeaa275c236a83",
-  "text": "e78020732c75cc61"
+  "code": "c839b0d6a20fd7e1"
+ },
+ "insects/chalcophora": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "beb5055c1a8cece5"
+ },
+ "insects/cimex": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "400094c621b79681"
+ },
+ "insects/dorcus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "b164a5ac6df7c143"
  },
  "insects/eratigena": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "82e161c9809164b7",
-  "text": "3b055eaed459750e"
+  "code": "cbc230be1deb8723"
  },
  "insects/geotrupes": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "3fc999bc6a821a6b",
-  "text": "0070df5cc2992e24"
+  "code": "2dba08ed72e7c7fe"
+ },
+ "insects/iphiclides": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "1ac289aafa3b891a"
+ },
+ "insects/lamia": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "dca9ce72586a73db"
+ },
+ "insects/leptura": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "121064e5127d49ad"
  },
  "insects/libellula": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "3e088fc326ba362f",
-  "text": "9e31a8c6671c59ed"
+  "code": "5e564ce41b112748"
  },
  "insects/lucanus": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "e4199b74fb54a322",
-  "text": "645c2fc0bea50714"
+  "code": "c152908dc89dbe3e"
  },
  "insects/melolontha": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "b20eef270b09df46",
-  "text": "71d97f40a83d3a65"
+  "code": "112ca994c4130671"
+ },
+ "insects/pardosa": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "40bf6aaa83aeb28b"
  },
  "insects/pyrrhocoris": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "81df7a5c0673141a",
-  "text": "de8ecb77439cbc52"
+  "code": "a8234f7670cb7a16"
+ },
+ "insects/rheumaptera": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "c025090aa36fc505"
+ },
+ "insects/rutpela": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "36ce2836d426fa0b"
  },
  "insects/salticus": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "ed9b50a117792f5d",
-  "text": "d4d5a7248e37ee3d"
+  "code": "30118c3105d61127"
+ },
+ "insects/segestria": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "e03d08b4ef70cd48"
  },
  "insects/tegenaria": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "b3edb1477655c576",
-  "text": "b98cbfdba54136f8"
+  "code": "b9e2305d3870321a"
  },
  "insects/trichius": {
   "head": "// Laget av tools/insects/export.py",
-  "code": "3c482aa38695183c",
-  "text": "140c9c89efa731f1"
+  "code": "32caffe6fa2dc784"
+ },
+ "insects/typhaeus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "ce66205ffbff4bcb"
  },
  "jellyfishPlates/aurelia": {
   "head": "// core/jellyfishPlates/aurelia.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0055.jp2/full/max/0/default.jpg\n// (utsnitt (60, 380, 1060, 1000), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
