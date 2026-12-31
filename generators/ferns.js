@@ -5,16 +5,10 @@ import { FERN_KINDS } from '../core/ferns.js';
 import { withLatin } from '../core/latinNames.js';
 import { leafMeta, leafSheet, isDrawn, isTraced } from '../core/leafSheet.js';
 import { plateLines } from '../core/carvingPlates.js';
-import newman23 from '../core/carvingPlates/newman23.js';
-import newman193 from '../core/carvingPlates/newman193.js';
-import newman207 from '../core/carvingPlates/newman207.js';
-import newman41 from '../core/carvingPlates/newman41.js';
-import newman17 from '../core/carvingPlates/newman17.js';
-import newman249 from '../core/carvingPlates/newman249.js';
-import { tracedData } from '../core/tracedData.js';
+import { tracedData, tracedSet } from '../core/tracedData.js';
 
 // Sporet etter Edward Newman, «A History of British Ferns» (1854)
-const TRACED = { tracedMaleFern: newman193, tracedBracken: newman23, tracedLadyFern: newman207, tracedPolypody: newman41, tracedHardFern: newman17, tracedSpleenwort: newman249 };
+const TRACED = tracedSet('carvingPlates', { tracedMaleFern: 'newman193', tracedBracken: 'newman23', tracedLadyFern: 'newman207', tracedPolypody: 'newman41', tracedHardFern: 'newman17', tracedSpleenwort: 'newman249' });
 // Omtolket fra malte plansjer: Lindman, «Billeder af Nordens Flora», bind 2 (1917). Strekene hentes når bregnen velges
 const PAINTED = { tracedBeechFern: 'phegopterisLindman', tracedHartsTongue: 'scolopendriumLindman', tracedRoyalFern: 'osmundaLindman', tracedWallRue: 'rutaMurariaLindman' };
 
@@ -83,7 +77,7 @@ export function generate(ctx) {
   if (!isTraced(p)) return built(ctx);
   const b = ctx.boundsMm;
   // Glidebryteren tar bare bort de korteste løse strekene. Ingen strek flyttes.
-  let lines = plateLines(PAINTED[p.species] ? tracedData('plantPlates', PAINTED[p.species]) : TRACED[p.species] ?? newman193, b, { fill: (p.tracedSizePct ?? 96) / 100, mirror: !!p.tracedMirror, shortest: ((p.tracedCoarsePct ?? 0) / 100) * 0.02 });
+  let lines = plateLines(PAINTED[p.species] ? tracedData('plantPlates', PAINTED[p.species]) : TRACED[p.species] ?? tracedData('carvingPlates', 'newman193'), b, { fill: (p.tracedSizePct ?? 96) / 100, mirror: !!p.tracedMirror, shortest: ((p.tracedCoarsePct ?? 0) / 100) * 0.02 });
   const turn = ((p.tracedTurnDeg ?? 0) * Math.PI) / 180;
   if (turn) {
     // Dreid om midten av arket, og gjort mindre hvis den ellers går utenfor

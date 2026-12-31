@@ -6,6 +6,7 @@
 import { getGenerator } from '../generators/index.js';
 import { runPipeline } from './pipeline.js';
 import { withTraced } from './tracedData.js';
+import { recentStrokes, rememberStrokes } from './strokeFiles.js';
 
 export class PlotWorkerClient {
   // Offline-versjonen (én HTML-fil) legger workeren inn som tekst: globalThis.__PP_WORKER_URL__ (blob-URL)
@@ -35,6 +36,7 @@ export class PlotWorkerClient {
       this.workerFontId = undefined;
       this.workerDesignId = undefined;
       this.worker.onmessage = (e) => this.handleMessage(e.data);
+      if (recentStrokes().length) this.worker.postMessage({ type: 'strokes', known: recentStrokes() });
       this.worker.onerror = (e) => {
         // Typisk når siden åpnes via file:// – bruk hovedtråden i stedet
         console.warn('[penplotter] Web Worker feilet, bruker hovedtråden:', e.message || e);
@@ -67,6 +69,12 @@ export class PlotWorkerClient {
   }
 
   handleMessage(msg) {
+    if (msg.type === 'strokes') return rememberStrokes(msg.name, msg.data);
+    // Offline-filen: de pakkede strekene ligger i siden, og workeren ber om dem (tools/build-offline.mjs)
+    if (msg.type === 'wantStrokes') {
+      globalThis.__PP_STROKES__(msg.name).catch(() => null).then((bytes) => this.worker?.postMessage({ type: 'gotStrokes', name: msg.name, bytes }));
+      return;
+    }
     const job = this.pending;
     if (!job || msg.jobId !== job.jobId) return;
     if (msg.type === 'progress') {

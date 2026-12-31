@@ -7734,7 +7734,7 @@ export const EN = [
 "Emperor moth",
 "Insect collection",
 "Fantasy wings",
-"Animal",
+"Animals",
 "The pattern follows descriptions of the animal. In nature every animal has its own pattern, and so does every variant here.",
 "Plains zebra: broad stripes with shadow stripes",
 "Grévy's zebra: narrow, close stripes",

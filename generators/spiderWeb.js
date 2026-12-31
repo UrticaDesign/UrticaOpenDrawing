@@ -2,11 +2,11 @@
 // Edderkoppnett: regnet ut etter hvordan nettene er bygd, eller lest fra et foto. Duggdråper, vindskader og
 // flere nett på samme ark. Eiker, fangtråd og dugg ligger i egne lag.
 
+import { tracedData } from '../core/tracedData.js';
 import { withLatin } from '../core/latinNames.js';
 import { WEBS, cutDiscs, dewDrops, funnelWeb, orbWeb, sheetWeb, tear, thinOut } from '../core/spiderWeb.js';
 import { readWeb } from '../core/webPhoto.js';
 import { plateLines } from '../core/carvingPlates.js';
-import mccook154 from '../core/carvingPlates/mccook154.js';
 import { divide } from '../core/woodFiction.js';
 import { createRng } from '../core/prng.js';
 import { createNoise } from '../core/noise.js';
@@ -195,7 +195,7 @@ function generateDrawn(ctx, p) {
     let w;
     if (web.kind === 'traced') {
       // Nivå 1 og 2 tar bare med de lengste trådene
-      w = { frame: plateLines(mccook154, box, { shortest: [0.012, 0.006, 0, 0][level - 1] }), spokes: [], hub: [], spiral: [], loose: [], band: [] };
+      w = { frame: plateLines(tracedData('carvingPlates', 'mccook154'), box, { shortest: [0.012, 0.006, 0, 0][level - 1] }), spokes: [], hub: [], spiral: [], loose: [], band: [] };
     } else if (web.kind === 'orb') {
       const R = Math.min(box.w, box.h) / 2;
       const [fewer, wider] = [[0.5, 3.2], [0.72, 1.9], [1, 1], [1, 1]][level - 1];

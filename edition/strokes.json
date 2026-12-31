@@ -1,0 +1,1232 @@
+{
+ "birds/blackbird": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "1a3fd2df27ec8495",
+  "text": "27d7ce288363aacb"
+ },
+ "birds/bluetit": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "d30c61a7033ba980",
+  "text": "0e95634761dcb974"
+ },
+ "birds/bullfinch": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "44a7a88fdc861e26",
+  "text": "be3c777bdc26e446"
+ },
+ "birds/chaffinch": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "6c5950e22650f953",
+  "text": "53e8c1803b4c4a28"
+ },
+ "birds/crow": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "648ce105074778bb",
+  "text": "4a72c100b8c4d276"
+ },
+ "birds/eagleowl": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "f067e5ba45bb6f2b",
+  "text": "492b4d5f65f04ece"
+ },
+ "birds/greattit": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "b90c375775a70c8f",
+  "text": "59e7d6ba601eeb38"
+ },
+ "birds/gull": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "649b754373ed419e",
+  "text": "176940214a70ac08"
+ },
+ "birds/heron": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "52a6876db7efb006",
+  "text": "5de9832f127e52ca"
+ },
+ "birds/lapwing": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "899f3159a2ac265b",
+  "text": "fd9deadd20243a59"
+ },
+ "birds/magpie": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "0b6341f6feac227f",
+  "text": "ee0b33686f1d8259"
+ },
+ "birds/mallard": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "5dbfa2475bcf884c",
+  "text": "1ff95dd274a35590"
+ },
+ "birds/muteswan": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "c61c750119ccdd9a",
+  "text": "46ca8e8f5dd3257a"
+ },
+ "birds/oystercatcher": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "5a8324fa71eab9a6",
+  "text": "e7bc5569010e5fdc"
+ },
+ "birds/raven": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "0c190a0301c2e0b7",
+  "text": "eaa193b039b9ce93"
+ },
+ "birds/robin": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "1bfe871d5299955f",
+  "text": "fa3f6636c2e646c0"
+ },
+ "birds/sparrow": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "e9ee7e186913f7cb",
+  "text": "375465dd6b310809"
+ },
+ "birds/starling": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "5974b2d1daa1b54c",
+  "text": "0627099f8f6797e1"
+ },
+ "birds/stockdove": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "84a70712652680c4",
+  "text": "034fa86325687340"
+ },
+ "birds/swallow": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "395caf03973508d3",
+  "text": "8bedf4b6e64ef578"
+ },
+ "birds/tufted": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "58dc90ad74979e23",
+  "text": "e5b1da96e6d6d678"
+ },
+ "birds/wagtail": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "5218eeb4f7beb09c",
+  "text": "4e6fd196af284554"
+ },
+ "birds/woodpecker": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "074f20b7dd180563",
+  "text": "af099a5897a3c7aa"
+ },
+ "birds/woodpigeon": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "c689a52d6141f663",
+  "text": "1ea1ea02fe8f4acf"
+ },
+ "birds/wren": {
+  "head": "// Laget av tools/birds/export.py",
+  "code": "19276fcf16f9005e",
+  "text": "120fb9c75f88f945"
+ },
+ "carvingPlates/holland87": {
+  "head": "// core/carvingPlates/holland87.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "0f9772e5717cf3e2",
+  "text": "c0186ba526575891"
+ },
+ "carvingPlates/mccook154": {
+  "head": "// core/carvingPlates/mccook154.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "26a4a587406457a9",
+  "text": "cbb011bd1bd85585"
+ },
+ "carvingPlates/meyer26a": {
+  "head": "// core/carvingPlates/meyer26a.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "f8d97374c2e78b9e",
+  "text": "4ecd7c444fbe4db7"
+ },
+ "carvingPlates/meyer26b": {
+  "head": "// core/carvingPlates/meyer26b.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "d56e00dfe6ab6141",
+  "text": "a0f3a168981d2e58"
+ },
+ "carvingPlates/meyer33": {
+  "head": "// core/carvingPlates/meyer33.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "b9f36a45cbfc3afa",
+  "text": "c08184105f5d6bed"
+ },
+ "carvingPlates/newman17": {
+  "head": "// core/carvingPlates/newman17.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "e97f36165977b93f",
+  "text": "51ca03d86deef647"
+ },
+ "carvingPlates/newman193": {
+  "head": "// core/carvingPlates/newman193.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "84d96613ec99c215",
+  "text": "3b7f802554430c8a"
+ },
+ "carvingPlates/newman207": {
+  "head": "// core/carvingPlates/newman207.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "86773b45a7611aff",
+  "text": "4488896d8d32e781"
+ },
+ "carvingPlates/newman23": {
+  "head": "// core/carvingPlates/newman23.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "6cbddae8e8b6df64",
+  "text": "6fd35db5ef3f8e24"
+ },
+ "carvingPlates/newman249": {
+  "head": "// core/carvingPlates/newman249.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "636139b40c3a8767",
+  "text": "a8eb559b64d36219"
+ },
+ "carvingPlates/newman41": {
+  "head": "// core/carvingPlates/newman41.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "43edfc5ebdaf4c63",
+  "text": "37c3bd68d33c0ed4"
+ },
+ "carvingPlates/salin567": {
+  "head": "// core/carvingPlates/salin567.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "26de89bbf276d307",
+  "text": "833397c7b92b66f0"
+ },
+ "carvingPlates/salin607": {
+  "head": "// core/carvingPlates/salin607.js\n// Laget av tools/trace_line_plate.py. Endres ikke for hånd.",
+  "code": "9caac737162ac3bd",
+  "text": "22cded236716de94"
+ },
+ "insects/anatis": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "2179d43ec6047227",
+  "text": "e5697cf9795d9e43"
+ },
+ "insects/araneus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "b8b72a7cdb10d817",
+  "text": "4318cf77168afd2e"
+ },
+ "insects/bombusLapidarius": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "e126fd7e279e3ebd",
+  "text": "c6762b3507f050e5"
+ },
+ "insects/bombusSylvarum": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "203e300e24abc0ff",
+  "text": "0e4705443a20ad49"
+ },
+ "insects/bombusTerrestris": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "990457d7edd2055b",
+  "text": "c40d3940ab399c16"
+ },
+ "insects/cetonia": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "3ebeaa275c236a83",
+  "text": "e78020732c75cc61"
+ },
+ "insects/eratigena": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "82e161c9809164b7",
+  "text": "3b055eaed459750e"
+ },
+ "insects/geotrupes": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "b4074cbbb2f0eb13",
+  "text": "9f115154328205a2"
+ },
+ "insects/libellula": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "3e088fc326ba362f",
+  "text": "9e31a8c6671c59ed"
+ },
+ "insects/lucanus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "e4199b74fb54a322",
+  "text": "645c2fc0bea50714"
+ },
+ "insects/melolontha": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "b20eef270b09df46",
+  "text": "71d97f40a83d3a65"
+ },
+ "insects/pyrrhocoris": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "81df7a5c0673141a",
+  "text": "de8ecb77439cbc52"
+ },
+ "insects/salticus": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "4d54061b7621dab5",
+  "text": "e1b8614a587be1ef"
+ },
+ "insects/tegenaria": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "b3edb1477655c576",
+  "text": "b98cbfdba54136f8"
+ },
+ "insects/trichius": {
+  "head": "// Laget av tools/insects/export.py",
+  "code": "ee5279898764dbb3",
+  "text": "433822a3c694ddf6"
+ },
+ "jellyfishPlates/aurelia": {
+  "head": "// core/jellyfishPlates/aurelia.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0055.jp2/full/max/0/default.jpg\n// (utsnitt (60, 380, 1060, 1000), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "057153fe41f49acc",
+  "text": "3d772425816d5d81"
+ },
+ "jellyfishPlates/aureliaUnder": {
+  "head": "// core/jellyfishPlates/aureliaUnder.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0055.jp2/full/max/0/default.jpg\n// (utsnitt (0, 1078, 1140, 2112), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "7e432ea11a0fb670",
+  "text": "6793860193ad3636"
+ },
+ "jellyfishPlates/cyanea": {
+  "head": "// core/jellyfishPlates/cyanea.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0046.jp2/full/max/0/default.jpg\n// (utsnitt (540, 1380, 1640, 2440), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "9feaadb51c296970",
+  "text": "14711427ecfc716b"
+ },
+ "jellyfishPlates/periphylla": {
+  "head": "// core/jellyfishPlates/periphylla.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0036.jp2/full/max/0/default.jpg\n// (utsnitt (600, 1330, 2180, 2725), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "22bb64e74a503224",
+  "text": "e7c6a7c07c891c63"
+ },
+ "jellyfishPlates/pleurobrachia": {
+  "head": "// core/jellyfishPlates/pleurobrachia.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1902_2%2Fnordisches-plankton_1902_2_jp2.zip%2Fnordisches-plankton_1902_2_jp2%2Fnordisches-plankton_1902_2_0005.jp2/full/max/0/default.jpg\n// (utsnitt (1290, 1090, 1860, 1730), sporet i 5 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "10b41959f92c66b0",
+  "text": "1a19b05aefa90051"
+ },
+ "jellyfishPlates/rhizostoma": {
+  "head": "// core/jellyfishPlates/rhizostoma.js\n// Laget av tools/trace_jellyfish.py fra skannet https://iiif.archive.org/image/iiif/3/nordisches-plankton_1889-11_5%2Fnordisches-plankton_1889-11_5_jp2.zip%2Fnordisches-plankton_1889-11_5_jp2%2Fnordisches-plankton_1889-11_5_0057.jp2/full/max/0/default.jpg\n// (utsnitt (0, 950, 1130, 2078), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "86b879fe261044ec",
+  "text": "c7e129df4b175a3a"
+ },
+ "leafPlates/alder": {
+  "head": "// core/leafPlates/alder.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0577.jp2/full/max/0/default.jpg\n// (fig. 85, utsnitt (np.int64(1824), np.int64(2308), np.int64(2585), np.int64(3365)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "4751f920bcef8e80",
+  "text": "8375cc29fe690d0c"
+ },
+ "leafPlates/ash": {
+  "head": "// core/leafPlates/ash.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0633.jp2/full/max/0/default.jpg\n// (fig. 575, utsnitt (np.int64(998), np.int64(444), np.int64(1988), np.int64(2204)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "03c17b5dab147368",
+  "text": "8092d0150a0d48ed"
+ },
+ "leafPlates/aspen": {
+  "head": "// core/leafPlates/aspen.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0617.jp2/full/max/0/default.jpg\n// (fig. 375, utsnitt (np.int64(2066), np.int64(2352), np.int64(2746), np.int64(3641)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "2df88f41a38c45e7",
+  "text": "7c604a62beab9354"
+ },
+ "leafPlates/beech": {
+  "head": "// core/leafPlates/beech.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0589.jp2/full/max/0/default.jpg\n// (fig. 132, utsnitt (np.int64(1979), np.int64(1514), np.int64(2588), np.int64(2552)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "2377685250e37de4",
+  "text": "2dd6d61853240400"
+ },
+ "leafPlates/birch": {
+  "head": "// core/leafPlates/birch.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0575.jp2/full/max/0/default.jpg\n// (fig. 61, utsnitt (np.int64(1303), np.int64(588), np.int64(1906), np.int64(1631)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "81721d68913f1ad8",
+  "text": "49be965650f0c606"
+ },
+ "leafPlates/chestnut": {
+  "head": "// core/leafPlates/chestnut.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0667.jp2/full/max/0/default.jpg\n// (fig. 1044, utsnitt (np.int64(348), np.int64(1534), np.int64(1463), np.int64(3431)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "f42056a9e3ffebc0",
+  "text": "c990ca29a54ae242"
+ },
+ "leafPlates/downyBirch": {
+  "head": "// core/leafPlates/downyBirch.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0575.jp2/full/max/0/default.jpg\n// (fig. 67, utsnitt (np.int64(1970), np.int64(1476), np.int64(2552), np.int64(2356)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "37046d937ca0f43a",
+  "text": "abff0db93730396c"
+ },
+ "leafPlates/elm": {
+  "head": "// core/leafPlates/elm.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0591.jp2/full/max/0/default.jpg\n// (fig. 139, utsnitt (np.int64(1092), np.int64(604), np.int64(1981), np.int64(1845)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "15c964038f501e7f",
+  "text": "8b564e4a7503b153"
+ },
+ "leafPlates/goatWillow": {
+  "head": "// core/leafPlates/goatWillow.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0611.jp2/full/max/0/default.jpg\n// (fig. 302, utsnitt (np.int64(514), np.int64(661), np.int64(1099), np.int64(1540)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "38e7324b3cda9f78",
+  "text": "1845387ee5ad8e73"
+ },
+ "leafPlates/hazel": {
+  "head": "// core/leafPlates/hazel.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0581.jp2/full/max/0/default.jpg\n// (fig. 98, utsnitt (np.int64(595), np.int64(634), np.int64(1513), np.int64(1796)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "527ec145600355d8",
+  "text": "10e2f65e738516b8"
+ },
+ "leafPlates/lime": {
+  "head": "// core/leafPlates/lime.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0653.jp2/full/max/0/default.jpg\n// (fig. 973, utsnitt (np.int64(532), np.int64(651), np.int64(1173), np.int64(1378)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "e92b50887353f0e3",
+  "text": "192240ea5c9c44c2"
+ },
+ "leafPlates/maple": {
+  "head": "// core/leafPlates/maple.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0663.jp2/full/max/0/default.jpg\n// (fig. 1028, utsnitt (np.int64(1629), np.int64(2639), np.int64(2665), np.int64(3694)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "6b41b46b569c73a1",
+  "text": "24c7045d46406123"
+ },
+ "leafPlates/oak": {
+  "head": "// core/leafPlates/oak.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0583.jp2/full/max/0/default.jpg\n// (fig. 105, utsnitt (np.int64(512), np.int64(2159), np.int64(1382), np.int64(3552)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "3cde03692fe0d163",
+  "text": "845a127b57c0cd92"
+ },
+ "leafPlates/rowan": {
+  "head": "// core/leafPlates/rowan.js\n// Laget av tools/trace_leaves.py fra skannet https://iiif.archive.org/image/iiif/3/osterreichsholz00poko%2Fosterreichsholz00poko_jp2.zip%2Fosterreichsholz00poko_jp2%2Fosterreichsholz00poko_0689.jp2/full/max/0/default.jpg\n// (fig. 1238, utsnitt (np.int64(2021), np.int64(2362), np.int64(2801), np.int64(3460)), sporet i 2 ganger størrelse). rim: omrisset · lines: nervene, hver [x, y, x, y, …] i et\n// rutenett på w × h · Nervene står fra bredest til finest. rank: 0 = de bredeste 4 % av lengden, 1 = til 10 %, 2 = til 22 %, 3 = resten.",
+  "code": "76c08c957952db46",
+  "text": "da88420ca0ea2a52"
+ },
+ "mammals/badger": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "c9d8491020227924",
+  "text": "ac05248d9894c5a8"
+ },
+ "mammals/elk": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "dc27a6818ff6c61c",
+  "text": "f8492064ece552b0"
+ },
+ "mammals/fox": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "148cbdbc6b3dc546",
+  "text": "2da80955eb250a29"
+ },
+ "mammals/hare": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "2a1a7c03586f8688",
+  "text": "4ce6f2c934db8c1c"
+ },
+ "mammals/hedgehog": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "0a211fa327dfa14c",
+  "text": "2446fdf637214ef6"
+ },
+ "mammals/mhare": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "de4c7d401416b2d7",
+  "text": "0815cee1dfbe4ca1"
+ },
+ "mammals/otter": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "4ab2020e2e1b29b4",
+  "text": "c8dbb3da8374d386"
+ },
+ "mammals/reddeer": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "020966477c3804e5",
+  "text": "e1d991ad42541529"
+ },
+ "mammals/reindeer": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "c23fa8d9283d66dc",
+  "text": "818043afc6f08fd7"
+ },
+ "mammals/roedeer": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "7ace633c2d3aeefc",
+  "text": "967de896f5702683"
+ },
+ "mammals/seal": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "9e9b2022c119be21",
+  "text": "ac2e32b40ee3b2ab"
+ },
+ "mammals/squirrel": {
+  "head": "// Laget av tools/mammals/export.py",
+  "code": "724f4f91443dbf28",
+  "text": "eb259fdf059b1f82"
+ },
+ "plantPlates/anemoneNemorosaFD": {
+  "head": "// core/plantPlates/anemoneNemorosaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0004%2Fb30457051_0004_jp2.zip%2Fb30457051_0004_jp2%2Fb30457051_0004_0033.jp2/full/max/0/default.jpg\n// (utsnitt (112, 1016, 2332, 3996), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "d5a50fcfb1d28d0e",
+  "text": "e53f8eafadc514c8"
+ },
+ "plantPlates/anemoneNemorosaLindman": {
+  "head": "// core/plantPlates/anemoneNemorosaLindman.js\n// Omtolket fra en malt plansje med en tidligere utgave av tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 170\n// https://archive.org/details/billederafnorden01lind/page/n352/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "2445d55fa2f4123c",
+  "text": "fd8e0acb2c559915"
+ },
+ "plantPlates/aquilegiaLindman": {
+  "head": "// core/plantPlates/aquilegiaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 176\n// https://archive.org/details/billederafnorden01lind/page/n364/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "7c1485ee0af73747",
+  "text": "bb727951a5046259"
+ },
+ "plantPlates/bellisFuchs": {
+  "head": "// core/plantPlates/bellisFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0181.jp2/full/max/0/default.jpg\n// (utsnitt (0, 1150, 2200, 3560), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "cfc3f41a208b6465",
+  "text": "d7e1cd9ff60cffec"
+ },
+ "plantPlates/callaFD": {
+  "head": "// core/plantPlates/callaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0003%2Fb30457051_0003_jp2.zip%2Fb30457051_0003_jp2%2Fb30457051_0003_0151.jp2/full/max/0/default.jpg\n// (utsnitt (200, 1076, 2356, 4064), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "26a810d9c7c7e00a",
+  "text": "571b5b69ee64217e"
+ },
+ "plantPlates/callunaFuchs": {
+  "head": "// core/plantPlates/callunaFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0289.jp2/full/max/0/default.jpg\n// (utsnitt (0, 150, 2650, 4130), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "78d53bc38961bedf",
+  "text": "28ca9d8a6637de6c"
+ },
+ "plantPlates/calthaLindman": {
+  "head": "// core/plantPlates/calthaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 174\n// https://archive.org/details/billederafnorden01lind/page/n360/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "98d17fedcd6334f8",
+  "text": "810f694bc1f7c099"
+ },
+ "plantPlates/convallariaLindman": {
+  "head": "// core/plantPlates/convallariaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 390\n// https://archive.org/details/billederafnorden02ment/page/n260/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "1713dd9984e96d5e",
+  "text": "3e326d929c7d0251"
+ },
+ "plantPlates/cornusSuecicaFD": {
+  "head": "// core/plantPlates/cornusSuecicaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0001%2Fb30457051_0001_jp2.zip%2Fb30457051_0001_jp2%2Fb30457051_0001_0031.jp2/full/max/0/default.jpg\n// (utsnitt (384, 1164, 2656, 3996), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "a10777142364a245",
+  "text": "0a795d8d56a2d733"
+ },
+ "plantPlates/cyanusFuchs": {
+  "head": "// core/plantPlates/cyanusFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0462.jp2/full/max/0/default.jpg\n// (utsnitt (500, 40, 2722, 4560), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "74be024bae50e220",
+  "text": "f9f8a486d6bc497f"
+ },
+ "plantPlates/cypripediumLindman": {
+  "head": "// core/plantPlates/cypripediumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 419\n// https://archive.org/details/billederafnorden02ment/page/n318/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "862e5253ee94370b",
+  "text": "bcd1c236d6bcccda"
+ },
+ "plantPlates/dioicaFuchs": {
+  "head": "// core/plantPlates/dioicaFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0141.jp2/full/max/0/default.jpg\n// (utsnitt (560, 240, 2060, 4430), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "4f209234d708fb43",
+  "text": "af5ab44bb675935f"
+ },
+ "plantPlates/dulcamaraFitch": {
+  "head": "// core/plantPlates/dulcamaraFitch.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/illustrationsofb00fitc%2Fillustrationsofb00fitc_jp2.zip%2Fillustrationsofb00fitc_jp2%2Fillustrationsofb00fitc_0187.jp2/full/max/0/default.jpg\n// (utsnitt (1085, 265, 1835, 1385), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "5fe9a31faa4a5356",
+  "text": "5935abf4eac83c70"
+ },
+ "plantPlates/epilobiumFD": {
+  "head": "// core/plantPlates/epilobiumFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0002%2Fb30457051_0002_jp2.zip%2Fb30457051_0002_jp2%2Fb30457051_0002_0247.jp2/full/max/0/default.jpg\n// (utsnitt (152, 828, 2436, 4232), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "9bc2b291986c065b",
+  "text": "ce62d4078b48d507"
+ },
+ "plantPlates/flowerFemale": {
+  "head": "// core/plantPlates/flowerFemale.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (1430, 1630, 1670, 2010), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "c983ceb23868c5fb",
+  "text": "97484e98f0056a35"
+ },
+ "plantPlates/flowerMale": {
+  "head": "// core/plantPlates/flowerMale.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (870, 1510, 1320, 1810), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "0315f2874fa30a0c",
+  "text": "03a5968f9b197bd4"
+ },
+ "plantPlates/fragariaFuchs": {
+  "head": "// core/plantPlates/fragariaFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0887.jp2/full/max/0/default.jpg\n// (utsnitt (80, 560, 2500, 3540), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "62f43a4866c51d18",
+  "text": "dff2054956da913c"
+ },
+ "plantPlates/fruit": {
+  "head": "// core/plantPlates/fruit.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (970, 2470, 1380, 2750), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "f75877ede79f21d1",
+  "text": "89540dc8644dbabc"
+ },
+ "plantPlates/geraniumSylvaticumFD": {
+  "head": "// core/plantPlates/geraniumSylvaticumFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0001%2Fb30457051_0001_jp2.zip%2Fb30457051_0001_jp2%2Fb30457051_0001_0291.jp2/full/max/0/default.jpg\n// (utsnitt (176, 1372, 2468, 3604), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "d0a7852480c8b72d",
+  "text": "ec0e5928ae7e52fc"
+ },
+ "plantPlates/hairTip": {
+  "head": "// core/plantPlates/hairTip.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/naturalhistoryof01kernrich%2Fnaturalhistoryof01kernrich_jp2.zip%2Fnaturalhistoryof01kernrich_jp2%2Fnaturalhistoryof01kernrich_0467.jp2/full/max/0/default.jpg\n// (utsnitt (500, 2390, 660, 2770), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "82c577573308cd60",
+  "text": "1f8b578fc0d3cb97"
+ },
+ "plantPlates/hairs": {
+  "head": "// core/plantPlates/hairs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/naturalhistoryof01kernrich%2Fnaturalhistoryof01kernrich_jp2.zip%2Fnaturalhistoryof01kernrich_jp2%2Fnaturalhistoryof01kernrich_0467.jp2/full/max/0/default.jpg\n// (utsnitt (880, 1130, 1500, 2770), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "734a010dd3f846c0",
+  "text": "c0535433d2727247"
+ },
+ "plantPlates/hepaticaLindman": {
+  "head": "// core/plantPlates/hepaticaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 169\n// https://archive.org/details/billederafnorden01lind/page/n350/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "d5e8f65147930ce7",
+  "text": "44547d81227446fc"
+ },
+ "plantPlates/irisPseudacorusFD": {
+  "head": "// core/plantPlates/irisPseudacorusFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0003%2Fb30457051_0003_jp2.zip%2Fb30457051_0003_jp2%2Fb30457051_0003_0303.jp2/full/max/0/default.jpg\n// (utsnitt (40, 240, 2588, 4624), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "bb13d9123f37f593",
+  "text": "12027435639c0273"
+ },
+ "plantPlates/jacobaeaLindman": {
+  "head": "// core/plantPlates/jacobaeaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 20\n// https://archive.org/details/billederafnorden01lind/page/n52/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "388fc9a62abadf12",
+  "text": "8747636e497d1494"
+ },
+ "plantPlates/leucanthemumLindman": {
+  "head": "// core/plantPlates/leucanthemumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 10\n// https://archive.org/details/billederafnorden01lind/page/n32/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "20720280ba410b90",
+  "text": "5a4f4ffd854853e8"
+ },
+ "plantPlates/lotusLindman": {
+  "head": "// core/plantPlates/lotusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 324\n// https://archive.org/details/billederafnorden02ment/page/n128/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "e58d8266ade2c202",
+  "text": "c2b611676c6aaf65"
+ },
+ "plantPlates/lychnisFD": {
+  "head": "// core/plantPlates/lychnisFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0004%2Fb30457051_0004_jp2.zip%2Fb30457051_0004_jp2%2Fb30457051_0004_0115.jp2/full/max/0/default.jpg\n// (utsnitt (852, 528, 1944, 4436), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "2a395d18daf83e66",
+  "text": "cc3570bc6b2380b1"
+ },
+ "plantPlates/lythrumLindman": {
+  "head": "// core/plantPlates/lythrumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 339\n// https://archive.org/details/billederafnorden02ment/page/n158/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "91f9707c2aa8f3df",
+  "text": "48336e12de099e5d"
+ },
+ "plantPlates/maianthemumFD": {
+  "head": "// core/plantPlates/maianthemumFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0002%2Fb30457051_0002_jp2.zip%2Fb30457051_0002_jp2%2Fb30457051_0002_0251.jp2/full/max/0/default.jpg\n// (utsnitt (708, 1172, 1872, 3932), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "56f074a8d5c4a71d",
+  "text": "ce80c9aaeb59e31c"
+ },
+ "plantPlates/nartheciumLindman": {
+  "head": "// core/plantPlates/nartheciumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 394\n// https://archive.org/details/billederafnorden02ment/page/n268/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "fdacb9f5e9028793",
+  "text": "f1b6634749d3255b"
+ },
+ "plantPlates/nigrumFitch": {
+  "head": "// core/plantPlates/nigrumFitch.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/illustrationsofb00fitc%2Fillustrationsofb00fitc_jp2.zip%2Fillustrationsofb00fitc_jp2%2Fillustrationsofb00fitc_0187.jp2/full/max/0/default.jpg\n// (utsnitt (175, 1845, 945, 3025), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "348320505f263bcb",
+  "text": "d4bb0cf0c7438e9a"
+ },
+ "plantPlates/nigrumFuchs": {
+  "head": "// core/plantPlates/nigrumFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0720.jp2/full/max/0/default.jpg\n// (utsnitt (0, 360, 2850, 4500), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "76474ac0046a36ab",
+  "text": "d45b37700903d003"
+ },
+ "plantPlates/osmundaLindman": {
+  "head": "// core/plantPlates/osmundaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 509\n// https://archive.org/details/billederafnorden02ment/page/n496/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "bfbe914bf1bd04ea",
+  "text": "493db749a5469dc8"
+ },
+ "plantPlates/oxalisLindman": {
+  "head": "// core/plantPlates/oxalisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 219\n// https://archive.org/details/billederafnorden01lind/page/n450/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "2323254740ff5091",
+  "text": "87bf5e34e3acf9f3"
+ },
+ "plantPlates/papaverFuchs": {
+  "head": "// core/plantPlates/papaverFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0549.jp2/full/max/0/default.jpg\n// (utsnitt (30, 20, 2863, 4560), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "2b697126130bdcd6",
+  "text": "230ddb3d62f8a662"
+ },
+ "plantPlates/parisQuadrifoliaFD": {
+  "head": "// core/plantPlates/parisQuadrifoliaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0001%2Fb30457051_0001_jp2.zip%2Fb30457051_0001_jp2%2Fb30457051_0001_0321.jp2/full/max/0/default.jpg\n// (utsnitt (256, 832, 2408, 4112), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "9408def5e1b1881f",
+  "text": "a4bd276cbe2cc59c"
+ },
+ "plantPlates/phegopterisLindman": {
+  "head": "// core/plantPlates/phegopterisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 500\n// https://archive.org/details/billederafnorden02ment/page/n478/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "8b2d06b82a17162e",
+  "text": "daa95cd20eb0a630"
+ },
+ "plantPlates/plantagoLanceolataFuchs": {
+  "head": "// core/plantPlates/plantagoLanceolataFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0072.jp2/full/max/0/default.jpg\n// (utsnitt (250, 300, 2650, 4260), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "e956045b71e3e568",
+  "text": "4594c1d938b70cdf"
+ },
+ "plantPlates/plantagoMajorFuchs": {
+  "head": "// core/plantPlates/plantagoMajorFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0071.jp2/full/max/0/default.jpg\n// (utsnitt (0, 250, 2700, 4330), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "1a44d16512740334",
+  "text": "ac3756a331f77c94"
+ },
+ "plantPlates/primulaVerisLindman": {
+  "head": "// core/plantPlates/primulaVerisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 136\n// https://archive.org/details/billederafnorden01lind/page/n284/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "ba57a71bfe0c5125",
+  "text": "5ed7e0d54290932b"
+ },
+ "plantPlates/raceme": {
+  "head": "// core/plantPlates/raceme.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (1720, 1970, 1980, 2480), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "62d5eabd8ef37eaa",
+  "text": "9c18926bd02b56ad"
+ },
+ "plantPlates/ranunculusAcrisLindman": {
+  "head": "// core/plantPlates/ranunculusAcrisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 159\n// https://archive.org/details/billederafnorden01lind/page/n330/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "2f002b173db3dd91",
+  "text": "19860ab8d1dc67ad"
+ },
+ "plantPlates/rosaCaninaFD": {
+  "head": "// core/plantPlates/rosaCaninaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0004%2Fb30457051_0004_jp2.zip%2Fb30457051_0004_jp2%2Fb30457051_0004_0045.jp2/full/max/0/default.jpg\n// (utsnitt (392, 872, 2432, 3968), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "96d8e69e5907a7e8",
+  "text": "8494ed8da325e83a"
+ },
+ "plantPlates/rubusChamaemorusFD": {
+  "head": "// core/plantPlates/rubusChamaemorusFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0001%2Fb30457051_0001_jp2.zip%2Fb30457051_0001_jp2%2Fb30457051_0001_0023.jp2/full/max/0/default.jpg\n// (utsnitt (428, 320, 2708, 4576), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "9173159a120747e0",
+  "text": "ec3dc7a99d5ef1a6"
+ },
+ "plantPlates/rubusIdaeusLindman": {
+  "head": "// core/plantPlates/rubusIdaeusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 306\n// https://archive.org/details/billederafnorden02ment/page/n92/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "5d3959df2ea85ee6",
+  "text": "8d5a2e31c4efef0a"
+ },
+ "plantPlates/rubusSaxatilisLindman": {
+  "head": "// core/plantPlates/rubusSaxatilisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 309\n// https://archive.org/details/billederafnorden02ment/page/n98/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "67df4be0ee5dab6a",
+  "text": "e531f6757587f1ef"
+ },
+ "plantPlates/rutaMurariaLindman": {
+  "head": "// core/plantPlates/rutaMurariaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 505\n// https://archive.org/details/billederafnorden02ment/page/n488/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "f6caa6fbe1badd42",
+  "text": "89887b2123de0341"
+ },
+ "plantPlates/sambucusFuchs": {
+  "head": "// core/plantPlates/sambucusFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0098.jp2/full/max/0/default.jpg\n// (utsnitt (60, 90, 2853, 4600), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "b863a4f21d347bea",
+  "text": "c74600c0aab18c71"
+ },
+ "plantPlates/scolopendriumLindman": {
+  "head": "// core/plantPlates/scolopendriumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 506\n// https://archive.org/details/billederafnorden02ment/page/n490/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "73a2c7171fd450ae",
+  "text": "a1b419eb8c9ba6ca"
+ },
+ "plantPlates/solidagoLindman": {
+  "head": "// core/plantPlates/solidagoLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 32\n// https://archive.org/details/billederafnorden01lind/page/n76/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "81d6f988197d76ee",
+  "text": "41007928fb527da4"
+ },
+ "plantPlates/taraxacumFuchs": {
+  "head": "// core/plantPlates/taraxacumFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0714.jp2/full/max/0/default.jpg\n// (utsnitt (40, 150, 2780, 4550), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "1127aa34f418df93",
+  "text": "78a25aeedefe49c2"
+ },
+ "plantPlates/thapsusFuchs": {
+  "head": "// core/plantPlates/thapsusFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0880.jp2/full/max/0/default.jpg\n// (utsnitt (250, 200, 2751, 4700), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "978c93a3eb78ba57",
+  "text": "8aaeb84bb91bbab5"
+ },
+ "plantPlates/trifoliumPratenseLindman": {
+  "head": "// core/plantPlates/trifoliumPratenseLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 327\n// https://archive.org/details/billederafnorden02ment/page/n134/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "86dafaa72651d54c",
+  "text": "2f5e03d69f0b2e19"
+ },
+ "plantPlates/trolliusLindman": {
+  "head": "// core/plantPlates/trolliusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 175\n// https://archive.org/details/billederafnorden01lind/page/n362/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "b8a50ed8e6c0af5d",
+  "text": "9cf1268806fa65a5"
+ },
+ "plantPlates/tussilagoFuchs": {
+  "head": "// core/plantPlates/tussilagoFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0174.jp2/full/max/0/default.jpg\n// (utsnitt (330, 600, 2767, 4450), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "9951f92cb35a5cdb",
+  "text": "f9a75c455868dcfd"
+ },
+ "plantPlates/urensFitch": {
+  "head": "// core/plantPlates/urensFitch.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/illustrationsofb00fitc%2Fillustrationsofb00fitc_jp2.zip%2Fillustrationsofb00fitc_jp2%2Fillustrationsofb00fitc_0233.jp2/full/max/0/default.jpg\n// (utsnitt (1155, 1875, 1890, 3000), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "182769af99150fe9",
+  "text": "d63cd03981585b3b"
+ },
+ "plantPlates/urensFuchs": {
+  "head": "// core/plantPlates/urensFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0142.jp2/full/max/0/default.jpg\n// (utsnitt (780, 100, 2800, 4480), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "7729db152b51415f",
+  "text": "c0fa35c74961de84"
+ },
+ "plantPlates/urensLemaout": {
+  "head": "// core/plantPlates/urensLemaout.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (120, 1560, 880, 2820), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "c629b84d2e9e70b5",
+  "text": "6d0b3c57bfc159ce"
+ },
+ "plantPlates/vacciniumMyrtillusLindman": {
+  "head": "// core/plantPlates/vacciniumMyrtillusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 141\n// https://archive.org/details/billederafnorden01lind/page/n294/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "e10e4c6b315c55ab",
+  "text": "213d3df20fdb9a0c"
+ },
+ "plantPlates/vacciniumUliginosumFD": {
+  "head": "// core/plantPlates/vacciniumUliginosumFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0002%2Fb30457051_0002_jp2.zip%2Fb30457051_0002_jp2%2Fb30457051_0002_0121.jp2/full/max/0/default.jpg\n// (utsnitt (132, 1332, 2312, 3532), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "ef0594df026f1805",
+  "text": "d008434c292ecf27"
+ },
+ "plantPlates/vacciniumVitisIdaeaFD": {
+  "head": "// core/plantPlates/vacciniumVitisIdaeaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0001%2Fb30457051_0001_jp2.zip%2Fb30457051_0001_jp2%2Fb30457051_0001_0101.jp2/full/max/0/default.jpg\n// (utsnitt (216, 1188, 2208, 3548), sporet i 3 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "2bb1a2e496c56bff",
+  "text": "b1a6b3ffaf8eb20b"
+ },
+ "plantPlates/verbascumNigrumFuchs": {
+  "head": "// core/plantPlates/verbascumNigrumFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0882.jp2/full/max/0/default.jpg\n// (utsnitt (100, 300, 2806, 4680), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
+  "code": "4d6314c91f264a38",
+  "text": "c0e456e4fa7563b9"
+ },
+ "plantPlates/veronicaChamaedrysFD": {
+  "head": "// core/plantPlates/veronicaChamaedrysFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0003%2Fb30457051_0003_jp2.zip%2Fb30457051_0003_jp2%2Fb30457051_0003_0203.jp2/full/max/0/default.jpg\n// (utsnitt (292, 288, 2280, 4524), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
+  "code": "8f266f10940d2d8f",
+  "text": "fab9db7be4dc8500"
+ },
+ "plantPlates/viburnumLindman": {
+  "head": "// core/plantPlates/viburnumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 63\n// https://archive.org/details/billederafnorden01lind/page/n138/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "8f73d7e46d0da8ef",
+  "text": "58341a20c07043c1"
+ },
+ "plates/anarhichas": {
+  "head": "// core/plates/anarhichas.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%24154/full/max/0/default.jpg\n// (utsnitt (130, 820, 4380, 1975)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "e64262f090c83866",
+  "text": "378234134790d1b8"
+ },
+ "plates/bagre": {
+  "head": "// core/plates/bagre.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%2488/full/max/0/default.jpg\n// (utsnitt (150, 590, 4140, 2350)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "1b1db57a0e8a2e76",
+  "text": "6ccb1b648bcf62a6"
+ },
+ "plates/caranx": {
+  "head": "// core/plates/caranx.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%2438/full/max/0/default.jpg\n// (utsnitt (165, 526, 4100, 2230)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "06cb7943b24cc1a3",
+  "text": "e5d4d58e3480b8f2"
+ },
+ "plates/clupea": {
+  "head": "// core/plates/clupea.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%2464/full/max/0/default.jpg\n// (utsnitt (505, 935, 3715, 2115)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "fb141ed01212e2fe",
+  "text": "9f4d5e9a4a47dd56"
+ },
+ "plates/cyclopterus": {
+  "head": "// core/plates/cyclopterus.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%24186/full/max/0/default.jpg\n// (utsnitt (860, 670, 4290, 2310)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "343ec025bdb0fd85",
+  "text": "705e07a8688d60cc"
+ },
+ "plates/esox": {
+  "head": "// core/plates/esox.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%2470/full/max/0/default.jpg\n// (utsnitt (190, 865, 4180, 2115)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "64aedc88b8d2dcfe",
+  "text": "c0ecde968973dc16"
+ },
+ "plates/exocoetus": {
+  "head": "// core/plates/exocoetus.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%24154/full/max/0/default.jpg\n// (utsnitt (300, 800, 4010, 2250)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "8a10fd417a4ec67c",
+  "text": "6da08704a6f47255"
+ },
+ "plates/gadus": {
+  "head": "// core/plates/gadus.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%24134/full/max/0/default.jpg\n// (utsnitt (190, 690, 4480, 2445)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "e7f885a80ae7c7bb",
+  "text": "8d0c44ae8f53b617"
+ },
+ "plates/limosa": {
+  "head": "// core/plates/limosa.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/OsteologiaaviumIIEyto%24120/full/max/0/default.jpg\n// (utsnitt (200, 100, 2650, 3700)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "94bd0b8cefae7429",
+  "text": "8e14aa7e1981b6c6"
+ },
+ "plates/lophius": {
+  "head": "// core/plates/lophius.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBloc%24180/full/max/0/default.jpg\n// (utsnitt (320, 370, 4105, 2585)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "a9865df1e963beb7",
+  "text": "dd6ab6f3e02bbe65"
+ },
+ "plates/megalops": {
+  "head": "// core/plates/megalops.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%24164/full/max/0/default.jpg\n// (utsnitt (180, 738, 4003, 2278)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "1b5306fda117e69f",
+  "text": "e8dfc12a2af1e3bb"
+ },
+ "plates/mugil": {
+  "head": "// core/plates/mugil.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%24150/full/max/0/default.jpg\n// (utsnitt (230, 700, 4050, 2120)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "f14aab1e1fee62f0",
+  "text": "004fb49a953d385d"
+ },
+ "plates/rayComber": {
+  "head": "// core/plates/rayComber.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (2976, 4148, 4104, 6668), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "74cf1108d4cd29ae",
+  "text": "f9b0afc09b22b83f"
+ },
+ "plates/rayCook": {
+  "head": "// core/plates/rayCook.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (68, 1432, 1308, 4712), dreid 3 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "db40d228a354b355",
+  "text": "712cd003147c62e3"
+ },
+ "plates/rayForkbeard": {
+  "head": "// core/plates/rayForkbeard.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (784, 1104, 2908, 6596), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "09b118d36042aba0",
+  "text": "fd0179c33f3b1fe2"
+ },
+ "plates/rayGoldsinny": {
+  "head": "// core/plates/rayGoldsinny.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (1216, 2344, 2960, 3732), dreid 0 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "b8b8fa9b9ad66fb6",
+  "text": "ee5f5bbf32d3c7a9"
+ },
+ "plates/rayGurnard": {
+  "head": "// core/plates/rayGurnard.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (92, 400, 1540, 4120), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "235f888a3fe874bc",
+  "text": "d454997c8042e1a8"
+ },
+ "plates/rayKitt": {
+  "head": "// core/plates/rayKitt.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (4, 160, 4168, 2376), dreid 0 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "7bee828952462bc0",
+  "text": "4331d33d0e26d810"
+ },
+ "plates/rayPoorCod": {
+  "head": "// core/plates/rayPoorCod.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (84, 3900, 1804, 6724), dreid 3 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "941a2c10e1830e3e",
+  "text": "a2b0a38af1ee45a2"
+ },
+ "plates/rayRockling": {
+  "head": "// core/plates/rayRockling.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (2656, 3200, 3452, 6648), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "376b923f3fe72dbc",
+  "text": "1928aa8e6047fa64"
+ },
+ "plates/raySandeel": {
+  "head": "// core/plates/raySandeel.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (3412, 1716, 4064, 6412), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "5189cc69c936789f",
+  "text": "6d390a0b6ddfa15c"
+ },
+ "plates/rayShanny": {
+  "head": "// core/plates/rayShanny.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (736, 4428, 1708, 6436), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "365e0534f1da6bee",
+  "text": "99bf93964714d0e8"
+ },
+ "plates/rayTadpoleFish": {
+  "head": "// core/plates/rayTadpoleFish.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24398/full/max/0/default.jpg\n// (utsnitt (2776, 360, 3952, 3360), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "d2fc6b1bc0220db3",
+  "text": "c243c7be5baca4fe"
+ },
+ "plates/rayWhiff": {
+  "head": "// core/plates/rayWhiff.js\n// Laget av tools/build_ray_plates.py fra skannet https://iiif.archive.org/iiif/3/b30535165%24396/full/max/0/default.jpg\n// (utsnitt (1200, 2096, 4156, 6656), dreid 1 kvarte omdreininger, halv størrelse). lines er pakket som tekst (se pack() i tools/build_plates.py).\n// groups: hvilken gruppe av streker som møtes hver strek hører til · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek [.., avstand]. Ikke rediger for hånd.",
+  "code": "ad83c52b08806cc1",
+  "text": "c5605389c5533891"
+ },
+ "plates/sphyraena": {
+  "head": "// core/plates/sphyraena.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%24136/full/max/0/default.jpg\n// (utsnitt (162, 960, 4135, 1790)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "255949f3c60748f3",
+  "text": "49ac27e3c604c62b"
+ },
+ "plates/trigla": {
+  "head": "// core/plates/trigla.js\n// Laget av tools/build_plates.py fra skannet https://iiif.archive.org/iiif/3/DMarcusElieserBplatBlocB%2458/full/max/0/default.jpg\n// (utsnitt (270, 770, 4000, 2450)). lines er pakket som tekst (se pack() i tools/build_plates.py); de andre er [x, y, x, y, …] i bildepunkter, i et rutenett på w × h.\n// groups: hvilken sammenhengende gruppe hver strek i lines hører til (streker som møtes).\n// joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek] · near: løse ender som peker mot en strek [.., avstand]\n// contour: hele det ytre omrisset som én lukket strek · edge: strekene det erstatter · rings: nesten lukkede ringer (bare noen motiver)\n// dots: skygge som prikker [x, y, x, y, …] der tonen i skannet er mørk\n// rims: den tykke, mørke siden av hver pore som egen strek innenfor ringen (bare gitterskall)\n// tone: de svake skyggene i motivet, et rutenett med ett siffer per rute (0 = lyst, 9 = mørkest). Ikke rediger for hånd.",
+  "code": "93568986b6c7f2f4",
+  "text": "3871542ae0673d7c"
+ },
+ "rockPlates/tegneby": {
+  "head": "// core/rockPlates/tegneby.js\n// Laget av tools/build_rock_plate.py. Endres ikke for hånd.",
+  "code": "5878b66eaa4ffe4a",
+  "text": "628837d9ddd49f9f"
+ },
+ "seaPlates/antedonYoung": {
+  "head": "// core/seaPlates/antedonYoung.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "d5ba5cb8e74d288e",
+  "text": "adf7884e077aaa6d"
+ },
+ "seaPlates/asterias": {
+  "head": "// core/seaPlates/asterias.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "34c54380344893e8",
+  "text": "46fd338d2e9f2ccc"
+ },
+ "seaPlates/astropecten": {
+  "head": "// core/seaPlates/astropecten.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "45a311948c1efc8b",
+  "text": "c363bb7f160ecf03"
+ },
+ "seaPlates/bryopsis": {
+  "head": "// core/seaPlates/bryopsis.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "40cad8203bae17ca",
+  "text": "7ccd138955c27234"
+ },
+ "seaPlates/cancer": {
+  "head": "// core/seaPlates/cancer.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "130a557f7eae6b8d",
+  "text": "032c0806f1572292"
+ },
+ "seaPlates/cladophora": {
+  "head": "// core/seaPlates/cladophora.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "465281dabebf8efb",
+  "text": "551abae7e6aab2d4"
+ },
+ "seaPlates/corallina": {
+  "head": "// core/seaPlates/corallina.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "9ebe50cad43960a6",
+  "text": "159ff1962aff697a"
+ },
+ "seaPlates/corystes": {
+  "head": "// core/seaPlates/corystes.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "12784391a60fce9b",
+  "text": "b302e13815544ed9"
+ },
+ "seaPlates/crossaster": {
+  "head": "// core/seaPlates/crossaster.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "3abd2330cec6ae8f",
+  "text": "52bd929407d5673e"
+ },
+ "seaPlates/deltalsia": {
+  "head": "// core/seaPlates/deltalsia.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "eccbb5af38c7020c",
+  "text": "dc9eb63c8e0a71ba"
+ },
+ "seaPlates/echinus": {
+  "head": "// core/seaPlates/echinus.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "3c709d2eb4987c30",
+  "text": "ca1610d904ab6e8b"
+ },
+ "seaPlates/galathea": {
+  "head": "// core/seaPlates/galathea.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "21dc289acd838b36",
+  "text": "6c5178e21f8509ae"
+ },
+ "seaPlates/gorgonocephalus": {
+  "head": "// core/seaPlates/gorgonocephalus.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "98ec811c8ec35d90",
+  "text": "8f513da7fb228b37"
+ },
+ "seaPlates/griffithsia": {
+  "head": "// core/seaPlates/griffithsia.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "63d2d7ba1fd63088",
+  "text": "1a03d615dae83e87"
+ },
+ "seaPlates/hyas": {
+  "head": "// core/seaPlates/hyas.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "57a56719658c9a4e",
+  "text": "0b80e5b67846ab83"
+ },
+ "seaPlates/laminaria": {
+  "head": "// core/seaPlates/laminaria.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "4454722f406fab46",
+  "text": "6dff2fb672820211"
+ },
+ "seaPlates/liocarcinus": {
+  "head": "// core/seaPlates/liocarcinus.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "2506e6aa1b0db38d",
+  "text": "20e1520c2d20603d"
+ },
+ "seaPlates/luidia": {
+  "head": "// core/seaPlates/luidia.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "a91c8a86abc36eda",
+  "text": "70a77f87e0f58dda"
+ },
+ "seaPlates/macropodia": {
+  "head": "// core/seaPlates/macropodia.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "a48ec69588715199",
+  "text": "b3a1830f64703f9a"
+ },
+ "seaPlates/nephrops": {
+  "head": "// core/seaPlates/nephrops.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "0f3e609dfbba3d91",
+  "text": "45cb04bd167ace53"
+ },
+ "seaPlates/ophiothrix": {
+  "head": "// core/seaPlates/ophiothrix.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "14a4f4f8939dbdd1",
+  "text": "681076a72d07e600"
+ },
+ "seaPlates/pagurus": {
+  "head": "// core/seaPlates/pagurus.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "42486e9df948a920",
+  "text": "b0abf024bb122803"
+ },
+ "seaPlates/pandalus": {
+  "head": "// core/seaPlates/pandalus.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "4f312c10b3383b81",
+  "text": "b216e68f08e074cd"
+ },
+ "seaPlates/serpula": {
+  "head": "// core/seaPlates/serpula.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "d335b420bf15ea4b",
+  "text": "e96908055a6c0921"
+ },
+ "seaPlates/thyone": {
+  "head": "// core/seaPlates/thyone.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "02671b0c0f18f83d",
+  "text": "20144e1e2507ffb3"
+ },
+ "seaPlates/virgularia": {
+  "head": "// core/seaPlates/virgularia.js\n// Laget av tools/trace_sea_plates.py. Endres ikke for hånd.",
+  "code": "472381ac602feb22",
+  "text": "c5e7af8d27ac39e8"
+ },
+ "shellPlates/cockle": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "4b23a86ef88b5d3b",
+  "text": "bc688752bd4e9b19"
+ },
+ "shellPlates/cyprine": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "167958f543d99a8e",
+  "text": "f7e9569588c9deb1"
+ },
+ "shellPlates/dogwhelk": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "300bda4c0ca606df",
+  "text": "fd72954fd61a8377"
+ },
+ "shellPlates/gaper": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "51ea1e37084c00c7",
+  "text": "6f96200f3c572fec"
+ },
+ "shellPlates/gardensnail": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "bdc27411ffb6ac43",
+  "text": "831e734b88e239f4"
+ },
+ "shellPlates/limpet": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "40839829d935bcc2",
+  "text": "d1ec5cfcb0d5b842"
+ },
+ "shellPlates/mussel": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "fab6447f9b027018",
+  "text": "29a747b595307715"
+ },
+ "shellPlates/ormer": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "06e487e1a70993ef",
+  "text": "0bbaa91259e772cd"
+ },
+ "shellPlates/oyster": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "b0a86b6521c245bd",
+  "text": "4c40bd4cfb4ee94a"
+ },
+ "shellPlates/pearlmussel": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "81d3ce13720c46b2",
+  "text": "139e03e06387ece0"
+ },
+ "shellPlates/pelican": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "2434a467a26b817b",
+  "text": "bd8cc0b9623bbd9b"
+ },
+ "shellPlates/periwinkle": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "3f8b7118aa35f87b",
+  "text": "cd60fcb971396572"
+ },
+ "shellPlates/pondsnail": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "bae83f528481da53",
+  "text": "b53d72ecfba3579f"
+ },
+ "shellPlates/queen": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "ccfe237f5f5caa94",
+  "text": "276705081e8f1110"
+ },
+ "shellPlates/ramshorn": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "2394c24d071b363a",
+  "text": "bdfc89cdf2b8adef"
+ },
+ "shellPlates/razor": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "fd87b65e9b68dd01",
+  "text": "c57693ebb9d09869"
+ },
+ "shellPlates/redwhelk": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "619a83f3c92ed014",
+  "text": "957e733cd8d372b0"
+ },
+ "shellPlates/scallop": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "7680aa54e80cbd6c",
+  "text": "488a8f750cf46a8f"
+ },
+ "shellPlates/snail": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "698c9b5f2631284e",
+  "text": "65f12f487880843d"
+ },
+ "shellPlates/topshell": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "f206656ae20dda4c",
+  "text": "9fe5f24b74ba6d92"
+ },
+ "shellPlates/tower": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "195202dffd1c3d84",
+  "text": "f71e46d1b489d869"
+ },
+ "shellPlates/wentletrap": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "0d2c067f3a04d6a6",
+  "text": "59d5cfec01eda081"
+ },
+ "shellPlates/whelk": {
+  "head": "// Laget av tools/export_shell_plates.py",
+  "code": "8ad95367fdb5de6c",
+  "text": "93f0972be553459c"
+ },
+ "skeletonPlates/adder": {
+  "head": "// core/skeletonPlates/adder.js\n// Vipera berus, figur 201 i P. M. Roget: «Animal and Vegetable Physiology», bind 1 (1834, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "1c162d4a8d4d2cb4",
+  "text": "3d34008c3ca7bf48"
+ },
+ "skeletonPlates/archaeopteryx": {
+  "head": "// core/skeletonPlates/archaeopteryx.js\n// Archaeopteryx-fossilet i Berlin, sporet fra tavle I i Wilhelm Dames: «Ueber Archaeopteryx» (1884, fri for opphavsrett).\n// Laget av tools/trace_archaeopteryx.py. Mål i bildepunkter i skannet. Hver linje er [x, y, x, y, …].",
+  "code": "6aebb8282b1331e1",
+  "text": "217415828840ee01"
+ },
+ "skeletonPlates/barbel": {
+  "head": "// core/skeletonPlates/barbel.js\n// Barbus barbus, figur 230 i L. Jammes: «Zoologie pratique» (1904, tegnet av Jammes selv, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "b710ac2fe1285078",
+  "text": "fd460779566b4a76"
+ },
+ "skeletonPlates/brontosaurus": {
+  "head": "// core/skeletonPlates/brontosaurus.js\n// Brontosaurus excelsus, plansje XLII i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "a00f0e864cc0cf98",
+  "text": "5da7e495ce502175"
+ },
+ "skeletonPlates/capercaillie": {
+  "head": "// core/skeletonPlates/capercaillie.js\n// Storfugl (Tetrao urogallus), tegnet av J. Erxleben, i T. C. Eyton: «Osteologia avium» (1867, fri for opphavsrett).\n// Laget av tools/trace_litho.py. Mål i bildepunkter i skannet. Hver linje er [x, y, x, y, …].",
+  "code": "3ccc6db3163402b4",
+  "text": "ceb355719b2edfc8"
+ },
+ "skeletonPlates/cat": {
+  "head": "// core/skeletonPlates/cat.js\n// Felis catus, figur 1 i J. Reighard og H. S. Jennings: «Anatomy of the Cat» (1901, tegnet av Louise Burridge Jennings, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "1c7cbe4e96a4daa1",
+  "text": "8446e433b2bfefea"
+ },
+ "skeletonPlates/cobra": {
+  "head": "// core/skeletonPlates/cobra.js\n// Naja tripudians (i dag Naja naja), figur 46 i R. Owen: «On the Anatomy of Vertebrates» (1866, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "fbb0a3cc789b9255",
+  "text": "b5782ee442c42245"
+ },
+ "skeletonPlates/compsognathus": {
+  "head": "// core/skeletonPlates/compsognathus.js\n// Compsognathus longipes, plansje LXXXII i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "5ac4073cae9afc8f",
+  "text": "074894b7860248fc"
+ },
+ "skeletonPlates/draco": {
+  "head": "// core/skeletonPlates/draco.js\n// Draco volans, figur 50 i R. Owen: «On the Anatomy of Vertebrates» (1866, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "2ab9367e72757c52",
+  "text": "196bd32c99f0d0dc"
+ },
+ "skeletonPlates/frog": {
+  "head": "// core/skeletonPlates/frog.js\n// Rana temporaria, figur 200 i P. M. Roget: «Animal and Vegetable Physiology», bind 1 (1834, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "d6422bb6f162b315",
+  "text": "9bc16a5170962553"
+ },
+ "skeletonPlates/haddock": {
+  "head": "// core/skeletonPlates/haddock.js\n// Melanogrammus aeglefinus, figur 244 i T. R. Jones: «The Animal Creation» (1865, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "8d8f2133f98bcff6",
+  "text": "5c4c5ba864199101"
+ },
+ "skeletonPlates/hypsilophodon": {
+  "head": "// core/skeletonPlates/hypsilophodon.js\n// Hypsilophodon foxii, plansje LXXXIV i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "be906a45fe589c08",
+  "text": "d268c080babbf0e6"
+ },
+ "skeletonPlates/ichthyosaur": {
+  "head": "// core/skeletonPlates/ichthyosaur.js\n// Ichthyosaurus communis, plansje 8 i W. Buckland: «Geology and Mineralogy» (1836, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "288186b3a1def279",
+  "text": "00c2aabd7c55707d"
+ },
+ "skeletonPlates/iguanodon": {
+  "head": "// core/skeletonPlates/iguanodon.js\n// Iguanodon bernissartensis, plansje LXXXV i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "a274fc2ac01100b8",
+  "text": "e953b76cc34de368"
+ },
+ "skeletonPlates/lynx": {
+  "head": "// core/skeletonPlates/lynx.js\n// Gaupe (Felis lynx, i dag Lynx lynx), plansje III i slekten Felis i H. M. Ducrotay de Blainville: «Ostéographie» (1839, fri for opphavsrett).\n// Laget av tools/trace_litho.py. Mål i bildepunkter i skannet. Hver linje er [x, y, x, y, …].",
+  "code": "4623d513c303ee6c",
+  "text": "50f78ebeee1ca8d4"
+ },
+ "skeletonPlates/moonfish": {
+  "head": "// core/skeletonPlates/moonfish.js\n// Argyreiosus setipinnis (i dag Selene setapinnis), figur 38 i R. Owen: «On the Anatomy of Vertebrates» (1866, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "00776b7b2dc67f11",
+  "text": "91a3310a90980704"
+ },
+ "skeletonPlates/pigeon": {
+  "head": "// core/skeletonPlates/pigeon.js\n// Columba livia, figur 281 i L. Jammes: «Zoologie pratique» (1904, tegnet av Jammes selv, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "8405484753292df2",
+  "text": "d57479051a712627"
+ },
+ "skeletonPlates/scelidosaurus": {
+  "head": "// core/skeletonPlates/scelidosaurus.js\n// Scelidosaurus harrisonii, plansje LXXXIII i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "5f92121b27c48581",
+  "text": "7da7f76c748d0045"
+ },
+ "skeletonPlates/stegosaurus": {
+  "head": "// core/skeletonPlates/stegosaurus.js\n// Stegosaurus ungulatus, plansje LII i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "30c34a197d13ef6f",
+  "text": "2b3de59cf13882fb"
+ },
+ "skeletonPlates/trex": {
+  "head": "// core/skeletonPlates/trex.js\n// Tyrannosaurus rex, figur 18 i H. F. Osborn: «Skeletal adaptations of Ornitholestes, Struthiomimus, Tyrannosaurus» (1917, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i hele bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "8d6e2a30331af79c",
+  "text": "d2c29799c8c87fc0"
+ },
+ "skeletonPlates/triceratops": {
+  "head": "// core/skeletonPlates/triceratops.js\n// Triceratops prorsus, plansje LXXI i O. C. Marsh: «The Dinosaurs of North America» (1896, fri for opphavsrett).\n// Laget av tools/trace_marsh.py. Mål i tredels bildepunkter i skannet. Linjene er pakket med tools/pack.py.",
+  "code": "a74f9ff70b8ff8a0",
+  "text": "b7dc8df799a8f992"
+ }
+}

@@ -1,9 +1,9 @@
 // core/tracedData.js
 // Data for sporede tegninger (fugler, gamle plansjer …) som hentes først når de velges. DOM-fri.
-// Hvert motiv er en egen fil på noen hundre kB. Ble alle lastet ved start, måtte et første besøk vente på alle sammen.
+// Hvert motiv er en egen, pakket fil (core/strokeFiles.js).
 //
 // Slik får et verktøy dette:
-//   1. legg filene i core/<mappe>/<motiv>.js med `export default { … }`, og mappen i FOLDERS under
+//   1. legg filene i core/<mappe>/<motiv>.js med `export default { … }`, kjør node tools/pack-traced.mjs, og legg mappen i FOLDERS under
 //   2. sett meta.traced = { folder: '<mappe>', key: '<innstillingen som velger motivet>' }
 //      Heter filene noe annet enn valgene: files: { valg: 'fil' }. Trengs de bare noen ganger: when: (p) => …
 //      Bruker ett valg flere motiver samtidig: more: (p) => [valg, …], så de hentes sammen
@@ -15,22 +15,12 @@
 // nytt. Da virker det også der motivet er gjemt i en plakat, en kalender, et lag eller en serie.
 
 import { seriesOn } from './series.js';
+import { readStrokes } from './strokeFiles.js';
 
 /** Beskjeden når strekene ikke lot seg hente. Vises over arket. */
 export const TRACED_FAILED = 'Tegningen kunne ikke hentes. Sjekk nettforbindelsen. Den hentes igjen når nettet er tilbake, eller når noe velges på nytt.';
 
-const FOLDERS = {
-  birds: (id) => import(`./birds/${id}.js`),
-  jellyfishPlates: (id) => import(`./jellyfishPlates/${id}.js`),
-  insects: (id) => import(`./insects/${id}.js`),
-  mammals: (id) => import(`./mammals/${id}.js`),
-  leafPlates: (id) => import(`./leafPlates/${id}.js`),
-  plantPlates: (id) => import(`./plantPlates/${id}.js`),
-  shellPlates: (id) => import(`./shellPlates/${id}.js`),
-  plates: (id) => import(`./plates/${id}.js`),
-  seaPlates: (id) => import(`./seaPlates/${id}.js`),
-  skeletonPlates: (id) => import(`./skeletonPlates/${id}.js`),
-};
+const FOLDERS = new Set(["birds","jellyfishPlates","insects","mammals","leafPlates","plantPlates","shellPlates","plates","seaPlates","skeletonPlates","carvingPlates","rockPlates"]);
 
 const ready = new Map(); // 'birds/tufted' -> dataene
 const loading = new Map(); // det samme -> promise
@@ -61,12 +51,10 @@ export function tracedSet(folder, files) {
 export function loadTraced(folder, id) {
   const name = `${folder}/${id}`;
   if (ready.has(name)) return Promise.resolve(ready.get(name));
-  if (!Object.hasOwn(FOLDERS, folder) || !/^[a-zA-Z0-9]+$/.test(id)) return Promise.reject(new Error(TRACED_FAILED));
+  if (!FOLDERS.has(folder) || !/^[a-zA-Z0-9]+$/.test(id)) return Promise.reject(new Error(TRACED_FAILED));
   if (!loading.has(name)) {
-    const job = FOLDERS[folder](id)
-      // Noen nettlesere husker at en modul ikke lot seg hente. En ny adresse gir et nytt forsøk
-      .catch(() => import(new URL(`./${name}.js?retry=${Date.now()}`, import.meta.url).href))
-      .then((m) => (ready.set(name, m.default), m.default))
+    const job = readStrokes(name)
+      .then((data) => (ready.set(name, data), data))
       .catch(() => Promise.reject(new Error(TRACED_FAILED)))
       .finally(() => loading.delete(name));
     loading.set(name, job);

@@ -18,6 +18,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { GUIDES } from './build-guide.mjs';
 import { withCsp } from './csp.mjs';
+import { strokeBlocks, STROKES_IN_PAGE, STROKES_IN_WORKER } from './offline-strokes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FULL = process.argv.includes('--full');
@@ -62,20 +63,20 @@ const p5code = `\n/* p5.js 1.11.13, LGPL-2.1, https://p5js.org */\n${safe(p5src)
 const extras = `globalThis.__PP_OFFLINE__ = ${JSON.stringify(version)};\nglobalThis.__PP_THUMBS__ = ${JSON.stringify(thumbs)};\nglobalThis.__PP_VARIANTS__ = ${JSON.stringify(sheets)};\nglobalThis.__PP_PLATES__ = ${JSON.stringify(plates)};`;
 if (FULL) {
   const app = await bundle({ entryPoints: [path.join(root, 'sketch.js')] });
-  const worker = await bundle({ entryPoints: [path.join(root, 'core/worker.js')] });
+  const worker = `(() => {\n${STROKES_IN_WORKER}\n})();\n` + (await bundle({ entryPoints: [path.join(root, 'core/worker.js')] }));
   swap(P5_TAG, `<script>${p5code}</script>`);
   swap(
     APP_TAG,
-    `<script>\n// Web Workeren lagt inn som tekst, så den virker fra file://\n${extras}\nglobalThis.__PP_WORKER_URL__ = URL.createObjectURL(new Blob([${safe(JSON.stringify(worker))}], { type: 'text/javascript' }));\n</script>\n<script>\n${safe(app)}\n</script>`
+    `${strokeBlocks()}\n<script>\n// Web Workeren lagt inn som tekst, så den virker fra file://\n${STROKES_IN_PAGE}\n${extras}\nglobalThis.__PP_WORKER_URL__ = URL.createObjectURL(new Blob([${safe(JSON.stringify(worker))}], { type: 'text/javascript' }));\n</script>\n<script>\n${safe(app)}\n</script>`
   );
 } else {
   // Appen og workeren i samme skript: det ser selv hvor det kjører, og starter bare den ene
-  const both = await bundle({ stdin: { contents: "if (typeof document === 'undefined') require('./core/worker.js');\nelse require('./sketch.js');", resolveDir: root, sourcefile: 'offline-start.js' } });
+  const both = await bundle({ stdin: { contents: `if (typeof document === 'undefined') {\n${STROKES_IN_WORKER}\nrequire('./core/worker.js');\n} else require('./sketch.js');`, resolveDir: root, sourcefile: 'offline-start.js' } });
   const unpack = (await esbuild.build({ ...common, globalName: '__PP_UNPACK__', entryPoints: [path.join(root, 'tools/offline-unpack.js')] })).outputFiles[0].text;
   swap(P5_TAG, `${packedBlock('pp-p5', p5code)}\n<script>\n${safe(unpack)}\n__PP_UNPACK__.runUnpacked(__PP_UNPACK__.unpackBlock('pp-p5'));\n</script>`);
   swap(
     APP_TAG,
-    `${packedBlock('pp-app', both)}\n<script>\n${extras}\n(() => {\n  const code = __PP_UNPACK__.unpackBlock('pp-app');\n  // Web Workeren får den samme koden, så den virker fra file://\n  globalThis.__PP_WORKER_URL__ = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));\n  __PP_UNPACK__.runUnpacked(code);\n})();\n</script>`
+    `${strokeBlocks()}\n${packedBlock('pp-app', both)}\n<script>\n${STROKES_IN_PAGE}\n${extras}\n(() => {\n  const code = __PP_UNPACK__.unpackBlock('pp-app');\n  // Web Workeren får den samme koden, så den virker fra file://\n  globalThis.__PP_WORKER_URL__ = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));\n  __PP_UNPACK__.runUnpacked(code);\n})();\n</script>`
   );
 }
 // Manifestet hører til nett-appen; offline-filen installeres med zip-filen i stedet
