@@ -34,6 +34,7 @@ import { oldStrokes, penAllowsReverse, PEN_TYPES, dipWells, cleaningLayers } fro
 import { normalizeSignature } from './core/signature.js';
 import { randomSeed } from './core/prng.js';
 import { saveFile } from './core/download.js';
+import { GUIDE_FILES, documentFile, documentTitle, drawingTitle } from './core/documentTitle.js';
 import { APP_VERSION, APP_BUILT } from './core/version.js';
 import { splitByTime } from './core/splitPlot.js';
 import { listPenSets, getPenSet, savePenSet, deletePenSet, makePenSet, parsePenSetText, penSetJson, snapToPens } from './core/penSets.js';
@@ -55,6 +56,7 @@ import { parseEdits as parseThreadEdits, formatEdit as formatThreadEdit } from '
 import { canvasToPng } from './core/pngDpi.js';
 import { variantSlug } from './core/moduleName.js';
 import { startLatin } from './core/latinNames.js';
+import { variantLabel } from './core/moduleName.js';
 import { moduleNamesFor, modulesInFilename } from './generators/moduleIndex.js';
 import { designHash, peekVersion, registerVersion, listVersions, removeVersion, listDesigns, versionLabel } from './core/designVersions.js';
 import qrcode from './vendor/qrcode.mjs';
@@ -319,8 +321,10 @@ function stackUsesVector() {
 }
 /** Har noe i stabelen (eller det aktive laget) plass til et innlastet design (kalenderen)? */
 function stackUsesDesign() {
-  return currentGenerator().meta.usesDesign || enabledStack().some((e) => getGenerator(e.generatorId).meta.usesDesign);
+  return wantsDesign(currentGenerator().meta, currentParams()) || enabledStack().some((e) => wantsDesign(getGenerator(e.generatorId).meta, e.params));
 }
+/** Noen tegninger bruker bare et innlastet design når det er valgt i innstillingene (meta.designWhen, tapetmønstrene). */
+const wantsDesign = (meta, params) => !!meta.usesDesign && (!meta.designWhen || meta.designWhen(params || {}));
 function stackUsesModel() {
   return currentGenerator().meta.usesModel || enabledStack().some((e) => getGenerator(e.generatorId).meta.usesModel);
 }
@@ -1497,6 +1501,9 @@ function showModelName() {
 
 const MODEL_MISSING = 'Ingen 3D-fil er lastet opp, så et innebygd legeme vises. Trykk «Last opp din egen 3D-fil» under «Modell» i panelet.';
 /** Et synlig lag skal tegne en opplastet 3D-fil, men det finnes ingen. */
+const DESIGN_MISSING = 'Ingen fil er valgt, så en ranke vises i stedet. Velg en fil under «Motiv» i panelet.';
+/** Et synlig lag skal bruke et eget design som motiv, men det er ikke lastet inn. */
+const designMissing = () => !calendarDesign && [{ generatorId: state.generatorId, params: currentParams() }, ...enabledStack()].some((e) => getGenerator(e.generatorId).meta.designWhen?.(e.params || {}));
 const modelMissing = () => !currentModel && [{ generatorId: state.generatorId, params: currentParams() }, ...enabledStack()].some((e) => getGenerator(e.generatorId).meta.usesModel && e.params?.source === 'upload');
 
 /** iPad og iPhone kan gjøre filer grå når typen er ukjent for systemet. Der vises alle filer, og innholdet kontrolleres når filen leses. */
@@ -1727,7 +1734,7 @@ function renderStageNotice() {
   if (!el) return;
   const empty = rawResult && !rawResult.missingImage && !rawResult.missingMap && !rawResult.layers.some((l) => l.polylines.length);
   const noImage = rawResult?.missingImage && imageRemoved ? 'Ingen bilde er valgt. Velg et bilde i panelet, eller bruk demobildet.' : '';
-  const text = stageFlash || stageNotice || (tracedFailed ? TRACED_FAILED : '') || (seismicParams().some((p) => !seismicTraces.has(traceKey(p))) ? (seismicJob ? 'Henter målinger …' : SEISMIC_MISSING) : '') || noImage || (modelMissing() ? MODEL_MISSING : '') || (empty ? (rawResult.fillLayers?.some((it) => removedLayersOf(entryAt(it.key)?.params).includes(it.sub)) ? 'Alt i tegningen er tatt bort. Hent det tilbake i «☰ Alt på tegningen».' : stackUsesImage() ? 'Innstillingene ga ingen linjer. Bildet kan være for lyst: prøv et bilde med mer kontrast, eller trykk Angre.' : 'Innstillingene ga ingen linjer. Trykk Angre, eller nullstill algoritmen.') : '');
+  const text = stageFlash || stageNotice || (tracedFailed ? TRACED_FAILED : '') || (seismicParams().some((p) => !seismicTraces.has(traceKey(p))) ? (seismicJob ? 'Henter målinger …' : SEISMIC_MISSING) : '') || noImage || (modelMissing() ? MODEL_MISSING : '') || (designMissing() ? DESIGN_MISSING : '') || (empty ? (rawResult.fillLayers?.some((it) => removedLayersOf(entryAt(it.key)?.params).includes(it.sub)) ? 'Alt i tegningen er tatt bort. Hent det tilbake i «☰ Alt på tegningen».' : stackUsesImage() ? 'Innstillingene ga ingen linjer. Bildet kan være for lyst: prøv et bilde med mer kontrast, eller trykk Angre.' : 'Innstillingene ga ingen linjer. Trykk Angre, eller nullstill algoritmen.') : '');
   el.querySelector('span').textContent = text;
   el.hidden = !text;
 }
@@ -2075,7 +2082,7 @@ async function downloadQgis() {
     own: new Set(mapFile?.ways || []),
     penWidthMm: state.globals.penWidthMm,
     baseName: base,
-    title: mapData?.name || '',
+    title: mapData?.name || titleNow(),
     tr,
   });
   say('');
@@ -2730,8 +2737,8 @@ function buildGlobalPanel() {
         if (!paper) return;
         const { layers } = cleaningLayers(state.globals, paper, state.globals.dipRepeats ?? 3);
         if (!layers.length) return;
-        const svg = exportSVG({ layers, paper, penWidthMm: state.globals.penWidthMm, background: null });
-        saveFile('rengjoring-pensel.svg', new Blob([svg], { type: 'image/svg+xml' }), 'image/svg+xml');
+        const svg = exportSVG({ layers, paper, penWidthMm: state.globals.penWidthMm, background: null, meta: { title: documentTitle(tr('Rengjøring av penselen')), app: 'UrticaOpenDrawing' } });
+        saveFile(documentFile(tr('Rengjøring av penselen'), '', 'svg'), new Blob([svg], { type: 'image/svg+xml' }), 'image/svg+xml');
       });
       dip.append(clean);
       dip.append(buildKeyProfileBox({ store: brushStore, id: 'brush', title: 'Mine pensler og dyppepenner', placeholder: 'Navn på penselen', saveText: 'Lagre penselen', saveTitle: 'Lagrer penntype, bredde, dypping, bevegelse i karet og fart', filePrefix: 'pensel' }));
@@ -3792,6 +3799,12 @@ function buildGeneratorPanel() {
           parkUploads();
           placeUploads();
         }
+        if (gen.meta.designWhen && def.key === 'motif') {
+          syncActiveLayer();
+          updateImagePanelVisibility();
+          renderStageNotice();
+          if (gen.meta.designWhen(params) && !calendarDesign) openUpload('design-section');
+        }
         if (gen.meta.usesModel && def.key === 'source') {
           renderStageNotice();
           if (v === 'upload' && !currentModel) openUpload('model-section');
@@ -3837,12 +3850,15 @@ const UPLOAD_SECTIONS = ['model-section', 'vector-section', 'font-section', 'aud
 /** Setter opplastingene tilbake under verktøyet. Må gjøres før panelet tømmes. */
 function parkUploads() {
   document.getElementById('gen-section').after(...UPLOAD_SECTIONS.map((s) => document.getElementById(s)));
+  // Kalenderen og plakaten har designet sitt øverst, over innstillingene
+  document.getElementById('theme-algo').before(document.getElementById('design-section'));
 }
 /** Flytter opplastingene til det aktive verktøyet opp til valget de hører til, eller øverst når verktøyet bare tegner filen. */
 function placeUploads() {
   const { meta } = currentGenerator();
   const top = document.getElementById('gen-params').querySelector(':scope > .field, :scope > .param-heading');
   const put = (section, before) => before?.parentElement.insertBefore(document.getElementById(section), before);
+  if (meta.designWhen) put('design-section', genControls.get('motif').nextElementSibling);
   if (meta.usesModel) put('model-section', genControls.get('source').nextElementSibling);
   if (meta.usesVector) put('vector-section', top);
   // Er lyden ett av flere valg, står den ved valget
@@ -3990,7 +4006,7 @@ function updatePaintKey() {
       updatePaintKey();
       scheduleRecompute();
     },
-    onDownload: (list, info) => saveFile(`fargenokkel-${state.generatorId}.svg`, new Blob([paintKeySheet(list, info)], { type: 'image/svg+xml' }), 'image/svg+xml'),
+    onDownload: (list, info) => saveFile(documentFile(tr('Fargenøkkel'), moduleNamesFor(getLang()).get(state.generatorId)?.full || state.generatorId, 'svg'), new Blob([paintKeySheet(list, info)], { type: 'image/svg+xml' }), 'image/svg+xml'),
   });
 }
 
@@ -6106,8 +6122,7 @@ function openInstallSection() {
   if (how && !installPrompt) how.open = true;
   sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-// Brukerveiledningen som PDF (Urtica 25. des.): én fil per språk i assets/guide, lagret i appen for bruk uten nett
-const GUIDE_FILES = { nb: 'veiledning-nb.pdf', da: 'vejledning-da.pdf', en: 'guide-en.pdf', sv: 'vagledning-sv.pdf', de: 'anleitung-de.pdf' };
+// Brukerveiledningen som PDF (Urtica 25. des.): én fil per språk i assets/guide (core/documentTitle.js), lagret i appen for bruk uten nett
 function markGuideLang() {
   for (const b of document.querySelectorAll('[data-guide]')) b.setAttribute('aria-current', String(b.dataset.guide === getLang()));
 }
@@ -6193,7 +6208,7 @@ function bindGuide() {
         if (location.protocol === 'file:') throw new Error('file');
         const res = await fetch(rel);
         if (!res.ok) throw new Error(String(res.status));
-        await saveFile(`UrticaOpenDrawing-${file}`, await res.blob(), 'application/pdf');
+        await saveFile(file, await res.blob(), 'application/pdf');
         if (status) status.textContent = tr('Veiledningen er lastet ned.');
       } catch {
         // Offline-filen på egen datamaskin: PDF-ene ligger i mappen «veiledning» i zip-filen, ellers hentes de fra nettadressen
@@ -6759,7 +6774,7 @@ function buildPenSetBox() {
   });
   down.addEventListener('click', () => {
     const set = (sel.value && getPenSet(sel.value)) || makePenSet(name.value.trim() || tr('Mine penner'), currentPenColors(), currentPenWidths(), names.value);
-    saveFile(`pennesett-${set.name.replace(/[^\w\-æøåÆØÅ ]+/g, '_')}.json`, new Blob([penSetJson(set)], { type: 'application/json' }), 'application/json');
+    saveFile(documentFile('pennesett', set.name, 'json'), new Blob([penSetJson(set)], { type: 'application/json' }), 'application/json');
   });
   up.addEventListener('change', async () => {
     const file = up.files[0];
@@ -6885,7 +6900,7 @@ function buildKeyProfileBox({ store, id, title, placeholder, saveText, saveTitle
   });
   down.addEventListener('click', () => {
     const p = (sel.value && store.get(sel.value)) || store.capture(name.value.trim() || title, state.globals);
-    saveFile(`${filePrefix}-${p.name.replace(/[^\w\-æøåÆØÅ ]+/g, '_')}.json`, new Blob([store.toJson(p)], { type: 'application/json' }), 'application/json');
+    saveFile(documentFile(filePrefix, p.name, 'json'), new Blob([store.toJson(p)], { type: 'application/json' }), 'application/json');
   });
   up.addEventListener('change', async () => {
     const file = up.files[0];
@@ -7070,7 +7085,7 @@ function exportMeta() {
   // Personvern: uten metadata får filen bare tittel og appnavn (ingen steder, tekster eller innstillinger).
   if (g.exportMetadata === false) return { title: 'UrticaOpenDrawing', app: 'UrticaOpenDrawing' };
   return {
-    title: `${state.generatorId} ${g.paperFormat} seed ${g.seed}`,
+    title: titleNow(),
     generator: state.generatorId,
     seed: g.seed,
     params: currentParams(),
@@ -7079,6 +7094,16 @@ function exportMeta() {
     created: new Date().toISOString(),
     app: 'UrticaOpenDrawing',
   };
+}
+
+/** Tittelen på tegningen, på valgt språk: i SVG, i PDF og på forsiden av PDF-en. */
+function titleNow() {
+  const entries = state.stack.length > 1 ? state.stack.filter((e) => e.enabled !== false) : [];
+  const modules = (entries.length ? entries : [{ generatorId: state.generatorId, params: currentParams() }]).map((e) => {
+    const gen = getGenerator(e.generatorId);
+    return { name: tr(gen.meta.name), variant: tr(variantLabel(gen.meta, { ...defaultParams(gen), ...e.params })) };
+  });
+  return drawingTitle({ designName: designNameNow(), modules, seed: state.globals.seed });
 }
 
 function filenameFields() {
@@ -7330,8 +7355,8 @@ async function downloadSeries(n = 10, btn = null) {
     ctx.fillText(`seed ${t.seed}`, x + cell / 2, y + cell + 18);
   }
   const png = await new Promise((r) => sheet.toBlob(r, 'image/png'));
-  if (png) files.push({ name: 'oversikt.png', data: new Uint8Array(await png.arrayBuffer()) });
   const base = filename('x').replace(/\.x$/, '');
+  if (png) files.push({ name: `${base}_oversikt.png`, data: new Uint8Array(await png.arrayBuffer()) });
   await saveFile(`${base}_serie-${n}.zip`, new Blob([buildZip(files)], { type: 'application/zip' }), 'application/zip');
 }
 
@@ -7387,7 +7412,7 @@ function downloadOther(fmt) {
     return save(`${base}.gcode`, new Blob([exportGcode(layers, paper, { ...opts, layerPause: true })], { type: 'text/plain' }), 'text/plain');
   }
   if (g.exportFormat === 'pdf') {
-    const bytes = exportPDF({ layers, paper, penWidthMm: g.penWidthMm, title: base, drawingOnly: true, background: exportBackground() });
+    const bytes = exportPDF({ layers, paper, penWidthMm: g.penWidthMm, title: titleNow(), drawingOnly: true, background: exportBackground() });
     return save(collector ? `${base}_bare-tegningen.pdf` : `${base}.pdf`, new Blob([bytes], { type: 'application/pdf' }), 'application/pdf');
   }
   if (g.exportFormat === 'hpgl') return save(`${base}.plt`, new Blob([exportHPGL(layers, paper)], { type: 'text/plain' }), 'text/plain');
@@ -7511,7 +7536,7 @@ async function downloadMaker() {
     if (g.makerMachine === 'laser') {
       const { groups, stats } = Maker.laserGroups(layers, { assign: g.laserAssign, cutLayer: g.laserCutLayer });
       if (g.laserFormat === 'dxf') txt(`${base}_laser.dxf`, Maker.groupsToDXF(groups, paper), 'application/dxf');
-      else txt(`${base}_laser.svg`, Maker.groupsToSVG(groups, paper, { title: base }), 'image/svg+xml');
+      else txt(`${base}_laser.svg`, Maker.groupsToSVG(groups, paper, { title: titleNow() }), 'image/svg+xml');
       const msg = [`Laserfil: ${fmt(stats.cut)} kutt (rødt) og ${fmt(stats.score)} riller (blått).`];
       if (stats.openOnCut) msg.push(`${fmt(stats.openOnCut)} åpne linjer ligger på kuttlaget; de kutter bare et snitt, ikke en bit.`);
       if (!stats.cut && g.laserAssign !== 'all-score') msg.push('Ingen lukkede former ble funnet, så ingenting kuttes ut.');
@@ -7522,7 +7547,7 @@ async function downloadMaker() {
       const group = [{ name: 'Kutt', color: '#000000', dxfName: 'KUTT', aci: 7, polylines: paths }];
       if (g.vinylFormat === 'hpgl') txt(`${base}_vinyl.plt`, Maker.pathsToHPGL(paths, paper));
       else if (g.vinylFormat === 'dxf') txt(`${base}_vinyl.dxf`, Maker.groupsToDXF(group, paper), 'application/dxf');
-      else txt(`${base}_vinyl.svg`, Maker.groupsToSVG(group, paper, { strokeMm: 0.1, title: base }), 'image/svg+xml');
+      else txt(`${base}_vinyl.svg`, Maker.groupsToSVG(group, paper, { strokeMm: 0.1, title: titleNow() }), 'image/svg+xml');
       const msg = [`Vinylfil: ${fmt(stats.closed - stats.removedSmall)} lukkede former.`];
       if (stats.removedSmall) msg.push(`${fmt(stats.removedSmall)} små biter er fjernet.`);
       if (g.vinylSource === 'closed' && stats.open) msg.push(`${fmt(stats.open)} åpne linjer er utelatt.`);
@@ -7541,7 +7566,7 @@ async function downloadMaker() {
       const files = [
         { name: `${base}_trykk.png`, data: png },
         { name: `${base}_trykk.svg`, data: print },
-        { name: `${base}_kuttkontur.svg`, data: Maker.groupsToSVG(groups, paper, { title: base }) },
+        { name: `${base}_kuttkontur.svg`, data: Maker.groupsToSVG(groups, paper, { title: titleNow() }) },
       ];
       if (collector) files.forEach((f) => collector.push(f));
       else await saveFile(`${base}_print-and-cut.zip`, new Blob([buildZip(files)], { type: 'application/zip' }), 'application/zip');
@@ -7558,7 +7583,7 @@ async function downloadMaker() {
     if (g.makerMachine === 'silhouette') {
       const asSvg = g.silFormat === 'svg';
       const ext = asSvg ? 'svg' : 'dxf';
-      const write = (groups) => (asSvg ? Maker.groupsToSVG(groups, paper, { strokeMm: 0.1, title: base }) : Maker.groupsToDXF(groups, paper));
+      const write = (groups) => (asSvg ? Maker.groupsToSVG(groups, paper, { strokeMm: 0.1, title: titleNow() }) : Maker.groupsToDXF(groups, paper));
       const mime = asSvg ? 'image/svg+xml' : 'application/dxf';
       const sizeNote = (b) => (b ? `Størrelse: ${fmt(b.w, 1)} × ${fmt(b.h, 1)} mm. Sjekk at målene stemmer i Silhouette Studio etter åpning.` : '');
       if (g.silUse === 'printcut') {
@@ -7611,7 +7636,7 @@ async function downloadMaker() {
       const { groups, stats: st } = g.embFormat === 'svgLines' ? threadLines(layers, opts) : threadShapes(layers, { ...opts, minAreaMm2: g.threadMinAreaMm2, withLines: g.threadOpen, cut: g.threadCut });
       if (g.embFormat === 'svgShapes' && !st.shapes) return makerStatus('Fant ingen lukkede former å fylle. Velg SVG med enkle linjer, eller en tegning med lukkede former.', true);
       if (!st.lines && !st.shapes) return makerStatus('Ingen linjer igjen. Velg mindre luft eller kortere linjer.', true);
-      txt(`${base}_broderi.svg`, threadSVG(groups, paper, { title: base }), 'image/svg+xml');
+      txt(`${base}_broderi.svg`, threadSVG(groups, paper, { title: titleNow() }), 'image/svg+xml');
       const msg = [`Broderi-SVG: ${fmt(st.shapes)} flater, ${fmt(st.lines)} linjer og ${fmt(st.threads)} trådfarger. Stingene lages i broderiprogrammet.`];
       if (st.removedMm >= 10) msg.push(`Fjernet ${fmt(st.removedMm / 1000, 2)} m linje som lå for tett eller var for kort.`);
       if (st.tiny) msg.push(`Fjernet ${fmt(st.tiny)} små flater og hull.`);
@@ -7715,7 +7740,9 @@ function setupForField(preset) {
 
 const MAX_DESIGNS = 6;
 /** Gjelder designfeltet plakaten (flere design) eller kalenderen (ett design)? */
-const designForPoster = () => state.generatorId === 'poster' || (!currentGenerator().meta.usesDesign && enabledStack().some((e) => e.generatorId === 'poster'));
+const designForPoster = () => designHome() === 'poster';
+const designHome = () => (posterIsHome() ? 'poster' : currentGenerator().meta.designWhen || (!currentGenerator().meta.usesDesign && !enabledStack().some((e) => e.generatorId === 'calendar') && enabledStack().some((e) => getGenerator(e.generatorId).meta.designWhen)) ? 'wallpaper' : 'calendar');
+const posterIsHome = () => state.generatorId === 'poster' || (!currentGenerator().meta.usesDesign && enabledStack().some((e) => e.generatorId === 'poster'));
 
 function designTitle(d) {
   const n = d.layers?.reduce((sum, l) => sum + (l.travel ? 0 : l.polylines.length), 0);
@@ -7726,12 +7753,13 @@ function designTitle(d) {
 
 function showDesignFile() {
   const all = allDesigns(calendarDesign), poster = designForPoster();
-  for (const el of document.querySelectorAll('[data-design-for]')) el.hidden = (el.dataset.designFor === 'poster') !== poster;
+  for (const el of document.querySelectorAll('[data-design-for]')) el.hidden = el.dataset.designFor !== designHome();
   document.getElementById('design-input').multiple = poster;
   const name = document.getElementById('design-file-name');
   const named = !poster && all.length > 0;
   name.classList.toggle('no-i18n', named);
   name.textContent = named ? designTitle(all[0])
+    : designHome() === 'wallpaper' ? 'Ingen fil: en ranke vises i stedet'
     : !poster ? 'Ingen fil: kalenderen vises uten design'
     : all.length ? 'Legg til et design til' : 'Ingen fil: plakaten får et ferdig motiv';
   document.getElementById('btn-design-remove').hidden = poster || !all.length;
@@ -7758,6 +7786,7 @@ function storeDesigns(list, { forPoster = designForPoster() } = {}) {
   calendarDesign = first ? { ...first, id: `${first.name}:${Date.now()}:${designCount++}`, more, forPoster } : null;
   saveCalendarDesign(calendarDesign);
   showDesignFile();
+  renderStageNotice();
   scheduleRecompute();
 }
 
@@ -7768,7 +7797,7 @@ function setCalendarDesign(design) {
   const before = poster && calendarDesign?.forPoster ? allDesigns(calendarDesign).map(({ more, ...d }) => d) : [];
   if (before.length >= MAX_DESIGNS) throw new Error('Plakaten har plass til seks design. Fjern ett først.');
   syncActiveLayer();
-  if (!poster) {
+  if (designHome() === 'calendar') {
     const active = currentGenerator().meta.usesDesign;
     const params = active ? currentParams() : enabledStack().find((e) => getGenerator(e.generatorId).meta.usesDesign)?.params;
     if (params && (params.artPlace || 'none') === 'none') {
@@ -8057,7 +8086,7 @@ function buildFontPanel() {
   document.getElementById('btn-hand-close').addEventListener('click', () => (document.getElementById('hand-modal').hidden = true));
   document.getElementById('btn-hand-export').addEventListener('click', () => {
     const { rev, ...data } = handFont;
-    saveFile(new Blob([JSON.stringify(data)], { type: 'application/json' }), 'UrticaOpenDrawing-haandskrift.json');
+    saveFile('UrticaOpenDrawing-haandskrift.json', new Blob([JSON.stringify(data)], { type: 'application/json' }), 'application/json');
   });
   document.getElementById('hand-import').addEventListener('change', async (e) => {
     const f = e.target.files[0];
@@ -8463,7 +8492,7 @@ async function downloadPDF() {
     layers: exportLayers(),
     paper: result.paper,
     penWidthMm: g.penWidthMm,
-    title: `${tr(gen.meta.name)} – seed ${g.seed}`,
+    title: titleNow(),
     subtitle: `${tr('Laget med UrticaOpenDrawing.')} ${tr('Side 2 er vektortegningen.')} ${new Date().toLocaleString(LANG_LOCALES[getLang()])}`,
     sections,
     image,
@@ -8535,7 +8564,7 @@ function notInLink(left) {
   if (stackUsesAudio() && currentAudio && currentAudio.name !== 'demo') out.push('Lyden. Send den ved siden av.');
   if (stackUsesModel() && currentModel) out.push('3D-modellen. Send den ved siden av.');
   if (stackUsesVector() && currentVector) out.push('Tegningen du har lastet opp. Send den ved siden av.');
-  if (stackUsesDesign() && calendarDesign) out.push('Designet i kalenderen. Send det ved siden av.');
+  if (stackUsesDesign() && calendarDesign) out.push(designHome() === 'wallpaper' ? 'Filen med motivet. Send den ved siden av.' : 'Designet i kalenderen. Send det ved siden av.');
   if (currentFontData() && [currentParams(), ...enabledStack().map((e) => e.params)].some((p) => ['uploaded', 'hand'].includes(p.fontStyle))) out.push('Din egen skrift. En innebygd skrift brukes i stedet.');
   if (left.length) out.push('Egne former, viskede streker eller tekster som er for store for en lenke. De blir med i filen.');
   return out;
@@ -9276,7 +9305,7 @@ function bindPresetControls() {
   document.getElementById('btn-preset-export').addEventListener('click', () => {
     const name = sel.value || nameInput.value.trim() || `${state.generatorId}-oppsett`;
     const data = JSON.stringify({ ...currentPreset(), name }, null, 2);
-    saveFile(`${name.replace(/[^\w\-æøåÆØÅ ]+/g, '_')}.json`, new Blob([data], { type: 'application/json' }), 'application/json');
+    saveFile(documentFile('oppsett', sel.value || nameInput.value.trim() || moduleNamesFor(getLang()).get(state.generatorId)?.full || state.generatorId, 'json'), new Blob([data], { type: 'application/json' }), 'application/json');
   });
   document.getElementById('btn-preset-export-all').addEventListener('click', () => {
     if (!listPresets().length) return presetStatus('Ingen lagrede oppsett å eksportere.');
@@ -9462,7 +9491,7 @@ function buildProfileSection() {
     const chosen = sel.value && getProfile(sel.value);
     const p = chosen || makeProfile(name.value.trim() || tr('Min profil'), state.globals);
     const data = JSON.stringify({ type: 'penplotter-profile', version: 1, name: p.name, values: p.values }, null, 2);
-    saveFile(`profil-${p.name.replace(/[^\w\-æøåÆØÅ ]+/g, '_')}.json`, new Blob([data], { type: 'application/json' }), 'application/json');
+    saveFile(documentFile('profil', p.name, 'json'), new Blob([data], { type: 'application/json' }), 'application/json');
   });
   up.addEventListener('change', async () => {
     const file = up.files[0];

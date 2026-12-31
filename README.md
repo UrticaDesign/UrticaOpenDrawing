@@ -57,5 +57,7 @@ GPL-3.0, © 2026 Urtica design.
 
 ## Brukerveiledningen
 
+Som PDF: [norsk](https://github.com/UrticaDesign/UrticaOpenDrawing/blob/main/assets/guide/UrticaOpenDrawing-Brukerveiledning.pdf), [dansk](https://github.com/UrticaDesign/UrticaOpenDrawing/blob/main/assets/guide/UrticaOpenDrawing-Brugervejledning.pdf), [svensk](https://github.com/UrticaDesign/UrticaOpenDrawing/blob/main/assets/guide/UrticaOpenDrawing-Bruksanvisning.pdf), [engelsk](https://github.com/UrticaDesign/UrticaOpenDrawing/blob/main/assets/guide/UrticaOpenDrawing-User-guide.pdf) og [tysk](https://github.com/UrticaDesign/UrticaOpenDrawing/blob/main/assets/guide/UrticaOpenDrawing-Benutzeranleitung.pdf).
+
 Kildene står i `edition/guide/<språk>.md`, med samme oppbygning på alle fem språk. Knappenavn skrives som `[[norsk navn]]` og hentes fra språkfilene.
-Etter en endring: `node tools/build-guide.mjs` (PDF-ene i `assets/guide`), så `node tools/build-sw.mjs`. Skjermbildene lages med `node tools/build-guide-images.mjs shots`.
+Etter en endring: `node tools/build-guide.mjs` (PDF-ene i `assets/guide`, med kopier på de gamle filnavnene så eldre lenker virker), så `node tools/build-sw.mjs`. Skjermbildene lages med `node tools/build-guide-images.mjs shots`.

@@ -1,4 +1,4 @@
-# Bedienungsanleitung
+# Benutzeranleitung
 
 UrticaOpenDrawing enthält Zeichnungen aus alten Büchern und Tafeln, umgewandelt in Linien, die ein Stiftplotter zeichnen kann. Jede Zeichnung ist Strich für Strich nach dem Original nachgezeichnet. Du wählst ein Motiv, bestimmst, wie viele Striche dabei sein sollen, und lädst eine Datei in der richtigen Größe herunter. Alles passiert in deinem Browser.
 

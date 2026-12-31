@@ -1,16 +1,16 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = 'cf2ef8aaac85';
+const VERSION = 'e117cad20e7f';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
-const GUIDE = 'urtica-opendrawing-guide-79a82f25e6a7';
-const GUIDES = ["assets/guide/veiledning-nb.pdf",
-  "assets/guide/vejledning-da.pdf",
-  "assets/guide/guide-en.pdf",
-  "assets/guide/vagledning-sv.pdf",
-  "assets/guide/anleitung-de.pdf"];
+const GUIDE = 'urtica-opendrawing-guide-c0df183c879f';
+const GUIDES = ["assets/guide/UrticaOpenDrawing-Brukerveiledning.pdf",
+  "assets/guide/UrticaOpenDrawing-Brugervejledning.pdf",
+  "assets/guide/UrticaOpenDrawing-User-guide.pdf",
+  "assets/guide/UrticaOpenDrawing-Bruksanvisning.pdf",
+  "assets/guide/UrticaOpenDrawing-Benutzeranleitung.pdf"];
 const FILES = ["./",
   "index.html",
   "style.css",
@@ -60,6 +60,7 @@ const FILES = ["./",
   "core/designCheck.js",
   "core/designVersions.js",
   "core/diceRecipes.js",
+  "core/documentTitle.js",
   "core/download.js",
   "core/echinoParts.js",
   "core/echoRings.js",
@@ -726,7 +727,7 @@ self.addEventListener('install', (e) => {
         GUIDES.map(async (f) => {
           try {
             if (await g.match(f)) return;
-            const res = await fetch(new Request(f + '?v=79a82f25e6a7', { cache: 'reload' }));
+            const res = await fetch(new Request(f + '?v=c0df183c879f', { cache: 'reload' }));
             if (res.ok) await g.put(f, res);
           } catch {
             /* hentes neste gang */
