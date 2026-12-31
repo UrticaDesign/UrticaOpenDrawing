@@ -30,7 +30,7 @@ test('hvert dyr har egne streker, fyller arket uten å gå utenfor og har bilde 
 
 test('hver side i bøkene er lenket, og hver art står i en gruppe', () => {
   const pages = ALGO_CREDITS.insects.filter(([, url]) => url.includes('/page/n'));
-  assert.equal(new Set(pages.map(([, url]) => url)).size, 13); // to sider har to dyr hver
+  assert.equal(new Set(pages.map(([, url]) => url)).size, 25); // flere sider har to dyr eller mer
   assert.deepEqual(VARIANT_GROUPS.insects.flatMap(([, v]) => v).sort(), [...INSECT_KINDS].sort());
 });
 
