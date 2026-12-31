@@ -61,6 +61,7 @@ Tryck på [[Velg hva du vil tegne]] och gå från område till grupp till motiv.
 | Sjöstjärnor, krabbor och alger | [[gen:seaLife]] |
 | Snäckor, musslor och maneter | [[gen:shells]], [[gen:jellyfish]] |
 | Dinosaurier och andra skelett | [[gen:skeletons]] |
+| Hela insekter och spindlar | [[gen:insects]] |
 | Fjärilsvingar och spindelnät | [[gen:wings]], [[gen:spiderWeb]] |
 | Hällristningar och gammalt träsnideri | [[gen:rockArt]], [[gen:woodCarving]] |
 

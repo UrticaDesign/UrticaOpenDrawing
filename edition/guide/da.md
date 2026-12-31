@@ -61,6 +61,7 @@ Tryk på [[Velg hva du vil tegne]], og gå fra område til gruppe til motiv. Ræ
 | Søstjerner, krabber og alger | [[gen:seaLife]] |
 | Muslinger, snegle og gopler | [[gen:shells]], [[gen:jellyfish]] |
 | Dinosaurer og andre skeletter | [[gen:skeletons]] |
+| Hele insekter og edderkopper | [[gen:insects]] |
 | Sommerfuglevinger og edderkoppespind | [[gen:wings]], [[gen:spiderWeb]] |
 | Helleristninger og gammel træskæring | [[gen:rockArt]], [[gen:woodCarving]] |
 

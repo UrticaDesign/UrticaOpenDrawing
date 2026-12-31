@@ -61,6 +61,7 @@ Trykk [[Velg hva du vil tegne]] og gå fra område til gruppe til motiv. Raden �
 | Sjøstjerner, krabber og alger | [[gen:seaLife]] |
 | Skjell, snegler og maneter | [[gen:shells]], [[gen:jellyfish]] |
 | Dinosaurer og andre skjeletter | [[gen:skeletons]] |
+| Hele insekter og edderkopper | [[gen:insects]] |
 | Sommerfuglvinger og edderkoppnett | [[gen:wings]], [[gen:spiderWeb]] |
 | Helleristninger og gammel treskjæring | [[gen:rockArt]], [[gen:woodCarving]] |
 

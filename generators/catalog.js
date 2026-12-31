@@ -44,6 +44,7 @@ export const GROUPS = [
   [
     "Insekter og edderkopper",
     [
+      "insects",
       "wings",
       "spiderWeb"
     ]
@@ -193,6 +194,7 @@ export const NAMES = {
   seaLife: 'Sjøstjerner, havdyr og alger',
   birds: 'Fugler',
   mammals: 'Pattedyr',
+  insects: 'Hele insekter og edderkopper',
   oldPlates: 'Gamle naturplansjer',
   wings: 'Vinger',
   coats: 'Pels',
@@ -384,6 +386,7 @@ export const DESCRIPTIONS = {
   seaLife: 'Sjøstjerner, krabber, sjøkreps, reke og alger fra nordiske farvann, sporet strek for strek fra gamle tegninger.',
   seaUrchins: 'Sjøpiggsvin (kråkeboller), sjøstjerner og slektninger av dem, nålevende og fossile. Regnes ut, eller leses fra et foto.',
   mammals: 'Elg, hjort, rev, ekorn, harer og andre pattedyr, sporet strek for strek fra gamle tresnitt.',
+  insects: 'Humler, biller, tege, øyenstikker og edderkopper (zebraedderkopp, husedderkopp), sporet strek for strek fra gamle bøker.',
   birds: 'Fugler sporet strek for strek fra tresnittene i Yarrells fuglebok, med eller uten omgivelsene.',
   oldPlates: 'Motiver sporet strek for strek fra gamle naturplansjer: Blochs fisker, fiskene fra Cornwall hos Ray og Eytons fugleskjelett.',
   rockArt: 'Helleristninger fra Tegneby i Tanum, sporet fra en gammel gjengivelse.',
