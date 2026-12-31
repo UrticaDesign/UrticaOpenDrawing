@@ -9,13 +9,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
-from skimage import graph
+from skimage import graph, morphology
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'reptiles')]
 import wash  # noqa: E402
 import build  # noqa: E402
-from build import part  # noqa: E402
 from cut import cutout  # noqa: E402
 from ink import cov, darkness, draw, mask  # noqa: E402
 from plates import P  # noqa: E402
@@ -79,17 +78,62 @@ def pen_width(w, h):
 build.pen_width = pen_width
 
 
+# Så mye mørkere enn papiret rundt må en prikk være. Brehms papir er rent, de andre har korn
+FAINT = [.17]
+
+
+def dotted(m, d, Z, w, clean, plain=build.part):
+    """Strekene, og i tillegg de korte strekene og prikkene som er for små til å få en midtlinje. Prikker i en flate er en del av tegningen."""
+    a = plain(m, d, Z, w, clean)
+    done = cov(m.shape, a['lines'] + [q for r in a['dark'] for q in r], (w + 1) * Z)
+    lab, n = ndi.label(m & ~ndi.binary_dilation(done, iterations=max(1, Z // 3)), np.ones((3, 3)))
+    whole, _ = ndi.label(m, np.ones((3, 3)))
+    g = ndi.gaussian_filter(d, .35 * Z)
+    tone = ndi.minimum_filter(ndi.gaussian_filter(d, Z), size=int(7 * Z))
+    group = max(a['groups'], default=-1) + 1
+    for i, at in enumerate(ndi.find_objects(lab), 1):
+        one = lab[at] == i
+        # En rest langs kanten av en strek som alt er tegnet, er ingen egen prikk
+        if one.sum() < .9 * Z * Z or done[at][whole[at] == whole[at][one][0]].any():
+            continue
+        if (g[at][one] - tone[at][one]).max() < FAINT[0]:
+            continue
+        q = np.argwhere(one)[:, ::-1].astype(float)
+        mid = q.mean(0)
+        way = np.linalg.svd(q - mid, full_matrices=False)[2][0]
+        t = (q - mid) @ way
+        half = max((np.ptp(t) - w * Z) / 2, .3 * Z)
+        c = np.array([at[1].start, at[0].start]) + mid
+        a['lines'].append(np.array([c - way * half, c + way * half]))
+        a['groups'].append(group)
+        group += 1
+    return a
+
+
+part = build.part = dotted
+
+
+def chained(M, Z, gap=6):
+    """Stykker som henger på dyret som en kjede: svake følehorn og bein er trykt som korte biter etter hverandre."""
+    bits = morphology.remove_small_objects(M, max_size=int(5 * Z * Z), connectivity=2)
+    lab, n = ndi.label(ndi.distance_transform_edt(~bits) < gap / 2 * Z)
+    big = morphology.remove_small_objects(M, max_size=int(400 * Z * Z), connectivity=2)
+    return bits & (np.bincount(lab[big], minlength=n + 1) > 0)[lab]
+
+
 def trace(k, scans, Z=3):
     o = P[k]
+    FAINT[0] = .1 if o['book'].startswith('brehm') else .17
     shutil.copy(f'{scans}/{o["book"]}_{o["leaf"]}.jpg', f'{scans}/{k}.jpg')
     if o.get('scene'):
+        o['ink'] = {'line': 4, 'c0': .6, 'speck': 1, **o.get('ink', {})}
         at = np.vstack([*o['poly'], *o.get('wings', []), *o.get('strands', [])])
         o.setdefault('pen', pen_width(*np.ptp(at, axis=0)))
         return build.build(k, scans, Z)
     t0 = time.time()
     im = Image.open(f'{scans}/{k}.jpg').convert('RGB').crop(o['box'])
     w = o.get('pen') or pen_width(*im.size)
-    M, d = wash.mask(im, Z, **o['wash']) if 'wash' in o else mask(im, Z, **{'deep': 0, 'line': 3.5, **o.get('ink', {})})
+    M, d = wash.mask(im, Z, **o['wash']) if 'wash' in o else mask(im, Z, **{'deep': 0, 'line': 4, 'c0': .6, 'speck': 1, **o.get('ink', {})})
     if 'wash' in o:
         d = np.clip(1 - d, 0, 1)
     keep = Image.new('L', M.shape[::-1], 0 if 'poly' in o else 1)
@@ -101,7 +145,8 @@ def trace(k, scans, Z=3):
     for a in o.get('erase', []):
         pen.rectangle([v * Z for v in a], fill=0)
     keep = np.asarray(keep) > 0
-    M = wash.tidy(M & keep, Z, far=o.get('far', 9), whole=True)
+    M &= keep
+    M = wash.tidy(M, Z, far=o.get('far', 9), whole=True) | (chained(M, Z) if 'wash' not in o else False)
     D = dict(w=im.width * Z, h=im.height * Z, penPx=round(w * Z, 2), outline=[], animal=part(M, d, Z, w, (9, 1)), ground=dict(lines=[], groups=[], joins=[], dark=[]))
     pickle.dump((im.size, Z, D), open(f'{scans}/{k}.pk3', 'wb'))
     al = [np.asarray(q) / Z for q in D['animal']['lines'] + [q for r in D['animal']['dark'] for q in r]]

@@ -12,3 +12,5 @@
 - Lys pels uten tydelig kant (`wash=dict(peak=.08, …)`): svakere streker tas med, og `far` tar bort korn i papiret rundt dyret.
 
 Trenger numpy, scipy, scikit-image, opencv og Pillow.
+
+- Prikker og korte streker er for små til å få en midtlinje. `dotted` i `trace.py` gir dem en egen kort strek, og `chained` beholder svake følehorn og bein som er trykt som biter etter hverandre. Se alltid på utsnitt av de svakeste delene ved siden av originalen, ikke bare på prosenten uten strek.
