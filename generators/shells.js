@@ -16,7 +16,7 @@ import { SHELL_FANTASIES, SHELL_KINDS, SHELL_MARKS, SHELL_VIEWS, placeShell, she
 const LABELS = {
   tracedScallop: 'Stort kamskjell (Pecten maximus)', tracedQueen: 'Harpeskjell (Aequipecten opercularis)', tracedCockle: 'Saueskjell (Cerastoderma edule): hjerteskjell med ribber', tracedMussel: 'Blåskjell (Mytilus edulis)',
   tracedOyster: 'Østers (Ostrea edulis)', tracedCyprine: 'Kuskjell (Arctica islandica)', tracedRazor: 'Slireskjell (Ensis siliqua): langt og smalt knivskjell', tracedGaper: 'Vanlig sandskjell (Mya arenaria)', tracedPearlmussel: 'Elvemusling (Margaritifera margaritifera): lever i elver',
-  tracedLimpet: 'Albusnegl (Patella vulgata): albueskjell, sett ovenfra', tracedOrmer: 'Øresnegl (Haliotis tuberculata): flat, med en rad hull', tracedWhelk: 'Kongsnegl (Buccinum undatum)', tracedRedwhelk: 'Neptunea antiqua: stor havsnegl',
+  tracedLimpet: 'Albusnegl (Patella vulgata): albueskjell, sett ovenfra', tracedOrmer: 'Øresnegl (Haliotis tuberculata): flat, med en rad hull', tracedWhelk: 'Kongsnegl (Buccinum undatum)', tracedRedwhelk: 'Havsnegl (Neptunea antiqua): stor',
   tracedPeriwinkle: 'Storstrandsnegl (Littorina littorea)', tracedDogwhelk: 'Purpursnegl (Nucella lapillus)', tracedTower: 'Tårnsnegl (Turritellinella tricarinata)', tracedWentletrap: 'Trappesnegl (Epitonium clathrus)', tracedPelican: 'Pelikanfotsnegl (Aporrhais pespelecani)', tracedTopshell: 'Storkjeglesnegl (Calliostoma zizyphinum)',
   tracedSnail: 'Vinbergsnegl (Helix pomatia)', tracedGardensnail: 'Flekkbåndsnegl (Cornu aspersum): lever i hager', tracedPondsnail: 'Stordamsnegl (Lymnaea stagnalis): lever i dammer', tracedRamshorn: 'Storskivesnegl (Planorbarius corneus): flat ferskvannssnegl',
   tracedMixed: 'Ulike skjell og snegler på samme ark',

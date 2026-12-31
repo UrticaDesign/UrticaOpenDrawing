@@ -48,7 +48,7 @@ Das Feld [[Om tegningen]] sagt, woher die Zeichnung stammt und wer sie gemacht h
 
 ### Eine Zeichnung finden {#finn}
 
-Drücke auf [[Velg hva du vil tegne]] und gehe vom Bereich zur Gruppe zum Motiv. Die Zeile oben zeigt, wo du bist. Du kannst auch auf 🔍 drücken und nach einer Art suchen, zum Beispiel „Uhu“. Der heutige und der lateinische Name funktionieren beide.
+Drücke auf [[Velg hva du vil tegne]] und gehe vom Bereich zur Gruppe zum Motiv. Die Zeile oben zeigt, wo du bist. Du kannst auch auf 🔍 drücken und nach einer Art suchen, zum Beispiel „Uhu“. Der heutige lateinische Name steht in Klammern hinter dem Artnamen, und die Suche findet beide.
 
 | Du möchtest | Wähle |
 |---|---|

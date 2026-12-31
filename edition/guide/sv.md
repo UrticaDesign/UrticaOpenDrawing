@@ -48,7 +48,7 @@ Rutan [[Om tegningen]] berättar var teckningen kommer ifrån, vem som gjorde de
 
 ### Hitta en teckning {#finn}
 
-Tryck på [[Velg hva du vil tegne]] och gå från område till grupp till motiv. Raden högst upp visar var du är. Du kan också trycka på 🔍 och söka efter en art, till exempel ”berguv”. Både dagens namn och det latinska namnet fungerar.
+Tryck på [[Velg hva du vil tegne]] och gå från område till grupp till motiv. Raden högst upp visar var du är. Du kan också trycka på 🔍 och söka efter en art, till exempel ”berguv”. Dagens latinska namn står inom parentes efter artnamnet, och båda namnen fungerar i sökningen.
 
 | Du vill ha | Välj |
 |---|---|

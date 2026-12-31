@@ -99,5 +99,33 @@ export const WORDS = [
     ['Behold forrige tegning som lag når du bytter', 'Behold forrige tegning som lag, når du skifter', 'Keep the previous drawing as a layer when switching', 'Behåll föregående teckning som lager när du byter', 'Vorherige Zeichnung beim Wechseln als Ebene behalten']],
 ];
 
+/**
+ * Artsnavn der navnet på språket skal stå først og dagens latinske navn i parentes (Urtica 31. des.): [norsk tekst i UrticaOpenPlot, [norsk, dansk, engelsk, svensk, tysk]].
+ * null: uendret. Har arten ikke noe navn i bruk på språket, brukes navnet på gruppen den hører til.
+ */
+export const RELABEL = [
+  ['Archaeopteryx siemensii (urfugl)', ['Urfugl (Archaeopteryx siemensii)', 'Urfugl (Archaeopteryx siemensii)', 'Archaeopteryx (Archaeopteryx siemensii): early bird', 'Urfågel (Archaeopteryx siemensii)', 'Urvogel (Archaeopteryx siemensii)']],
+  ['Triceratops prorsus (dinosaur)', ['Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaur', 'Triceratops (Triceratops prorsus): dinosaurie', 'Triceratops (Triceratops prorsus): Dinosaurier']],
+  ['Stegosaurus ungulatus (dinosaur)', ['Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaur', 'Stegosaurus (Stegosaurus ungulatus): dinosaurie', 'Stegosaurus (Stegosaurus ungulatus): Dinosaurier']],
+  ['Tyrannosaurus rex (dinosaur)', ['Tyrannosaurus (Tyrannosaurus rex): dinosaur', 'Tyrannosaurus (Tyrannosaurus rex): dinosaur', 'Tyrannosaurus (Tyrannosaurus rex): dinosaur', 'Tyrannosaurus (Tyrannosaurus rex): dinosaurie', 'Tyrannosaurus (Tyrannosaurus rex): Dinosaurier']],
+  ['Brontosaurus excelsus (dinosaur)', ['Brontosaurus (Brontosaurus excelsus): dinosaur', 'Brontosaurus (Brontosaurus excelsus): dinosaur', 'Brontosaurus (Brontosaurus excelsus): dinosaur', 'Brontosaurus (Brontosaurus excelsus): dinosaurie', 'Brontosaurus (Brontosaurus excelsus): Dinosaurier']],
+  ['Iguanodon bernissartensis (dinosaur)', ['Iguanodon (Iguanodon bernissartensis): dinosaur', 'Iguanodon (Iguanodon bernissartensis): dinosaur', 'Iguanodon (Iguanodon bernissartensis): dinosaur', 'Iguanodon (Iguanodon bernissartensis): dinosaurie', 'Iguanodon (Iguanodon bernissartensis): Dinosaurier']],
+  ['Compsognathus longipes (dinosaur)', ['Compsognathus (Compsognathus longipes): dinosaur', 'Compsognathus (Compsognathus longipes): dinosaur', 'Compsognathus (Compsognathus longipes): dinosaur', 'Compsognathus (Compsognathus longipes): dinosaurie', 'Compsognathus (Compsognathus longipes): Dinosaurier']],
+  ['Scelidosaurus harrisonii (dinosaur)', ['Scelidosaurus (Scelidosaurus harrisonii): dinosaur', 'Scelidosaurus (Scelidosaurus harrisonii): dinosaur', 'Scelidosaurus (Scelidosaurus harrisonii): dinosaur', 'Scelidosaurus (Scelidosaurus harrisonii): dinosaurie', 'Scelidosaurus (Scelidosaurus harrisonii): Dinosaurier']],
+  ['Hypsilophodon foxii (dinosaur)', ['Hypsilophodon (Hypsilophodon foxii): dinosaur', 'Hypsilophodon (Hypsilophodon foxii): dinosaur', 'Hypsilophodon (Hypsilophodon foxii): dinosaur', 'Hypsilophodon (Hypsilophodon foxii): dinosaurie', 'Hypsilophodon (Hypsilophodon foxii): Dinosaurier']],
+  ['Ichthyosaurus communis (fiskeøgle)', ['Fiskeøgle (Ichthyosaurus communis)', 'Fiskeøgle (Ichthyosaurus communis)', 'Ichthyosaur (Ichthyosaurus communis)', 'Fisködla (Ichthyosaurus communis)', 'Fischsaurier (Ichthyosaurus communis)']],
+  ['Flygeagame (Draco volans)', [null, 'Firben (Draco volans)', null, 'Ödla (Draco volans)', null]],
+  ['Selene setapinnis (fisk)', ['Fisk (Selene setapinnis)', null, null, 'Fisk (Selene setapinnis)', 'Fisch (Selene setapinnis)']],
+  ['Megalops cyprinoides: Bloch, plansje 403', ['Fisk (Megalops cyprinoides): Bloch, plansje 403', 'Fisk (Megalops cyprinoides): Bloch, planche 403', null, 'Fisk (Megalops cyprinoides): Bloch, plansch 403', null]],
+  ['Caranx hippos: Bloch, plansje 340', ['Fisk (Caranx hippos): Bloch, plansje 340', 'Fisk (Caranx hippos): Bloch, planche 340', null, 'Fisk (Caranx hippos): Bloch, plansch 340', null]],
+  ['Bagre bagre: Bloch, plansje 365', ['Malle (Bagre bagre): Bloch, plansje 365', 'Malle (Bagre bagre): Bloch, planche 365', null, 'Mal (Bagre bagre): Bloch, plansch 365', 'Wels (Bagre bagre): Bloch, Tafel 365']],
+  ['Stripet multe (Mugil cephalus): Bloch, plansje 396', [null, null, null, 'Multe (Mugil cephalus): Bloch, plansch 396', null]],
+  ['Øresnegl (Haliotis tuberculata): flat, med en rad hull', [null, null, null, 'Snäcka (Haliotis tuberculata): platt, med en rad hål', null]],
+  ['Neptunea antiqua: stor havsnegl', ['Havsnegl (Neptunea antiqua): stor', null, null, null, null]],
+  ['Kronemanet', [null, 'Gople', null, 'Manet', null]],
+  ['Dione: vingeribber, sporet etter Holland (1898)', ['Sommerfugl (Dione): vingeribber, sporet etter Holland (1898)', 'Sommerfugl (Dione): vingeribber, sporet efter Holland (1898)', 'Butterfly (Dione): wing veins, traced from Holland (1898)', 'Fjäril (Dione): vingribbor, spårade efter Holland (1898)', 'Schmetterling (Dione): Flügeladern, nachgezeichnet nach Holland (1898)']],
+  ['Mecynogea lemniscata: kuppelnett, sporet etter McCook (1889)', ['Edderkopp (Mecynogea lemniscata): kuppelnett, sporet etter McCook (1889)', 'Edderkop (Mecynogea lemniscata): kuppelspind, sporet efter McCook (1889)', null, 'Spindel (Mecynogea lemniscata): kupolnät, kalkerat efter McCook (1889)', 'Spinne (Mecynogea lemniscata): Kuppelnetz, nachgezeichnet nach McCook (1889)']],
+];
+
 /** Størrelsen på offline-filen i MB, slik den står på nedlastingsknappen (tests/offline.test.js sier fra når den er feil). */
 export const OFFLINE_MB = 73;

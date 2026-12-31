@@ -48,7 +48,7 @@ Boksen [[Om tegningen]] fortæller, hvor tegningen kommer fra, hvem der lavede d
 
 ### Find en tegning {#finn}
 
-Tryk på [[Velg hva du vil tegne]], og gå fra område til gruppe til motiv. Rækken øverst viser, hvor du er. Du kan også trykke på 🔍 og søge efter en art, for eksempel «stor hornugle». Både nutidens navn og det latinske navn virker.
+Tryk på [[Velg hva du vil tegne]], og gå fra område til gruppe til motiv. Rækken øverst viser, hvor du er. Du kan også trykke på 🔍 og søge efter en art, for eksempel «stor hornugle». Nutidens latinske navn står i parentes efter artsnavnet, og begge navne virker i søgningen.
 
 | Du vil have | Vælg |
 |---|---|
