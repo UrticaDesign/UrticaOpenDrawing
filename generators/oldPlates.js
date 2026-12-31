@@ -18,7 +18,7 @@ export const PLATE_MOTIFS = [
   'rayKitt', 'rayWhiff', 'rayGoldsinny', 'rayCook', 'rayComber', 'rayPoorCod', 'rayForkbeard', 'rayTadpoleFish', 'rayRockling', 'rayShanny', 'rayGurnard', 'raySandeel', 'limosa',
 ];
 // Dataene hentes først når motivet velges, så det feltene trenger å vite på forhånd, står her (vokter: tests/oldPlates.test.js)
-const NO_OUTLINE = new Set(PLATE_MOTIFS.filter((m) => m.startsWith('ray') || m === 'limosa'));
+const NO_OUTLINE = new Set(PLATE_MOTIFS.filter((m) => m.startsWith('ray') || ['limosa', 'anarhichas', 'cyclopterus'].includes(m)));
 const HAS_TONE = new Set(['limosa']);
 export const hasPlateOutline = (motif) => PLATE_MOTIFS.includes(motif) && !NO_OUTLINE.has(motif);
 export const hasPlateTone = (motif) => HAS_TONE.has(motif);
