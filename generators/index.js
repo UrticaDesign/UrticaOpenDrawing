@@ -7,6 +7,7 @@ import { DICE_RECIPES } from '../core/diceRecipes.js';
 import { CLOSE_GAPS_PARAM, GAP_MM, GAP_TOOLS } from '../core/closeGaps.js';
 import * as poster from './poster.js';
 import * as penTest from './penTest.js';
+import * as reptiles from './reptiles.js';
 
 import { WIDER_RANGES, widen } from '../core/ranges.js';
 
@@ -38,7 +39,7 @@ const RULES = {
   rockArt: { key: "figure", keep: /^tegneby$/, fixed: ["source"] },
   woodCarving: { key: "carving", keep: /^(meyer|salin)/, fixed: ["source"] },
 };
-export const GENERATORS = [birds, mammals, insects, nettles, wildPlants, leafVeins, ferns, seedHeads, seaLife, oldPlates, shells, jellyfish, skeletons, wings, spiderWeb, rockArt, woodCarving, poster, penTest].map((g) => onlyTraced(g, RULES[g.meta.id]));
+export const GENERATORS = [birds, mammals, reptiles, insects, nettles, wildPlants, leafVeins, ferns, seedHeads, seaLife, oldPlates, shells, jellyfish, skeletons, wings, spiderWeb, rockArt, woodCarving, poster, penTest].map((g) => onlyTraced(g, RULES[g.meta.id]));
 fitRecipes(DICE_RECIPES, GENERATORS, RULES);
 for (const g of GENERATORS) widen(g.meta.params, WIDER_RANGES[g.meta.id]);
 // Presise visningsnavn fra katalogen

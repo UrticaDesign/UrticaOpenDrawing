@@ -180,3 +180,16 @@ export function variantParams(meta, params, v) {
   }
   return next;
 }
+
+// Lagt til fra edition/own/
+function addGroup(id, name, values) {
+  const list = (VARIANT_GROUPS[id] ??= []), old = list.find(([n]) => n === name);
+  if (old) old[1].push(...values);
+  else list.push([name, values]);
+}
+VARIANTS.reptiles = "species";
+addGroup('reptiles', "Frosker og padder", ["frog","toad","natterjack","edible","treefrog"]);
+addGroup('reptiles', "Salamandere", ["newt","smoothnewt","palmate","firesalamander"]);
+addGroup('reptiles', "Øgler", ["sand","viviparous","slowworm"]);
+addGroup('reptiles', "Slanger", ["adder","grass","smoothsnake"]);
+addGroup('reptiles', "Skilpadder", ["pondturtle","tortoise","hawksbill","leather"]);

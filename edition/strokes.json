@@ -874,6 +874,82 @@
   "code": "93568986b6c7f2f4",
   "text": "3871542ae0673d7c"
  },
+ "reptiles/adder": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "bd1a550e77c1b3f9"
+ },
+ "reptiles/edible": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "e451fde196c8964b"
+ },
+ "reptiles/firesalamander": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "e137a532a2649498"
+ },
+ "reptiles/frog": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "e05bd611408ab3b1"
+ },
+ "reptiles/grass": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "7cd9fab2e21e589c"
+ },
+ "reptiles/hawksbill": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "457d95143c9b0a71"
+ },
+ "reptiles/leather": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "2250038a13b4f20e"
+ },
+ "reptiles/natterjack": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "0b24544bf30c91dd"
+ },
+ "reptiles/newt": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "0ed46a076338f062"
+ },
+ "reptiles/palmate": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "caaf68427d25e755"
+ },
+ "reptiles/pondturtle": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "663872403b98e96a"
+ },
+ "reptiles/sand": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "f8630174324262bf"
+ },
+ "reptiles/slowworm": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "22b4c6da301bb7b3"
+ },
+ "reptiles/smoothnewt": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "9709316a1b4ee93e"
+ },
+ "reptiles/smoothsnake": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "f084ec33d2fd4f2b"
+ },
+ "reptiles/toad": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "d018e7b100bf801d"
+ },
+ "reptiles/tortoise": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "cf77b188727aa184"
+ },
+ "reptiles/treefrog": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "35d5859802a46ebd"
+ },
+ "reptiles/viviparous": {
+  "head": "// Laget av tools/reptiles/export.py",
+  "code": "96008854629a505d"
+ },
  "rockPlates/tegneby": {
   "head": "// core/rockPlates/tegneby.js\n// Laget av tools/build_rock_plate.py. Endres ikke for hånd.",
   "code": "5878b66eaa4ffe4a",

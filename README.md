@@ -1,6 +1,6 @@
 # UrticaOpenDrawing
 
-Tegninger for penplotter, sporet strek for strek fra gamle bøker og plansjer: fugler, planter, skjell, havdyr, pattedyr, skjeletter og helleristninger. Velg en tegning, juster den og last ned en plotteklar SVG i millimeter. Programmet kjører i nettleseren, på norsk, dansk, engelsk, svensk og tysk.
+Tegninger for penplotter, sporet strek for strek fra gamle bøker og plansjer: fugler, planter, skjell, havdyr, pattedyr, frosker, øgler, slanger, skjeletter og helleristninger. Velg en tegning, juster den og last ned en plotteklar SVG i millimeter. Programmet kjører i nettleseren, på norsk, dansk, engelsk, svensk og tysk.
 
 Mønstre, kart og foto til tegning finnes i søsterprogrammet [UrticaOpenPlot](https://urticadesign.github.io/UrticaOpenPlot/).
 
@@ -13,6 +13,7 @@ Motoren (penner, papir, nedlasting, språk) og de sporede tegningene hentes fra 
 | Fil | Innhold |
 |---|---|
 | `edition/config.mjs` | hvilke tegninger som er med, gruppene i velgeren og egne tekster |
+| `edition/own/<tema>.mjs` | nye tegninger som bare finnes her, med navn, kilder og grupper. En fil per tema, forklart i `edition/own.mjs` |
 | `edition/edition.js` | tar bort valgene som ikke er sporet fra gamle bilder |
 | `edition/firstVisit.js` | henter språk, penner og papir fra UrticaOpenPlot første gang |
 | `edition/strokePack.js`, `edition/strokeFiles.js` | pakker, leser og pakker ut strekene |
@@ -24,6 +25,17 @@ Filene i listen skal ikke rettes her. Rett dem i UrticaOpenPlot og hent på nytt
 node tools/sync-engine.mjs --from=../UrticaOpenPlot
 npm test
 ```
+
+## Legge til en ny tegning
+
+Nye tegninger legges rett inn her, ikke i UrticaOpenPlot. `edition/own/reptiles.mjs` er et eksempel.
+
+1. Legg verktøyet i `generators/`, eventuell hjelpekode i `core/` og strekene i `core/<mappe>/<motiv>.js`.
+2. Skriv `edition/own/<tema>.mjs` med navn på fem språk, latinske navn, kilder med lenke, grupper og listen over filene. Temaet kan også legge arter til et verktøy som finnes fra før.
+3. Kjør `node tools/pack-traced.mjs`. Se etter flekker i bakgrunnen med `node tools/clean-traces.mjs <mappe>/<motiv> --places`, og ta dem bort med `--write` (en ny mappe legges til i `FOLDERS` i skriptet). Hent så motoren på nytt (over), og lag bildene med `node tools/build-guide-images.mjs thumbs only=<id>` og `variants missing`.
+4. Bygg veiledningen, kjør `node tools/build-sw.mjs` og `npm test`.
+
+Skal en kopiert fil være annerledes her, legges den i `edition/own/` på samme sti. Da brukes den i stedet for den fra UrticaOpenPlot.
 
 ## Strekene ligger pakket
 

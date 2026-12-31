@@ -968,3 +968,31 @@ export const DATA_CREDITS = [
 export function creditsFor(id) {
   return ALGO_CREDITS[id] || [];
 }
+
+// Lagt til fra edition/own/
+(ALGO_CREDITS.reptiles ??= []).push(
+  ["Thomas Bell: «A History of British Reptiles» (1839), skannet for Internet Archive. Opphavsretten er utløpt. Strekene er sporet strek for strek fra skannene av tresnittene, og et lite bilde av hver original følger med programmet.","https://archive.org/details/historyofbritish1839bell"],
+  ["Bildet av vanlig frosk i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n109/mode/1up"],
+  ["Bildet av nordpadde i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n130/mode/1up"],
+  ["Bildet av strandpadde i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n141/mode/1up"],
+  ["Bildet av hybridfrosk i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n129/mode/1up"],
+  ["Bildet av storsalamander i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n144/mode/1up"],
+  ["Bildet av sandfirfisle i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n42/mode/1up"],
+  ["Bildet av nordfirfisle i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n57/mode/1up"],
+  ["Bildet av stålorm i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n64/mode/1up"],
+  ["Bildet av hoggorm i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n92/mode/1up"],
+  ["Bildet av buorm i Internet Archive. Boken kaller den Natrix torquata. Buormene i Storbritannia regnes siden 2017 som en egen art, Natrix helvetica. Den har mørke striper på sidene. Buormen i Norden er Natrix natrix.","https://archive.org/details/historyofbritish1839bell/page/n72/mode/1up"],
+  ["Bildet av karett i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n26/mode/1up"],
+  ["Bildet av havlærskilpadde i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n36/mode/1up"],
+  ["Thomas Bell: «A History of British Reptiles», 2. utgave (1849), skannet for Internet Archive. Opphavsretten er utløpt. Småsalamander og trådsalamander er sporet fra denne utgaven.","https://archive.org/details/historyofbritish1849bell"],
+  ["Bildet av småsalamander i Internet Archive.","https://archive.org/details/historyofbritish1849bell/page/n172/mode/1up"],
+  ["Bildet av trådsalamander i Internet Archive.","https://archive.org/details/historyofbritish1849bell/page/n183/mode/1up"],
+  ["Alfred Brehm: «Brehms Tierleben», 3. utgave, bind 7 (1892), skannet for Internet Archive. Opphavsretten er utløpt. Løvfrosk, ildsalamander, slettsnok, europeisk kjerrskilpadde og gresk landskilpadde er sporet strek for strek fra skannene av tresnittene.","https://archive.org/details/brehmstierlebena71892breh"],
+  ["Bildet av løvfrosk i Internet Archive.","https://archive.org/details/brehmstierlebena71892breh/page/n781/mode/1up"],
+  ["Bildet av ildsalamander i Internet Archive.","https://archive.org/details/brehmstierlebena71892breh/page/n812/mode/1up"],
+  ["Bildet av slettsnok i Internet Archive.","https://archive.org/details/brehmstierlebena71892breh/page/n319/mode/1up"],
+  ["Bildet av europeisk kjerrskilpadde i Internet Archive.","https://archive.org/details/brehmstierlebena71892breh/page/n622/mode/1up"],
+  ["Bildet av gresk landskilpadde i Internet Archive. Boken kaller den Testudo graeca, men beskriver et delt skjold over halen, som er kjennetegnet på arten som i dag heter Testudo hermanni.","https://archive.org/details/brehmstierlebena71892breh/page/n647/mode/1up"],
+  ["Store norske leksikon: amfibier og krypdyr i Norge. Fakta: norske navn på artene.","https://snl.no/Amfibier_og_krypdyr_i_Norge"],
+  ["Store norske leksikon: buorm. Fakta: den vestlige buormen er en egen art.","https://snl.no/buorm"],
+);

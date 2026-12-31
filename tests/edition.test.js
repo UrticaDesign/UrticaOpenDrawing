@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { TOOLS, HELPERS, TEXTS } from '../edition/config.mjs';
+import { TOOLS as FROM_PLOT, HELPERS, TEXTS } from '../edition/config.mjs';
+import { withOwnTools, ownTexts } from '../edition/own.mjs';
 import { GENERATORS, getGenerator, defaultParams } from '../generators/index.js';
 import { copyFromPlot } from '../generators/firstVisit.js';
 import { THEMES, GROUPS } from '../generators/catalog.js';
@@ -12,6 +13,7 @@ import { variantLists } from '../core/variants.js';
 import { VARIANT_THUMBS } from '../core/variantThumbs.js';
 import { t } from '../core/i18n.js';
 
+const TOOLS = withOwnTools(FROM_PLOT);
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
 const files = JSON.parse(read('edition/engine.json')).files;
@@ -83,7 +85,7 @@ test('språk og penner hentes fra UrticaOpenPlot én gang, uten å endre noe der
 
 test('lenken til UrticaOpenPlot og de egne tekstene er på fem språk', () => {
   assert.match(read('index.html'), /class="muted sister-link">[^<]+<a href="https:\/\/urticadesign\.github\.io\/UrticaOpenPlot\/"/);
-  for (const [nb, da, en, sv, de] of TEXTS) for (const [l, x] of Object.entries({ da, en, sv, de })) assert.equal(t(nb, l), x);
+  for (const [nb, da, en, sv, de] of [...TEXTS, ...ownTexts()]) for (const [l, x] of Object.entries({ da, en, sv, de })) assert.equal(t(nb, l), x);
 });
 
 test('sw.js er laget på nytt etter siste endring', () => {

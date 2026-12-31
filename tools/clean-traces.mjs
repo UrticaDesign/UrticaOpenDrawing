@@ -27,6 +27,7 @@ const FAR = 6; // omriss lenger fra strekene enn dette følger ikke motivet (bar
 
 /** Biter som hører til motivet selv om regelen peker på dem: { motiv: [[x, y], …] }, midt i biten. */
 export const KEEP = {
+  'reptiles/edible': [[4, 396]], // strek ytterst ved en tå
   'plantPlates/lotusLindman': [[72, 870]], // frøet i naturlig størrelse
   'seaPlates/cladophora': [[321, 51], [166, 133], [57, 155], [53, 145]], // ytterste spisser på algen
   'seaPlates/corallina': [[261, 88]],
@@ -61,7 +62,7 @@ export const OUTLINE = {
 };
 
 /** Mappene som renses. Bladene har bare streker innenfor omrisset, og helleristningene er figurer som skal stå hver for seg. */
-export const FOLDERS = ['birds', 'carvingPlates', 'insects', 'jellyfishPlates', 'mammals', 'plantPlates', 'plates', 'seaPlates', 'shellPlates', 'skeletonPlates'];
+export const FOLDERS = ['reptiles', 'birds', 'carvingPlates', 'insects', 'jellyfishPlates', 'mammals', 'plantPlates', 'plates', 'seaPlates', 'shellPlates', 'skeletonPlates'];
 
 // --- Pakkingen, som i core/tracedPlate.js og core/seaPlates.js ---
 const SIGNS = Array.from({ length: 94 }, (_, i) => String.fromCharCode(33 + i)).filter((c) => !'\'"\\`$<'.includes(c)).slice(0, 88);
