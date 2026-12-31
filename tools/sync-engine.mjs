@@ -6,11 +6,13 @@
 // Hver tilpasning under må treffe nøyaktig. Er noe endret i UrticaOpenPlot, stopper skriptet og sier hvilken det gjelder.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { NAME, SISTER, TOOLS as FROM_PLOT, HELPERS, NOT_HERE, GROUPS as BASE_GROUPS, THEMES as BASE_THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, RELABEL, OFFLINE_MB } from '../edition/config.mjs';
 import { OVERLAY, ownFile, ownFolders, withOwnTools, withOwnGroups, ownCode, ownTexts } from '../edition/own.mjs';
-import { packFile, codeOf, readList, writeList } from './pack-traced.mjs';
+import { packFile, readData, codeOf, readList, writeList } from './pack-traced.mjs';
+import { cleanPlate, FOLDERS as CLEANED } from './clean-traces.mjs';
 import { unpackStrokes } from '../edition/strokePack.js';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -96,6 +98,13 @@ all('assets/variants', (f) => kept.includes(path.basename(f, '.webp')));
 all('docs/guide/thumbs', (f) => kept.includes(path.parse(f).name));
 all('tools/offline-install');
 for (const f of fs.readdirSync(path.join(root, 'edition/thumbs'))) out.set(`docs/guide/thumbs/${f}`, fs.readFileSync(path.join(root, 'edition/thumbs', f)));
+// Egne ark med små bilder, der motivene ser annerledes ut her. items.json sier hvilke varianter arket viser
+const ownSheets = JSON.parse(fs.readFileSync(path.join(root, 'edition/variants/items.json'), 'utf8'));
+const { VARIANT_THUMBS } = await import(pathToFileURL(path.join(from, 'core/variantThumbs.js')).href);
+for (const [id, items] of Object.entries(ownSheets)) {
+  if (JSON.stringify(VARIANT_THUMBS[id]?.items) === JSON.stringify(items)) out.set(`assets/variants/${id}.webp`, fs.readFileSync(path.join(root, 'edition/variants', `${id}.webp`)));
+  else console.warn(`${id}: variantene er endret. Lag arket i edition/variants på nytt (tools/build-guide-images.mjs variants only=${id})`);
+}
 for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/build-guide.mjs', 'tools/build-guide-images.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js', 'tests/insects.test.js', 'tests/guide.test.js'])
   if (has(f)) out.set(f, src(f));
 if (has('assets/urtica-design-logo.png')) out.set('assets/urtica-design-logo.png', fs.readFileSync(path.join(from, 'assets/urtica-design-logo.png')));
@@ -284,14 +293,21 @@ patch(BO, "`${packedBlock('pp-app', both)}\\n<script>\\n${extras}", "`${strokeBl
 patch('tools/build-sw.mjs', /const tracedDirs = \[.*\];/, `const tracedDirs = ${JSON.stringify([...FOLDERS].map((f) => `core/${f}`))};`);
 patch('tests/tracedAll.js', "import { GENERATORS }", "import './strokeFiles.js';\nimport fs from 'node:fs';\nimport { GENERATORS }");
 out.set('tests/tracedAll.js', out.get('tests/tracedAll.js') + "for (const d of ['carvingPlates', 'rockPlates']) for (const f of fs.readdirSync(new URL(`../core/${d}`, import.meta.url))) await loadTraced(d, f.slice(0, -4));\n");
+// Omrisset av disse to fulgte flekker i papiret, ikke fisken. Alt er tatt bort under, så valget av omriss vises ikke
+patch('generators/oldPlates.js', "m.startsWith('ray') || m === 'limosa'", "m.startsWith('ray') || ['limosa', 'anarhichas', 'cyclopterus'].includes(m)");
+// Smårester i bakgrunnen tas bort før strekene pakkes (tools/clean-traces.mjs).
 // En fil som er pakket før og har det samme innholdet, pakkes ikke på nytt
 const packed = readList(), strokes = {};
 for (const [name, info] of Object.entries(packed)) if (ownFile(`core/${name}.bin`)) strokes[name] = info;
 for (const d of FOLDERS) all(`core/${d}`);
-for (const [f, s] of [...out]) {
+let cleaned = 0;
+for (const [f, raw] of [...out]) {
   const name = /^core\/(\w+\/\w+)\.js$/.exec(f)?.[1];
   if (!name || !FOLDERS.has(name.split('/')[0])) continue;
   out.delete(f);
+  const clean = CLEANED.includes(name.split('/')[0]) ? cleanPlate(name, raw, (await readData(raw)).data) : { text: raw, lines: 0 };
+  const s = clean.text;
+  cleaned += clean.lines;
   const text = crypto.createHash('sha256').update(s).digest('hex').slice(0, 16), bin = path.join(root, 'core', name + '.bin');
   if (packed[name]?.text === text && fs.existsSync(bin) && codeOf(unpackStrokes(fs.readFileSync(bin))) === packed[name].code) {
     out.set(`core/${name}.bin`, fs.readFileSync(bin));
@@ -302,6 +318,7 @@ for (const [f, s] of [...out]) {
     strokes[name] = { head, code, text };
   }
 }
+console.log(`${cleaned} smårester tatt bort fra bakgrunnen`);
 
 // 9. Skriv: ta bort det som ble kopiert sist, og legg inn det nye. Egne filer på sin vanlige plass røres ikke
 for (const f of [...out.keys()]) if (ownFile(f)) out.delete(f);
