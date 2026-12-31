@@ -81,7 +81,7 @@ all('assets/variants', (f) => kept.includes(path.basename(f, '.webp')));
 all('docs/guide/thumbs', (f) => kept.includes(path.parse(f).name));
 all('tools/offline-install');
 for (const f of fs.readdirSync(path.join(root, 'edition/thumbs'))) out.set(`docs/guide/thumbs/${f}`, fs.readFileSync(path.join(root, 'edition/thumbs', f)));
-for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/build-guide.mjs', 'tools/build-guide-images.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js', 'tests/guide.test.js'])
+for (const f of ['index.html', 'style.css', 'feedback.config.js', 'manifest.webmanifest', 'LICENSE', 'tools/csp.mjs', 'tools/build-sw.mjs', 'tools/build-offline.mjs', 'tools/build-guide.mjs', 'tools/build-guide-images.mjs', 'tools/offline-unpack.js', '.github/workflows/nettside.yml', 'tests/offline.test.js', 'tests/offlineFile.js', 'tests/tracedAll.js', 'tests/i18n.test.js', 'tests/insects.test.js', 'tests/guide.test.js'])
   if (has(f)) out.set(f, src(f));
 if (has('assets/urtica-design-logo.png')) out.set('assets/urtica-design-logo.png', fs.readFileSync(path.join(from, 'assets/urtica-design-logo.png')));
 

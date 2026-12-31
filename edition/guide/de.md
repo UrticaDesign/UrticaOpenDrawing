@@ -61,6 +61,7 @@ Drücke auf [[Velg hva du vil tegne]] und gehe vom Bereich zur Gruppe zum Motiv.
 | Seesterne, Krabben und Algen | [[gen:seaLife]] |
 | Muscheln, Schnecken und Quallen | [[gen:shells]], [[gen:jellyfish]] |
 | Dinosaurier und andere Skelette | [[gen:skeletons]] |
+| Ganze Insekten und Spinnen | [[gen:insects]] |
 | Schmetterlingsflügel und Spinnennetze | [[gen:wings]], [[gen:spiderWeb]] |
 | Felszeichnungen und alte Holzschnitzerei | [[gen:rockArt]], [[gen:woodCarving]] |
 

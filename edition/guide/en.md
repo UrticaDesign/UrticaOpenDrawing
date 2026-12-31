@@ -61,6 +61,7 @@ Press [[Velg hva du vil tegne]] and go from area to group to subject. The row at
 | Sea stars, crabs and seaweed | [[gen:seaLife]] |
 | Shells, snails and jellyfish | [[gen:shells]], [[gen:jellyfish]] |
 | Dinosaurs and other skeletons | [[gen:skeletons]] |
+| Whole insects and spiders | [[gen:insects]] |
 | Butterfly wings and spider webs | [[gen:wings]], [[gen:spiderWeb]] |
 | Rock carvings and old wood carving | [[gen:rockArt]], [[gen:woodCarving]] |
 
