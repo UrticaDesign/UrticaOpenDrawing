@@ -1,4 +1,4 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Utgaven av UrticaOpenDrawing: vises i panelet og brukes til å se etter nye utgaver.
-export const APP_VERSION = '75599c7a5b12';
-export const APP_BUILT = '2026-12-31T11:37Z';
+export const APP_VERSION = 'cf2ef8aaac85';
+export const APP_BUILT = '2026-12-31T11:48Z';

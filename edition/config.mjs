@@ -57,7 +57,7 @@ export const THEMES = [
 ];
 export const THEME_INFO = {
   Planter: 'Nesler, ville planter, blader og bregner',
-  Dyr: 'Fugler, pattedyr, havdyr, insekter og skjeletter',
+  Dyr: 'Fugler, pattedyr, frosker, slanger, havdyr, insekter og skjeletter',
   'Kultur og håndverk': 'Helleristninger og treskjæring',
   'Plakat og pennetest': 'Sett tegningen i en plakat, eller prøv pennen',
 };
@@ -67,7 +67,7 @@ export const TEXTS = [
   ['Kornbunt', 'Kornneg', 'Sheaf of grain', 'Kornkärve', 'Korngarbe'],
   ['Plakat og pennetest', 'Plakat og pennetest', 'Poster and pen test', 'Affisch och penntest', 'Plakat und Stifttest'],
   ['Nesler, ville planter, blader og bregner', 'Nælder, vilde planter, blade og bregner', 'Nettles, wild plants, leaves and ferns', 'Nässlor, vilda växter, blad och ormbunkar', 'Brennnesseln, Wildpflanzen, Blätter und Farne'],
-  ['Fugler, pattedyr, havdyr, insekter og skjeletter', 'Fugle, pattedyr, havdyr, insekter og skeletter', 'Birds, mammals, sea animals, insects and skeletons', 'Fåglar, däggdjur, havsdjur, insekter och skelett', 'Vögel, Säugetiere, Meerestiere, Insekten und Skelette'],
+  ['Fugler, pattedyr, frosker, slanger, havdyr, insekter og skjeletter', 'Fugle, pattedyr, frøer, slanger, havdyr, insekter og skeletter', 'Birds, mammals, frogs, snakes, sea animals, insects and skeletons', 'Fåglar, däggdjur, grodor, ormar, havsdjur, insekter och skelett', 'Vögel, Säugetiere, Frösche, Schlangen, Meerestiere, Insekten und Skelette'],
   ['Helleristninger og treskjæring', 'Helleristninger og træskæring', 'Rock carvings and wood carving', 'Hällristningar och träsnideri', 'Felszeichnungen und Holzschnitzerei'],
   ['Sett tegningen i en plakat, eller prøv pennen', 'Sæt tegningen i en plakat, eller prøv pennen', 'Put the drawing in a poster, or test the pen', 'Sätt teckningen i en affisch, eller prova pennan', 'Setz die Zeichnung in ein Plakat oder teste den Stift'],
   ['Mønstre, kart og foto til tegning finner du i', 'Mønstre, kort og foto til tegning finder du i', 'Patterns, maps and photo to drawing are in', 'Mönster, kartor och foto till teckning finns i', 'Muster, Karten und Foto zu Zeichnung gibt es in'],
@@ -129,4 +129,4 @@ export const RELABEL = [
 ];
 
 /** Størrelsen på offline-filen i MB, slik den står på nedlastingsknappen (tests/offline.test.js sier fra når den er feil). */
-export const OFFLINE_MB = 57;
+export const OFFLINE_MB = 71;

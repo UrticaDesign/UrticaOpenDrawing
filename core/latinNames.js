@@ -134,6 +134,10 @@ export function withLatin(tool, labels) {
   return Object.fromEntries(Object.entries(labels).map(([key, label]) => [key, names[key] ? addLatin(label, names[key]) : label]));
 }
 
+// Lagt til fra edition/own/
+LATIN_NAMES.reptiles = { ...LATIN_NAMES.reptiles, ...{"frog":"Rana temporaria","toad":"Bufo bufo","natterjack":"Epidalea calamita","edible":"Pelophylax esculentus","treefrog":"Hyla arborea","newt":"Triturus cristatus","smoothnewt":"Lissotriton vulgaris","palmate":"Lissotriton helveticus","firesalamander":"Salamandra salamandra","sand":"Lacerta agilis","viviparous":"Zootoca vivipara","slowworm":"Anguis fragilis","adder":"Vipera berus","grass":"Natrix helvetica","smoothsnake":"Coronella austriaca","pondturtle":"Emys orbicularis","tortoise":"Testudo hermanni","hawksbill":"Eretmochelys imbricata","leather":"Dermochelys coriacea"} };
+for (const name of ["Rana temporaria","Bufo bufo","Epidalea calamita","Pelophylax esculentus","Hyla arborea","Triturus cristatus","Lissotriton vulgaris","Lissotriton helveticus","Salamandra salamandra","Lacerta agilis","Zootoca vivipara","Anguis fragilis","Vipera berus","Natrix helvetica","Coronella austriaca","Emys orbicularis","Testudo hermanni","Eretmochelys imbricata","Dermochelys coriacea"]) KNOWN.add(name);
+
 /** Navnet på et utgangspunkt i «Kom i gang» med det latinske navnet på arten: «Hubro» → «Hubro (Bubo bubo)». */
 export function startLatin(meta, start) {
   const d = meta.params.find((x) => (x.key === 'species' || x.key === 'motif') && x.labels);

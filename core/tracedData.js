@@ -20,7 +20,7 @@ import { readStrokes } from './strokeFiles.js';
 /** Beskjeden når strekene ikke lot seg hente. Vises over arket. */
 export const TRACED_FAILED = 'Tegningen kunne ikke hentes. Sjekk nettforbindelsen. Den hentes igjen når nettet er tilbake, eller når noe velges på nytt.';
 
-const FOLDERS = new Set(["birds","jellyfishPlates","insects","mammals","leafPlates","plantPlates","shellPlates","plates","seaPlates","skeletonPlates","carvingPlates","rockPlates"]);
+const FOLDERS = new Set(["birds","jellyfishPlates","insects","mammals","leafPlates","plantPlates","shellPlates","plates","seaPlates","skeletonPlates","reptiles","carvingPlates","rockPlates"]);
 
 const ready = new Map(); // 'birds/tufted' -> dataene
 const loading = new Map(); // det samme -> promise

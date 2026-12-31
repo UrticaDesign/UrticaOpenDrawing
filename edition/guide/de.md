@@ -54,6 +54,7 @@ Drücke auf [[Velg hva du vil tegne]] und gehe vom Bereich zur Gruppe zum Motiv.
 |---|---|
 | Einen Vogel | [[gen:birds]] |
 | Fuchs, Hirsch, Eichhörnchen und andere Säugetiere | [[gen:mammals]] |
+| Frösche, Molche, Echsen, Schlangen und Schildkröten | [[gen:reptiles]] |
 | Eine Brennnessel, ganz oder in Teilen | [[gen:nettles]] |
 | Wildpflanzen und Blumen | [[gen:wildPlants]] |
 | Baumblätter und Farne | [[gen:leafVeins]], [[gen:ferns]] |
@@ -76,7 +77,7 @@ Ganz links folgt die Zeichnung dem Original. Ziehe die Regler nach rechts, um we
 | [[Mørke partier (som originalen ← → lysere)]] | Wo die Striche am dichtesten liegen, werden es weniger. Nutze ihn bei breitem Stift oder kleiner Zeichnung. |
 
 - [[Ferdig valg]] stellt alle drei auf einmal ein.
-- In [[gen:birds]] und [[gen:mammals]] bestimmt [[Omgivelsene i bildet]], ob Pflanzen, Boden und Wasser dabei sind. Ohne sie geht der Plot viel schneller.
+- In [[gen:birds]], [[gen:mammals]] und [[gen:reptiles]] bestimmt [[Omgivelsene i bildet]], ob Pflanzen, Boden und Wasser dabei sind. Ohne sie geht der Plot viel schneller.
 - [[gen:nettles]] und [[gen:wildPlants]] haben stattdessen [[Detaljnivå]] und [[Hull mellom streker]]. Dort wählst du, ob kleine Unterbrechungen vom Druck bleiben, geschlossen oder ganz verbunden werden.
 - [[gen:shells]] hat außerdem [[Luft mellom strekene (mm, alle strekene ← → færre)]]. Ziehe ihn nach rechts, wenn die Schale klein ist.
 

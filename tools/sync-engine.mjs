@@ -1,13 +1,15 @@
 // tools/sync-engine.mjs
 // Henter motoren og tegningene fra UrticaOpenPlot og setter dem sammen til UrticaOpenDrawing.
 //   node tools/sync-engine.mjs --from=../UrticaOpenPlot
-// Alt som kopieres, står i edition/engine.json sammen med utgaven det kom fra. Egne valg står i edition/config.mjs.
+// Alt som kopieres, står i edition/engine.json sammen med utgaven det kom fra. Egne valg står i edition/config.mjs, og
+// tegninger som bare finnes her, i edition/own/ (forklart i edition/own.mjs).
 // Hver tilpasning under må treffe nøyaktig. Er noe endret i UrticaOpenPlot, stopper skriptet og sier hvilken det gjelder.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { NAME, SISTER, TOOLS, HELPERS, NOT_HERE, GROUPS, THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, RELABEL, OFFLINE_MB } from '../edition/config.mjs';
+import { NAME, SISTER, TOOLS as FROM_PLOT, HELPERS, NOT_HERE, GROUPS as BASE_GROUPS, THEMES as BASE_THEMES, THEME_INFO, TEXTS, DESCRIPTIONS, WORDS, RELABEL, OFFLINE_MB } from '../edition/config.mjs';
+import { OVERLAY, ownFile, ownFolders, withOwnTools, withOwnGroups, ownCode, ownTexts } from '../edition/own.mjs';
 import { packFile, codeOf, readList, writeList } from './pack-traced.mjs';
 import { unpackStrokes } from '../edition/strokePack.js';
 
@@ -15,8 +17,13 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const from = path.resolve(process.argv.find((a) => a.startsWith('--from='))?.slice(7) ?? '../UrticaOpenPlot');
 if (!fs.existsSync(path.join(from, 'sketch.js'))) throw new Error(`Fant ikke ${SISTER} i ${from}. Bruk --from=<mappe>`);
 const git = (...a) => execFileSync('git', ['-C', from, ...a], { encoding: 'utf8' }).trim();
-const src = (f) => fs.readFileSync(path.join(from, f), 'utf8');
-const has = (f) => fs.existsSync(path.join(from, f));
+// Egne filer (edition/own.mjs) går foran dem i UrticaOpenPlot
+const where = (f) => path.join(...(OVERLAY.includes(f) ? [root, 'edition/own'] : ownFile(f) ? [root] : [from]), f);
+const src = (f) => fs.readFileSync(where(f), 'utf8');
+const has = (f) => fs.existsSync(where(f));
+const TOOLS = withOwnTools(FROM_PLOT);
+const [GROUPS, THEMES] = withOwnGroups(BASE_GROUPS, BASE_THEMES);
+TEXTS.push(...ownTexts());
 
 const out = new Map(); // fil -> innhold (tekst eller Buffer)
 /** Bytter ut nøyaktig ett sted. */
@@ -31,7 +38,7 @@ function patch(file, find, to) {
 const indexSrc = src('generators/index.js');
 const imported = [...indexSrc.matchAll(/^import \* as (\w+) from '\.\/(\w+)\.js';$/gm)].map((m) => m[1]);
 const tools = Object.keys(TOOLS).filter((id) => {
-  if (imported.includes(id)) return true;
+  if (imported.includes(id) || ownFile(`generators/${id}.js`)) return true;
   if (!TOOLS[id].optional) throw new Error(`Verktøyet ${id} finnes ikke i ${SISTER}`);
   return false;
 });
@@ -47,6 +54,8 @@ function follow(f) {
   let s = src(f);
   if (f === 'generators/index.js') {
     s = s.replace(/^import \* as (\w+) from '\.\/\w+\.js';\n/gm, (line, id) => (kept.includes(id) ? line : ''));
+    const mine = kept.filter((id) => !imported.includes(id));
+    s = s.replace(/(?:^import \* as \w+ from '\.\/\w+\.js';\n)+/m, (list) => list + mine.map((id) => `import * as ${id} from './${id}.js';\n`).join(''));
     s = s.replace(/^export const GENERATORS = \[.*\];$/m, () => {
       const rules = tools.filter((id) => TOOLS[id].key || TOOLS[id].fixed).map((id) => `  ${id}: { key: ${JSON.stringify(TOOLS[id].key)}, keep: ${TOOLS[id].keep}, fixed: ${JSON.stringify(TOOLS[id].fixed)} },`);
       return `const RULES = {\n${rules.join('\n')}\n};\nexport const GENERATORS = [${kept.join(', ')}].map((g) => onlyTraced(g, RULES[g.meta.id]));\nfitRecipes(DICE_RECIPES, GENERATORS, RULES);`;
@@ -70,12 +79,15 @@ for (const folder of traced) {
   else patch('core/tracedData.js', new RegExp(`^ {2}${folder}: .*\\n`, 'm'), '');
 }
 const all = (dir, ok = () => true) => {
-  for (const f of fs.readdirSync(path.join(from, dir), { recursive: true }).map((x) => x.split(path.sep).join('/')).sort()) {
+  const extra = OVERLAY.filter((f) => f.startsWith(dir + '/')).map((f) => f.slice(dir.length + 1));
+  const there = fs.existsSync(path.join(from, dir)) ? fs.readdirSync(path.join(from, dir), { recursive: true }).map((x) => x.split(path.sep).join('/')) : [];
+  for (const f of [...new Set([...there, ...extra])].sort()) {
     const rel = `${dir}/${f}`;
-    if (fs.statSync(path.join(from, rel)).isDirectory() || !ok(rel)) continue;
-    if (!out.has(rel)) out.set(rel, /\.(js|mjs|json|css|html|txt|md|sh|bat|command|webmanifest)$/.test(rel) ? src(rel) : fs.readFileSync(path.join(from, rel)));
+    if (ownFile(rel) || fs.statSync(where(rel)).isDirectory() || !ok(rel)) continue;
+    if (!out.has(rel)) out.set(rel, /\.(js|mjs|json|css|html|txt|md|sh|bat|command|webmanifest)$/.test(rel) ? src(rel) : fs.readFileSync(where(rel)));
   }
 };
+for (const f of ownFolders) FOLDERS.add(f);
 for (const f of FOLDERS) all(`core/${f}`);
 all('vendor');
 all('LICENSES');
@@ -126,6 +138,15 @@ patch('generators/catalog.js', /^export const THEME_INFO = \{\n[\s\S]*?^\};/m, `
 for (const [id, texts] of Object.entries(DESCRIPTIONS)) {
   patch('generators/catalog.js', new RegExp(`(?<=^export const DESCRIPTIONS = [\\s\\S]*?^  ${id}: )'[^\\n]*'(?=,$)`, 'm'), `'${texts[0]}'`);
   TEXTS.push(texts);
+}
+for (const [f, code] of Object.entries(ownCode())) out.set(f, out.get(f) + code);
+// Bildene i velgeren av egne valg er laget her (tools/build-guide-images.mjs variants missing), så listen over dem beholdes
+const VT = 'core/variantThumbs.js';
+if (fs.existsSync(path.join(root, VT))) {
+  const rows = (s) => new Map([...s.matchAll(/^ {2}(\w+): \{.*\},$/gm)].map((m) => [m[1], m[0]]));
+  const all = rows(out.get(VT));
+  for (const [id, row] of rows(fs.readFileSync(path.join(root, VT), 'utf8'))) if (ownFile(`assets/variants/${id}.webp`) || OVERLAY.includes(`assets/variants/${id}.webp`)) all.set(id, row);
+  patch(VT, /(?<=^export const VARIANT_THUMBS = \{\n)[\s\S]*?(?=^\};)/m, [...all.keys()].sort().map((id) => all.get(id) + '\n').join(''));
 }
 
 // 5. Programmet
@@ -190,8 +211,9 @@ const NUM = /\d+(?:[.,]\d+)?/g; // tall skrives som # i språkfilene
 ['keys', 'da', 'en', 'sv', 'de'].forEach((lang, i) => {
   const f = `i18n/${lang}.js`;
   const known = out.get('i18n/keys.js');
-  const add = TEXTS.filter(([nb]) => i === 0 ? !known.includes(`\n${JSON.stringify(nb)},`) : !TEXTS.skip?.has(nb));
-  if (i === 0) TEXTS.skip = new Set(TEXTS.filter((t) => !add.includes(t)).map(([nb]) => nb));
+  const once = TEXTS.filter(([nb], n) => TEXTS.findIndex((t) => t[0].replace(NUM, '#') === nb.replace(NUM, '#')) === n);
+  const add = once.filter(([nb]) => i === 0 ? !known.includes(`\n${JSON.stringify(nb.replace(NUM, '#'))},`) : !TEXTS.skip?.has(nb));
+  if (i === 0) TEXTS.skip = new Set(once.filter((t) => !add.includes(t)).map(([nb]) => nb));
   patch(f, /\n\];\s*$/, () => '\n' + add.map((t) => JSON.stringify(t[i].replace(NUM, '#')) + ',\n').join('') + '];\n');
 });
 
@@ -264,6 +286,7 @@ patch('tests/tracedAll.js', "import { GENERATORS }", "import './strokeFiles.js';
 out.set('tests/tracedAll.js', out.get('tests/tracedAll.js') + "for (const d of ['carvingPlates', 'rockPlates']) for (const f of fs.readdirSync(new URL(`../core/${d}`, import.meta.url))) await loadTraced(d, f.slice(0, -4));\n");
 // En fil som er pakket før og har det samme innholdet, pakkes ikke på nytt
 const packed = readList(), strokes = {};
+for (const [name, info] of Object.entries(packed)) if (ownFile(`core/${name}.bin`)) strokes[name] = info;
 for (const d of FOLDERS) all(`core/${d}`);
 for (const [f, s] of [...out]) {
   const name = /^core\/(\w+\/\w+)\.js$/.exec(f)?.[1];
@@ -280,9 +303,10 @@ for (const [f, s] of [...out]) {
   }
 }
 
-// 9. Skriv: ta bort det som ble kopiert sist, og legg inn det nye
+// 9. Skriv: ta bort det som ble kopiert sist, og legg inn det nye. Egne filer på sin vanlige plass røres ikke
+for (const f of [...out.keys()]) if (ownFile(f)) out.delete(f);
 const list = path.join(root, 'edition/engine.json');
-if (fs.existsSync(list)) for (const f of JSON.parse(fs.readFileSync(list, 'utf8')).files) if (!out.has(f)) fs.rmSync(path.join(root, f), { force: true });
+if (fs.existsSync(list)) for (const f of JSON.parse(fs.readFileSync(list, 'utf8')).files) if (!out.has(f) && !ownFile(f)) fs.rmSync(path.join(root, f), { force: true });
 for (const [f, s] of out) {
   fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
   fs.writeFileSync(path.join(root, f), s);

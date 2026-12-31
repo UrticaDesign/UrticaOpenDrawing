@@ -54,6 +54,7 @@ Trykk [[Velg hva du vil tegne]] og gå fra område til gruppe til motiv. Raden �
 |---|---|
 | En fugl | [[gen:birds]] |
 | Rev, hjort, ekorn og andre pattedyr | [[gen:mammals]] |
+| Frosker, salamandere, øgler, slanger og skilpadder | [[gen:reptiles]] |
 | En brennesle, hel eller i deler | [[gen:nettles]] |
 | Ville planter og blomster | [[gen:wildPlants]] |
 | Blader fra trær, og bregner | [[gen:leafVeins]], [[gen:ferns]] |
@@ -76,7 +77,7 @@ Helt til venstre følger tegningen originalen. Dra glidebryterne mot høyre for 
 | [[Mørke partier (som originalen ← → lysere)]] | Det tynnes ut der strekene ligger tettest. Bruk den når pennen er bred, eller tegningen er liten. |
 
 - [[Ferdig valg]] stiller alle tre på én gang.
-- I [[gen:birds]] og [[gen:mammals]] bestemmer [[Omgivelsene i bildet]] om planter, bakke og vann skal være med. Uten dem går plottet mye raskere.
+- I [[gen:birds]], [[gen:mammals]] og [[gen:reptiles]] bestemmer [[Omgivelsene i bildet]] om planter, bakke og vann skal være med. Uten dem går plottet mye raskere.
 - [[gen:nettles]] og [[gen:wildPlants]] har [[Detaljnivå]] og [[Hull mellom streker]] i stedet. Der velger du om små brudd fra trykket skal stå, lukkes eller gjøres helt sammenhengende.
 - [[gen:shells]] har også [[Luft mellom strekene (mm, alle strekene ← → færre)]]. Dra den mot høyre når skjellet er lite.
 

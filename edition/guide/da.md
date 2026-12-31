@@ -54,6 +54,7 @@ Tryk på [[Velg hva du vil tegne]], og gå fra område til gruppe til motiv. Ræ
 |---|---|
 | En fugl | [[gen:birds]] |
 | Ræv, hjort, egern og andre pattedyr | [[gen:mammals]] |
+| Frøer, salamandre, firben, slanger og skildpadder | [[gen:reptiles]] |
 | En brændenælde, hel eller i dele | [[gen:nettles]] |
 | Vilde planter og blomster | [[gen:wildPlants]] |
 | Blade fra træer, og bregner | [[gen:leafVeins]], [[gen:ferns]] |
@@ -76,7 +77,7 @@ Helt til venstre følger tegningen originalen. Træk skyderne mod højre for at 
 | [[Mørke partier (som originalen ← → lysere)]] | Der tyndes ud, hvor stregerne ligger tættest. Brug den, når pennen er bred, eller tegningen er lille. |
 
 - [[Ferdig valg]] indstiller alle tre på én gang.
-- I [[gen:birds]] og [[gen:mammals]] bestemmer [[Omgivelsene i bildet]], om planter, jord og vand skal med. Uden dem går plottet meget hurtigere.
+- I [[gen:birds]], [[gen:mammals]] og [[gen:reptiles]] bestemmer [[Omgivelsene i bildet]], om planter, jord og vand skal med. Uden dem går plottet meget hurtigere.
 - [[gen:nettles]] og [[gen:wildPlants]] har [[Detaljnivå]] og [[Hull mellom streker]] i stedet. Der vælger du, om små brud fra trykket skal blive, lukkes eller gøres helt sammenhængende.
 - [[gen:shells]] har også [[Luft mellom strekene (mm, alle strekene ← → færre)]]. Træk den mod højre, når skallen er lille.
 
