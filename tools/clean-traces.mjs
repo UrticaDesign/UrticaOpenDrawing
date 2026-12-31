@@ -1,9 +1,9 @@
 // tools/clean-traces.mjs
 // Renser bakgrunnen i de sporede tegningene (Urtica 31. des.: «Det er fortsatt smårester av linjer i bakgrunnen»).
 //   node tools/clean-traces.mjs                      viser hva som ville blitt tatt bort, uten å endre noe
-//   node tools/clean-traces.mjs --write              endrer filene i core/
+//   node tools/clean-traces.mjs --write              endrer de pakkede filene i core/
 //   node tools/clean-traces.mjs birds/wren --write   bare ett motiv
-// Skriptet kan kjøres om igjen: en renset fil endres ikke.
+// Skriptet kan kjøres om igjen: en renset fil endres ikke. tools/sync-engine.mjs renser det som hentes fra UrticaOpenPlot.
 //
 // Tre slag rester tas bort:
 //   1. Flekker i papiret: små biter som ligger langt fra alt annet og har åpent papir ut mot kanten.
@@ -13,7 +13,9 @@
 // blir stående. Unntakene som er sett på for hånd, står i KEEP og DROP.
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
+import { packStrokes, unpackStrokes } from '../edition/strokePack.js';
 
 // Alle mål er i tusendeler av motivets lengste side
 const SIDE = 1000, PAD = 20, N = SIDE + 2 * PAD;
@@ -342,18 +344,31 @@ export function cleanPlate(id, text, raw) {
 }
 const chunk = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, (i + 1) * n));
 
+/** Det samme for innholdet i en pakket fil. Gir også `data`, det rensede innholdet. */
+export function cleanData(id, data) {
+  const r = cleanPlate(id, JSON.stringify(data), data);
+  return { ...r, data: JSON.parse(r.text) };
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const { codeOf, readList, writeList } = await import('./pack-traced.mjs');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const write = process.argv.includes('--write'), only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  const list = readList();
   let files = 0, lines = 0;
-  for (const folder of FOLDERS) for (const f of fs.existsSync(path.join(root, 'core', folder)) ? fs.readdirSync(path.join(root, 'core', folder)).filter((x) => x.endsWith('.js')).sort() : []) {
-    const id = `${folder}/${f.slice(0, -3)}`, file = path.join(root, 'core', folder, f);
+  for (const folder of FOLDERS) for (const f of fs.existsSync(path.join(root, 'core', folder)) ? fs.readdirSync(path.join(root, 'core', folder)).filter((x) => x.endsWith('.bin')).sort() : []) {
+    const id = `${folder}/${f.slice(0, -4)}`, file = path.join(root, 'core', folder, f);
     if (only.length && !only.includes(id)) continue;
-    const r = cleanPlate(id, fs.readFileSync(file, 'utf8'), (await import(pathToFileURL(file).href)).default);
+    const r = cleanData(id, unpackStrokes(fs.readFileSync(file)));
     if (!r.lines && !r.outline) continue;
     files++; lines += r.lines;
     console.log(`${id}: ${r.strays.length} rester (${r.lines} streker)${r.outline ? ', omrisset kortet' : ''}${process.argv.includes('--places') ? ' ' + r.strays.map((p) => p.mid.map(Math.round).join(',')).join(' ') : ''}`);
-    if (write) fs.writeFileSync(file, r.text);
+    if (!write) continue;
+    const bytes = packStrokes(r.data);
+    if (!isDeepStrictEqual(unpackStrokes(bytes), r.data)) throw new Error(`${id}: utpakkingen ga ikke det samme tilbake`);
+    fs.writeFileSync(file, bytes);
+    list[id] = { head: list[id]?.head ?? '', code: codeOf(r.data) };
   }
+  if (write) writeList(list);
   console.log(`${files} tegninger, ${lines} streker${write ? ' tatt bort' : ' ville blitt tatt bort (kjør med --write)'}`);
 }
