@@ -1,7 +1,7 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = 'e117cad20e7f';
+const VERSION = 'd35e2dfd87ab';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
