@@ -32,7 +32,7 @@ Nye tegninger legges rett inn her, ikke i UrticaOpenPlot. `edition/own/reptiles.
 
 1. Legg verktøyet i `generators/`, eventuell hjelpekode i `core/` og strekene i `core/<mappe>/<motiv>.js`.
 2. Skriv `edition/own/<tema>.mjs` med navn på fem språk, latinske navn, kilder med lenke, grupper og listen over filene. Temaet kan også legge arter til et verktøy som finnes fra før.
-3. Kjør `node tools/pack-traced.mjs`, hent motoren på nytt (over), og lag bildene med `node tools/build-guide-images.mjs thumbs only=<id>` og `variants missing`.
+3. Kjør `node tools/pack-traced.mjs`. Se etter flekker i bakgrunnen med `node tools/clean-traces.mjs <mappe>/<motiv> --places`, og ta dem bort med `--write` (en ny mappe legges til i `FOLDERS` i skriptet). Hent så motoren på nytt (over), og lag bildene med `node tools/build-guide-images.mjs thumbs only=<id>` og `variants missing`.
 4. Bygg veiledningen, kjør `node tools/build-sw.mjs` og `npm test`.
 
 Skal en kopiert fil være annerledes her, legges den i `edition/own/` på samme sti. Da brukes den i stedet for den fra UrticaOpenPlot.
