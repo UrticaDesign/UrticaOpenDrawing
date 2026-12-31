@@ -1,11 +1,11 @@
 // Laget av tools/build-sw.mjs. Ikke rediger for hånd.
 // Tjenestearbeider for UrticaOpenDrawing som installert nett-app: lagrer programfilene i nettleseren,
 // så appen starter og virker uten nett. Ingenting sendes noe sted; filene hentes bare fra der appen ligger.
-const VERSION = 'cf2ef8aaac85';
+const VERSION = '7d66cb2df143';
 const CACHE = 'urtica-opendrawing-' + VERSION;
 const RUNTIME = 'urtica-opendrawing-data';
 // Veiledningen (PDF) ligger i et eget lager og hentes bare på nytt når den er endret
-const GUIDE = 'urtica-opendrawing-guide-79a82f25e6a7';
+const GUIDE = 'urtica-opendrawing-guide-268a730d7c79';
 const GUIDES = ["assets/guide/veiledning-nb.pdf",
   "assets/guide/vejledning-da.pdf",
   "assets/guide/guide-en.pdf",
@@ -464,20 +464,25 @@ const TRACED = {"core/birds/blackbird.bin":"e361d2283b4f",
   "core/leafPlates/maple.bin":"9d3fe0abe830",
   "core/leafPlates/oak.bin":"06228f7d773a",
   "core/leafPlates/rowan.bin":"847bc82f3d3e",
+  "core/plantPlates/achilleaLindman.bin":"3a33880ec77d",
   "core/plantPlates/anemoneNemorosaFD.bin":"b29a034ee3f2",
   "core/plantPlates/anemoneNemorosaLindman.bin":"c6684ea39080",
+  "core/plantPlates/anthriscusLindman.bin":"5dfb10301bd3",
   "core/plantPlates/aquilegiaLindman.bin":"f9cc3633894c",
   "core/plantPlates/bellisFuchs.bin":"113db330cccf",
   "core/plantPlates/callaFD.bin":"63378c9f11ec",
   "core/plantPlates/callunaFuchs.bin":"b8fcc28e53e9",
   "core/plantPlates/calthaLindman.bin":"7c46626801c7",
+  "core/plantPlates/campanulaRotundifoliaLindman.bin":"1f7806f49fcd",
   "core/plantPlates/convallariaLindman.bin":"ea1be275d74a",
   "core/plantPlates/cornusSuecicaFD.bin":"9a93148504da",
   "core/plantPlates/cyanusFuchs.bin":"2681d2a362eb",
   "core/plantPlates/cypripediumLindman.bin":"b9397335a06a",
   "core/plantPlates/dioicaFuchs.bin":"92c5937b3961",
   "core/plantPlates/dulcamaraFitch.bin":"b5e712236978",
+  "core/plantPlates/empetrumLindman.bin":"1f6b6028a1f7",
   "core/plantPlates/epilobiumFD.bin":"fa138547a571",
+  "core/plantPlates/ficariaLindman.bin":"d8ed8d401cb9",
   "core/plantPlates/flowerFemale.bin":"045b3cb6ed0e",
   "core/plantPlates/flowerMale.bin":"6c76f31d0f06",
   "core/plantPlates/fragariaFuchs.bin":"97331477f607",
@@ -488,16 +493,19 @@ const TRACED = {"core/birds/blackbird.bin":"e361d2283b4f",
   "core/plantPlates/hepaticaLindman.bin":"671553f0fd7a",
   "core/plantPlates/irisPseudacorusFD.bin":"d712861436af",
   "core/plantPlates/jacobaeaLindman.bin":"f24b166339c9",
+  "core/plantPlates/knautiaLindman.bin":"85b76e117657",
   "core/plantPlates/leucanthemumLindman.bin":"41d2070d61bd",
   "core/plantPlates/lotusLindman.bin":"c56e6ebc7d01",
   "core/plantPlates/lychnisFD.bin":"29b85b451a94",
   "core/plantPlates/lythrumLindman.bin":"8ec115c48573",
   "core/plantPlates/maianthemumFD.bin":"56f13c1ba559",
+  "core/plantPlates/myosotisLindman.bin":"f2843d299778",
   "core/plantPlates/nartheciumLindman.bin":"89b686baf968",
   "core/plantPlates/nigrumFitch.bin":"779b45f77c66",
   "core/plantPlates/nigrumFuchs.bin":"7ceea25bad87",
   "core/plantPlates/osmundaLindman.bin":"b7e03a6c0f08",
   "core/plantPlates/oxalisLindman.bin":"e36e8eeefda7",
+  "core/plantPlates/oxycoccusLindman.bin":"d1b713db0497",
   "core/plantPlates/papaverFuchs.bin":"c77009a917c4",
   "core/plantPlates/parisQuadrifoliaFD.bin":"a571f382e80a",
   "core/plantPlates/phegopterisLindman.bin":"63981769a15d",
@@ -516,6 +524,7 @@ const TRACED = {"core/birds/blackbird.bin":"e361d2283b4f",
   "core/plantPlates/solidagoLindman.bin":"be67d31eab2f",
   "core/plantPlates/taraxacumFuchs.bin":"91a5d4d4c3ad",
   "core/plantPlates/thapsusFuchs.bin":"6d6811d81cac",
+  "core/plantPlates/trientalisLindman.bin":"f2250f2e55eb",
   "core/plantPlates/trifoliumPratenseLindman.bin":"6d8f3df89b4d",
   "core/plantPlates/trolliusLindman.bin":"5502d963db8c",
   "core/plantPlates/tussilagoFuchs.bin":"54ee697332c5",
@@ -726,7 +735,7 @@ self.addEventListener('install', (e) => {
         GUIDES.map(async (f) => {
           try {
             if (await g.match(f)) return;
-            const res = await fetch(new Request(f + '?v=79a82f25e6a7', { cache: 'reload' }));
+            const res = await fetch(new Request(f + '?v=268a730d7c79', { cache: 'reload' }));
             if (res.ok) await g.put(f, res);
           } catch {
             /* hentes neste gang */

@@ -12,6 +12,7 @@
 //   variants      { id: 'species' }                       bare for nye verktøy
 //   variantGroups { id: [[navn, [valg, …]], …] }          valgene legges i gruppen med samme navn, ellers blir det en ny gruppe
 //   fields, dice  { id: … }                               som i core/basicFields.js og core/diceRecipes.js
+//   diceMore      { id: [oppskrift, …] }                  flere oppskrifter til «Tilfeldig design» i et verktøy som finnes fra før
 //   texts         [tekst, …]                              andre tekster i verktøyet
 // En tekst er [norsk, dansk, engelsk, svensk, tysk], eller bare den norske når den alt finnes i i18n/keys.js.
 // names, descriptions, credits, latin og variantGroups virker også for verktøy som finnes fra før.
@@ -68,6 +69,7 @@ export function ownCode() {
   set('core/variants.js', 'VARIANTS', 'variants');
   set('core/basicFields.js', 'BASIC_FIELDS', 'fields');
   set('core/diceRecipes.js', 'DICE_RECIPES', 'dice');
+  for (const [id, sets] of each('diceMore')) add['core/diceRecipes.js'] += `DICE_RECIPES.${id}.sets.push(...${js(sets)});\n`;
   for (const [id, list] of each('credits')) add['generators/credits.js'] += `(ALGO_CREDITS.${id} ??= []).push(\n${list.map(([text, url]) => `  ${js([nbOf(text), url])},\n`).join('')});\n`;
   for (const [id, names] of each('latin')) add['core/latinNames.js'] += `LATIN_NAMES.${id} = { ...LATIN_NAMES.${id}, ...${js(names)} };\nfor (const name of ${js(Object.values(names))}) KNOWN.add(name);\n`;
   for (const [id, list] of each('variantGroups')) for (const [name, values] of list) add['core/variants.js'] += `addGroup('${id}', ${js(nbOf(name))}, ${js(values)});\n`;

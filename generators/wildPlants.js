@@ -1,7 +1,7 @@
 // generators/wildPlants.js
 // Vanlige ville planter: svartsøtvier, slyngsøtvier, hestehov, kongslys, svarthyll, løvetann, groblad, smalkjempe,
 // tusenfryd, røsslyng, markjordbær, kornvalmue og kornblom, fjorten nordiske planter fra Flora Danica (1761–1771),
-// og 21 planter omtolket fra de malte plansjene i Lindmans «Billeder af Nordens Flora» (1901 og 1917).
+// og 30 planter omtolket fra de malte plansjene i Lindmans «Billeder af Nordens Flora» (1901 og 1917).
 // Hver tegning er sporet strek for strek fra et gammelt tresnitt, trestikk eller kobberstikk som er fri for opphavsrett
 // (Urtica 27. des. 2026: «Skal alltid være trofast mot originalen og ikke stilisert»).
 // Kildene med lenker står i generators/credits.js og vises under «Om tegningen».
@@ -62,6 +62,16 @@ const LABELS = {
   convallariaLindman: 'Liljekonvall: omtolket fra malt plansje hos Lindman, 1917',
   nartheciumLindman: 'Rome: omtolket fra malt plansje hos Lindman, 1917',
   cypripediumLindman: 'Marisko: omtolket fra malt plansje hos Lindman, 1917',
+  // Lagt til i UrticaOpenDrawing (edition/own/lindmanPlants.mjs)
+  achilleaLindman: 'Ryllik: omtolket fra malt plansje hos Lindman, 1901',
+  knautiaLindman: 'Rødknapp: omtolket fra malt plansje hos Lindman, 1901',
+  campanulaRotundifoliaLindman: 'Blåklokke: omtolket fra malt plansje hos Lindman, 1901',
+  myosotisLindman: 'Engforglemmegei: omtolket fra malt plansje hos Lindman, 1901',
+  trientalisLindman: 'Skogstjerne: omtolket fra malt plansje hos Lindman, 1901',
+  oxycoccusLindman: 'Stortranebær: omtolket fra malt plansje hos Lindman, 1901',
+  ficariaLindman: 'Vårkål: omtolket fra malt plansje hos Lindman, 1901',
+  empetrumLindman: 'Krekling: omtolket fra malt plansje hos Lindman, 1901',
+  anthriscusLindman: 'Hundekjeks: omtolket fra malt plansje hos Lindman, 1901',
 };
 const GREEN = '#2f5d34';
 // Kobberstikkene fra Flora Danica har også omrisset av formen (laget av tools/clean_plate.py)

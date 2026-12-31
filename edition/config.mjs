@@ -129,4 +129,4 @@ export const RELABEL = [
 ];
 
 /** Størrelsen på offline-filen i MB, slik den står på nedlastingsknappen (tests/offline.test.js sier fra når den er feil). */
-export const OFFLINE_MB = 71;
+export const OFFLINE_MB = 72;

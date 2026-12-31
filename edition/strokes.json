@@ -424,6 +424,10 @@
   "code": "724f4f91443dbf28",
   "text": "eb259fdf059b1f82"
  },
+ "plantPlates/achilleaLindman": {
+  "head": "// core/plantPlates/achilleaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 14\n// https://archive.org/details/billederafnorden01lind/page/n40/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "6d6e20880d25fda7"
+ },
  "plantPlates/anemoneNemorosaFD": {
   "head": "// core/plantPlates/anemoneNemorosaFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0004%2Fb30457051_0004_jp2.zip%2Fb30457051_0004_jp2%2Fb30457051_0004_0033.jp2/full/max/0/default.jpg\n// (utsnitt (112, 1016, 2332, 3996), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
   "code": "d5a50fcfb1d28d0e",
@@ -433,6 +437,10 @@
   "head": "// core/plantPlates/anemoneNemorosaLindman.js\n// Omtolket fra en malt plansje med en tidligere utgave av tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 170\n// https://archive.org/details/billederafnorden01lind/page/n352/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
   "code": "2445d55fa2f4123c",
   "text": "fd8e0acb2c559915"
+ },
+ "plantPlates/anthriscusLindman": {
+  "head": "// core/plantPlates/anthriscusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 263\n// https://archive.org/details/billederafnorden01lind/page/n540/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "97b2ca6fd656b58f"
  },
  "plantPlates/aquilegiaLindman": {
   "head": "// core/plantPlates/aquilegiaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 176\n// https://archive.org/details/billederafnorden01lind/page/n364/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
@@ -458,6 +466,10 @@
   "head": "// core/plantPlates/calthaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 174\n// https://archive.org/details/billederafnorden01lind/page/n360/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
   "code": "98d17fedcd6334f8",
   "text": "810f694bc1f7c099"
+ },
+ "plantPlates/campanulaRotundifoliaLindman": {
+  "head": "// core/plantPlates/campanulaRotundifoliaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 53\n// https://archive.org/details/billederafnorden01lind/page/n116/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "4ad40243f748ed44"
  },
  "plantPlates/convallariaLindman": {
   "head": "// core/plantPlates/convallariaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 390\n// https://archive.org/details/billederafnorden02ment/page/n260/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
@@ -489,10 +501,18 @@
   "code": "5fe9a31faa4a5356",
   "text": "5935abf4eac83c70"
  },
+ "plantPlates/empetrumLindman": {
+  "head": "// core/plantPlates/empetrumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 241\n// https://archive.org/details/billederafnorden01lind/page/n496/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "058f8ffe935849c0"
+ },
  "plantPlates/epilobiumFD": {
   "head": "// core/plantPlates/epilobiumFD.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/b30457051_0002%2Fb30457051_0002_jp2.zip%2Fb30457051_0002_jp2%2Fb30457051_0002_0247.jp2/full/max/0/default.jpg\n// (utsnitt (152, 828, 2436, 4232), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]\n// Flekker fra papiret er tatt bort med tools/clean_plate.py: løse småstreker som ligger utenfor motivet.",
   "code": "9bc2b291986c065b",
   "text": "ce62d4078b48d507"
+ },
+ "plantPlates/ficariaLindman": {
+  "head": "// core/plantPlates/ficariaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 162\n// https://archive.org/details/billederafnorden01lind/page/n336/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "f8fd8c88099c4042"
  },
  "plantPlates/flowerFemale": {
   "head": "// core/plantPlates/flowerFemale.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/generalsystemofb00lema%2Fgeneralsystemofb00lema_jp2.zip%2Fgeneralsystemofb00lema_jp2%2Fgeneralsystemofb00lema_0683.jp2/full/max/0/default.jpg\n// (utsnitt (1430, 1630, 1670, 2010), sporet i 4 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
@@ -544,6 +564,10 @@
   "code": "388fc9a62abadf12",
   "text": "8747636e497d1494"
  },
+ "plantPlates/knautiaLindman": {
+  "head": "// core/plantPlates/knautiaLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 51\n// https://archive.org/details/billederafnorden01lind/page/n112/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "7e410b4f2f20643b"
+ },
  "plantPlates/leucanthemumLindman": {
   "head": "// core/plantPlates/leucanthemumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 10\n// https://archive.org/details/billederafnorden01lind/page/n32/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
   "code": "20720280ba410b90",
@@ -569,6 +593,10 @@
   "code": "56f074a8d5c4a71d",
   "text": "ce80c9aaeb59e31c"
  },
+ "plantPlates/myosotisLindman": {
+  "head": "// core/plantPlates/myosotisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 81\n// https://archive.org/details/billederafnorden01lind/page/n174/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "b29c9d92685d1eb1"
+ },
  "plantPlates/nartheciumLindman": {
   "head": "// core/plantPlates/nartheciumLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 394\n// https://archive.org/details/billederafnorden02ment/page/n268/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
   "code": "fdacb9f5e9028793",
@@ -593,6 +621,10 @@
   "head": "// core/plantPlates/oxalisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 219\n// https://archive.org/details/billederafnorden01lind/page/n450/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
   "code": "2323254740ff5091",
   "text": "87bf5e34e3acf9f3"
+ },
+ "plantPlates/oxycoccusLindman": {
+  "head": "// core/plantPlates/oxycoccusLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 144\n// https://archive.org/details/billederafnorden01lind/page/n300/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "ad34d99d43218267"
  },
  "plantPlates/papaverFuchs": {
   "head": "// core/plantPlates/papaverFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0549.jp2/full/max/0/default.jpg\n// (utsnitt (30, 20, 2863, 4560), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
@@ -683,6 +715,10 @@
   "head": "// core/plantPlates/thapsusFuchs.js\n// Laget av tools/trace_plants.py fra skannet https://iiif.archive.org/image/iiif/3/Dehistoriastirp00Fuch%2FDehistoriastirp00Fuch_jp2.zip%2FDehistoriastirp00Fuch_jp2%2FDehistoriastirp00Fuch_0880.jp2/full/max/0/default.jpg\n// (utsnitt (250, 200, 2751, 4700), sporet i 2 ganger størrelse). Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes) · joins: forbindelser der skannet viser blekk [x, y, x, y, strek, strek]\n// near: løse ender som peker mot en strek like ved [x, y, x, y, strek, strek, avstand]",
   "code": "978c93a3eb78ba57",
   "text": "8aaeb84bb91bbab5"
+ },
+ "plantPlates/trientalisLindman": {
+  "head": "// core/plantPlates/trientalisLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 1, tavle 134\n// https://archive.org/details/billederafnorden01lind/page/n280/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",
+  "code": "857b4bed5d51c229"
  },
  "plantPlates/trifoliumPratenseLindman": {
   "head": "// core/plantPlates/trifoliumPratenseLindman.js\n// Omtolket fra en malt plansje med tools/painted_strokes.py og tools/painted_join.py: C. A. M. Lindman, «Billeder af Nordens Flora», bind 2, tavle 327\n// https://archive.org/details/billederafnorden02ment/page/n134/mode/1up . Hver linje er [x, y, x, y, …] i et rutenett på w × h. Lengste først.\n// groups: gruppen hver strek hører til (streker som møtes). joins og near er tomme: strekene er bundet sammen i selve tegningen.",

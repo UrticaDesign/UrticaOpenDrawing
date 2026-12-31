@@ -970,6 +970,17 @@ export function creditsFor(id) {
 }
 
 // Lagt til fra edition/own/
+(ALGO_CREDITS.wildPlants ??= []).push(
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 14, omtolket fra malt plansje: ryllik (Achillea millefolium).","https://archive.org/details/billederafnorden01lind/page/n40/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 51, omtolket fra malt plansje: rødknapp (Knautia arvensis).","https://archive.org/details/billederafnorden01lind/page/n112/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 53, omtolket fra malt plansje: blåklokke (Campanula rotundifolia).","https://archive.org/details/billederafnorden01lind/page/n116/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 81, omtolket fra malt plansje: engforglemmegei (Myosotis scorpioides). I boken heter planten Myosotis palustris.","https://archive.org/details/billederafnorden01lind/page/n174/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 134, omtolket fra malt plansje: skogstjerne (Lysimachia europaea). I boken heter planten Trientalis europaea.","https://archive.org/details/billederafnorden01lind/page/n280/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 144, omtolket fra malt plansje: stortranebær (Vaccinium oxycoccos). I boken heter planten Oxycoccus palustris.","https://archive.org/details/billederafnorden01lind/page/n300/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 162, omtolket fra malt plansje: vårkål (Ficaria verna). I boken heter planten Ranunculus ficaria.","https://archive.org/details/billederafnorden01lind/page/n336/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 241, omtolket fra malt plansje: krekling (Empetrum nigrum).","https://archive.org/details/billederafnorden01lind/page/n496/mode/1up"],
+  ["C. A. M. Lindman: «Billeder af Nordens Flora», bind 1 (1901), tavle 263, omtolket fra malt plansje: hundekjeks (Anthriscus sylvestris). I boken heter planten Anthriscus silvestris.","https://archive.org/details/billederafnorden01lind/page/n540/mode/1up"],
+);
 (ALGO_CREDITS.reptiles ??= []).push(
   ["Thomas Bell: «A History of British Reptiles» (1839), skannet for Internet Archive. Opphavsretten er utløpt. Strekene er sporet strek for strek fra skannene av tresnittene, og et lite bilde av hver original følger med programmet.","https://archive.org/details/historyofbritish1839bell"],
   ["Bildet av vanlig frosk i Internet Archive.","https://archive.org/details/historyofbritish1839bell/page/n109/mode/1up"],

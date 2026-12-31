@@ -188,6 +188,10 @@ function addGroup(id, name, values) {
   else list.push([name, values]);
 }
 VARIANTS.reptiles = "species";
+addGroup('wildPlants', "Eng og plen", ["achilleaLindman","knautiaLindman","campanulaRotundifoliaLindman"]);
+addGroup('wildPlants', "Veikant og åker", ["anthriscusLindman"]);
+addGroup('wildPlants', "Skog, hei og kratt", ["trientalisLindman","ficariaLindman","empetrumLindman"]);
+addGroup('wildPlants', "Myr og vannkant", ["myosotisLindman","oxycoccusLindman"]);
 addGroup('reptiles', "Frosker og padder", ["frog","toad","natterjack","edible","treefrog"]);
 addGroup('reptiles', "Salamandere", ["newt","smoothnewt","palmate","firesalamander"]);
 addGroup('reptiles', "Øgler", ["sand","viviparous","slowworm"]);

@@ -465,4 +465,5 @@ export function groupOf(meta) {
 
 // Lagt til fra edition/own/
 NAMES.reptiles = "Frosker, øgler og slanger";
+DESCRIPTIONS.wildPlants = "59 vanlige planter som løvetann, tyttebær og blåveis, sporet fra tresnitt, kobberstikk og malte plansjer.";
 DESCRIPTIONS.reptiles = "Hele frosker, padder, salamandere, øgler, slanger og skilpadder, sporet strek for strek fra gamle tresnitt.";
